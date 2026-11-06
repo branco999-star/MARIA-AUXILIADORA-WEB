@@ -1192,3 +1192,38 @@ test.describe("service photo viewer on phones", () => {
     expect(svc).toBeGreaterThan(Math.max(...others));
   });
 });
+
+test.describe("brand palette", () => {
+  for (const scheme of ["light", "dark"]) {
+    test(`no purple or fuchsia in the interface (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      const offenders = await page.evaluate(() => {
+        // Hue 255-345 with real saturation reads as purple, magenta or fuchsia
+        const isPurple = (r, g, b, a = 1) => {
+          if (a < 0.15) return false;
+          const R = r / 255, G = g / 255, B = b / 255;
+          const max = Math.max(R, G, B), min = Math.min(R, G, B), d = max - min;
+          if (d < 0.2) return false;
+          let h = max === R ? ((G - B) / d) % 6 : max === G ? (B - R) / d + 2 : (R - G) / d + 4;
+          h = (h * 60 + 360) % 360;
+          return h >= 255 && h <= 345;
+        };
+        const colors = s => [...s.matchAll(/rgba?\(([^)]+)\)/g)].map(m => m[1].split(/[ ,\/]+/).filter(Boolean).map(Number));
+        const out = [];
+        for (const el of document.querySelectorAll("body *")) {
+          if (el.closest(".pagos-list, svg, img, video, iframe")) continue; // Yape/Tunki keep their own brand colours
+          for (const pseudo of [null, "::before", "::after"]) {
+            const cs = getComputedStyle(el, pseudo);
+            const props = [cs.color, cs.backgroundColor, cs.backgroundImage, cs.borderTopColor, cs.boxShadow];
+            for (const p of props) {
+              if (colors(p).some(c => isPurple(...c))) { out.push(`${el.tagName}.${el.className}${pseudo || ""}: ${p.slice(0, 80)}`); break; }
+            }
+          }
+        }
+        return [...new Set(out)].slice(0, 15);
+      });
+      expect(offenders).toEqual([]);
+    });
+  }
+});
