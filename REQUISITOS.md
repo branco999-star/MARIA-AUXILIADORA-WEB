@@ -10,6 +10,7 @@ Web de una sola página para la Imprenta, Librería y Bazar "María Auxiliadora"
 - La base es la web anterior, en `referencia/imprentamariaauxiliadora.html`. Se conservan su diseño, sus secciones, sus colores, la tipografía Outfit y sus textos.
 - **Tono:** cercano, colorido y comercial, como la fachada de la tienda (azul, amarillo y rojo).
 - **Lo memorable:** la foto real de la fachada azul y amarilla en la portada, ligeramente girada, con tarjetas flotantes.
+- **Colores de la fachada:** las palabras destacadas de los títulos van en azul con un trazo de rotulador amarillo debajo (en modo oscuro, en amarillo). Sin degradados morados ni fucsias.
 
 ## Requisitos
 
@@ -49,13 +50,15 @@ Web de una sola página para la Imprenta, Librería y Bazar "María Auxiliadora"
 - [x] Servicios con fotos genéricas de dominio público (CC0, fuentes en tools/genericas-fuentes.json): Sobres y folders, Agendas, Libros contables, Cintas de embalaje y film, Escaneos y Tipeos; Creación de páginas web usa capturas de esta web
 - [x] Diplomas: un diploma por plantilla (5), con caras, nombres, fotos de grupo y listas de alumnos difuminadas. Ya no queda lista simple de servicios: los 27 tienen galería
 - [x] En el móvil, las fotos de cada servicio se pasan deslizando el dedo a izquierda o derecha (también siguen las flechas)
-- [x] La etiqueta «Servicios» es más grande que las de las demás secciones y más llamativa (degradado fucsia-morado, estrella y brillo)
+- [x] La etiqueta «Servicios» es más grande que las de las demás secciones y más llamativa (degradado rojo de marca, estrella y brillo)
 - [x] Las galerías de Diplomas (6 cuadros), Copas personalizadas (2), Imágenes de santos (1) y Cirios, velas y velones (1) suman fotos del catálogo de la propia web
 - [x] El contador de fotos y vídeos de cada tarjeta coincide con su galería
 - [x] El panel de servicios se cierra con la ✕ central, con Escape o al tocar el fondo, y el foco vuelve al botón.
 - [x] El carrusel se mueve con esos botones, flechas, teclas ← → y deslizando en móvil; avanza solo cada 3,5 s cuando está a la vista, se pausa con el ratón o el foco encima, deja de avanzar solo en cuanto el visitante lo usa y no se mueve solo con «reducir movimiento»
 - [x] La galería no descarga nada hasta que se abre una categoría (salvo las 8 miniaturas de portada del carrusel)
 - [x] Para regenerar la galería tras cambiar las carpetas: `FFMPEG=<ruta a ffmpeg.exe> node tools/build-gallery.mjs` (con `npm run serve` en marcha)
+
+- [x] La web no usa morado ni fucsia (salvo los colores oficiales de Yape y Tunki en las formas de pago)
 
 ### Calidad
 - [x] HTML semántico: `header`, `nav`, `main`, `section`, `footer`; un solo `h1` y títulos sin saltos de nivel
@@ -70,9 +73,10 @@ Web de una sola página para la Imprenta, Librería y Bazar "María Auxiliadora"
 - [x] Consola sin errores y sin recursos 404
 
 ### Campaña Almanaques 2027 (portada)
-- [x] La portada cambia sola cada 15 segundos entre 6 escenas: fachada → 3 vídeos de almanaques (cada vez con más presencia de la campaña) → horario de atención → pagos y datos de la empresa
-- [x] Escena 5, anuncio «Estamos atendiendo»: lunes a sábado de 8:00 a.m. a 8:00 p.m., botones «Escríbenos» (WhatsApp) y «Cómo llegar» (Google Maps)
-- [x] Escena 6, anuncio de pagos: Yape, Plin, BCP y BBVA, MAYOR GRAF S.A.C. con RUC, y las cuentas (BCP, CCI y BBVA) en texto que se puede copiar
+- [x] La portada cambia sola cada 15 segundos entre 7 escenas: fachada → 3 vídeos de almanaques (cada vez con más presencia de la campaña) → páginas web → horario de atención → pagos y datos de la empresa
+- [x] Escena 5, anuncio «Tu negocio ahora en internet»: el anuncio de páginas web y un botón «Quiero mi página web» (WhatsApp con el mensaje listo)
+- [x] Escena 6, anuncio «Estamos atendiendo»: lunes a sábado de 8:00 a.m. a 8:00 p.m., botones «Escríbenos» (WhatsApp) y «Cómo llegar» (Google Maps)
+- [x] Escena 7, anuncio de pagos: Yape, Plin, BCP y BBVA, MAYOR GRAF S.A.C. con RUC, y las cuentas (BCP, CCI y BBVA) en texto que se puede copiar
 - [x] Los anuncios salen de la carpeta «PORTADA-PAGINA DE INICIO» (PDF originales sin tocar, excluidos de git); se convirtieron a WebP sin metadatos en assets/img/
 - [x] Los vídeos se ven en una tarjeta vertical tipo móvil y solo se descargan cuando les toca
 - [x] Los vídeos tienen sonido: empiezan silenciados (los navegadores no permiten reproducir sonido automáticamente) y el botón de altavoz o la burbuja «Toca para escuchar» lo activan para toda la visita
@@ -103,7 +107,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Para regenerar las páginas: `FFMPEG=<ruta a ffmpeg.exe> node tools/build-catalog.mjs <carpeta con p01.webp…p68.webp> <portada.jpg>`
 
 ## Supuestos
-- Se mantiene la paleta completa de la web anterior (incluye rosa, morado, verde y naranja además de los colores de marca), porque esa web es la base. Solo se oscurecen los colores que no cumplan el contraste AA.
+- La paleta se centra en los colores de la fachada: azul, amarillo y rojo (con azul oscuro y rojo oscuro de apoyo). Se quitan el rosa y el morado; verde y naranja se mantienen solo como acentos. Solo se oscurecen los colores que no cumplan el contraste AA.
 - Los textos se toman tal cual de la web anterior; se consideran ya revisados.
 - Los datos de contacto, el RUC, la oferta del 10 %, "delivery gratis" y "tu logo desde 20 soles" se dan por vigentes.
 - Las imágenes son las mismas de la web anterior (ya optimizadas en WebP, sin metadatos).
