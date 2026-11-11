@@ -1060,6 +1060,7 @@ footer li a:hover{color:#fff}
 .ad-card img{width:100%;height:auto}
 .ad-horario{width:min(440px,90%);margin-inline:auto;transform:rotate(2deg)}
 .ad-pagos{transform:rotate(-1.5deg)}
+.ad-web{transform:rotate(1.5deg)}
 .accounts{display:grid;gap:6px;margin:-12px 0 26px;padding:14px 18px;border-radius:var(--r-md);background:rgba(19,57,201,.06);max-width:440px}
 .accounts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}
 .accounts dt{font-size:.88rem;color:var(--gris);font-weight:600}
