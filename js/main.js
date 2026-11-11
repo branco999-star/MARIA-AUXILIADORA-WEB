@@ -232,6 +232,14 @@
     idx = visibles().indexOf(p);
     show(idx);
     lastFocus = p;
+    // A one-image group hides the arrows; data-wide images (the web pages ad) get a wider viewer
+    lb.classList.toggle('lb-single', grupo.length < 2);
+    lb.classList.toggle('lb-wide', p.hasAttribute('data-wide'));
+    // The wide ad can be swiped sideways on phones: start at the left and make the strip keyboard-scrollable
+    var pic = lbImg.parentNode;
+    pic.scrollLeft = 0;
+    if (p.hasAttribute('data-wide')) { pic.tabIndex = 0; pic.setAttribute('aria-label', 'Anuncio ampliado'); }
+    else { pic.removeAttribute('tabindex'); pic.removeAttribute('aria-label'); }
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
     document.getElementById('lbClose').focus();
@@ -251,6 +259,7 @@
   }
   enlazar(promos);
   enlazar(Array.prototype.slice.call(document.querySelectorAll('.cuadro')));
+  enlazar(Array.prototype.slice.call(document.querySelectorAll('.ad-zoom')));
   document.getElementById('lbClose').addEventListener('click', close);
   document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
   document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
