@@ -610,9 +610,21 @@ test.describe("hero almanac campaign scenes", () => {
     await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
     const web = page.locator('#inicio .scene[data-scene="4"]');
     await expect(web).toBeVisible();
-    await expect(web).toContainText("ahora en internet");
     await expect(web.locator("img")).toHaveAttribute("src", "assets/img/anuncio-paginas-web.webp");
+    await expect(web.locator("img")).toHaveAttribute("alt", /tu negocio ahora en internet/);
     await expect(web.getByRole("link", { name: /Quiero mi página web/ })).toHaveAttribute("href", /wa\.me\/51999759353\?text=/);
+    // Tapping the ad opens it large in the viewer, without prev/next arrows; Escape returns to the ad
+    const zoom = web.locator(".ad-zoom");
+    await zoom.click();
+    const lb = page.locator("#lb");
+    await expect(lb).toHaveClass(/open/);
+    await expect(lb).toHaveClass(/lb-wide/);
+    await expect(page.locator("#lbImg")).toHaveAttribute("src", /anuncio-paginas-web\.webp$/);
+    await expect(page.locator("#lbPrev")).toBeHidden();
+    await expect(page.locator("#lbWa")).toHaveAttribute("href", /wa\.me\/51999759353\?text=/);
+    await page.keyboard.press("Escape");
+    await expect(lb).not.toHaveClass(/open/);
+    await expect(zoom).toBeFocused();
     await page.getByRole("button", { name: "Ver escena 6: Horario" }).click();
     const hours = page.locator('#inicio .scene[data-scene="5"]');
     await expect(hours).toBeVisible();
@@ -632,6 +644,28 @@ test.describe("hero almanac campaign scenes", () => {
     // The last scene wraps around to the first one
     await page.getByRole("button", { name: "Escena siguiente" }).click();
     await expect(page.locator("#inicio")).toHaveAttribute("data-scene", "0");
+  });
+
+  test("on a phone, the enlarged web pages ad is double size, can be swiped sideways and passes axe", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
+    await expect(page.locator(".ad-hint")).toBeVisible();
+    await page.locator(".ad-zoom").click();
+    const pic = page.locator("#lb .lb-pic");
+    await expect(page.locator("#lb .lb-hint")).toBeVisible();
+    const { scrollW, clientW, start } = await pic.evaluate(e => ({ scrollW: e.scrollWidth, clientW: e.clientWidth, start: e.scrollLeft }));
+    expect(scrollW).toBeGreaterThan(clientW * 1.8);
+    expect(start).toBe(0);
+    await expect(pic).toHaveAttribute("tabindex", "0");
+    const results = await new AxeBuilder({ page }).include("#lb").analyze();
+    expect(results.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
+    // Promotions keep the normal viewer: no swipe strip, no hint
+    await page.keyboard.press("Escape");
+    await page.locator(".promo").first().click();
+    await expect(page.locator("#lb .lb-hint")).toBeHidden();
+    await expect(pic).not.toHaveAttribute("tabindex", "0");
   });
 
   for (const scene of [1, 2, 3, 4, 5, 6]) {
