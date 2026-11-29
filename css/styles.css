@@ -1397,3 +1397,29 @@ button.cat-peek:focus-visible{outline-offset:6px}
 .card.c8 .web-link{color:inherit}
 [data-theme="dark"] .sec-sub .web-link{color:var(--azul-txt)}
 .ad-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+/* Hero ad: the yellow "¿Quieres ver un ejemplo?" strip of the image is a link (wide screens, where it is big enough to tap) */
+.ad-wrap{position:relative;width:100%}
+.ad-spot{display:none}
+@media (min-width:768px){
+  .ad-spot{display:block;position:absolute;left:27.6%;top:57.2%;width:53.9%;height:12.4%;border-radius:14px;transition:transform .2s ease}
+  .ad-spot:hover{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--azul);transform:scale(1.01)}
+  .ad-spot:active{transform:scale(.99)}
+  .ad-spot:focus-visible{outline:4px solid var(--azul);outline-offset:3px}
+}
+/* Laptops: the ad shrinks a little so its buttons stay on the first screen */
+@media (min-width:981px){ .scenes .scene-ad .scene-vis{max-width:clamp(720px,calc((100vh - 400px) * 1.6),1040px)} }
+
+/* Plans inside the "Creación de páginas web" gallery */
+.gp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.gp-card{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;background:var(--gris-cla);box-shadow:var(--sombra);color:var(--tinta);transition:transform .2s ease}
+.gp-card:hover{transform:translateY(-3px)}
+.gp-card:active{transform:scale(.98)}
+.gp-card img{width:100%;height:auto}
+.gp-txt{display:grid;gap:2px;padding:10px 12px 12px;line-height:1.25}
+.gp-price{font-size:1.3rem;font-weight:800}
+.gp-txt small{font-size:.86rem;color:var(--gris)}
+.gal-planes .btn{width:100%;white-space:normal;text-align:center}
+@media (min-width:768px){ .gp-list{grid-template-columns:repeat(4,1fr)} }
+/* The other scenes are taller: pin the ad to the top instead of centering it */
+.scenes .scene-ad{align-items:start;align-content:start}

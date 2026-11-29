@@ -303,6 +303,8 @@
   }
   function renderGaleria(cat){
     galBody.textContent = '';
+    // The web pages service shows its plans (a <template> in the page) before the photos
+    if (cat.id === 'creacion-de-paginas-web') galBody.appendChild(document.getElementById('galPlanes').content.cloneNode(true));
     var groups = [];
     cat.items.forEach(function(it, i){
       var name = it.type === 'page' ? it.group : (it.type === 'video' ? 'Vídeos' : 'Fotos');

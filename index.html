@@ -226,11 +226,14 @@
       </div>
       <div class="scene scene-ad" data-scene="4" role="group" aria-roledescription="escena" aria-label="5 de 7: Páginas web para tu negocio" aria-hidden="true" inert>
         <div class="scene-vis">
-          <button class="ad-zoom" type="button" data-wide data-title="Páginas web para tu negocio" data-desc="Catálogo, botón de WhatsApp, Google Maps y lista para Google. Como esta web que estás viendo." aria-haspopup="dialog"><span class="sr-only">Ver en grande. </span><img src="assets/img/anuncio-paginas-web.webp" alt="Anuncio: María Auxiliadora, tu negocio ahora en internet. Qué incluye tu página: tu catálogo completo, botón de WhatsApp, se ve perfecta en el celular, tu dirección y horario con enlace a Google Maps, lista para Google y la actualizamos. Ideal para bodegas, restaurantes, salones de belleza, ferreterías, talleres, boticas, colegios, academias, profesionales y emprendedores. WhatsApp 999 759 353" width="1600" height="1001" loading="lazy" decoding="async"></button>
+          <div class="ad-wrap">
+            <button class="ad-zoom" type="button" data-wide data-title="Páginas web para tu negocio" data-desc="Catálogo, botón de WhatsApp, Google Maps y lista para Google. Como esta web que estás viendo." aria-haspopup="dialog"><span class="sr-only">Ver en grande. </span><img src="assets/img/anuncio-paginas-web.webp" alt="Anuncio: María Auxiliadora, tu negocio ahora en internet. Qué incluye tu página: tu catálogo completo, botón de WhatsApp, se ve perfecta en el celular, tu dirección y horario con enlace a Google Maps, lista para Google y la actualizamos. Ideal para bodegas, restaurantes, salones de belleza, ferreterías, talleres, boticas, colegios, academias, profesionales y emprendedores. WhatsApp 999 759 353" width="1600" height="1001" loading="lazy" decoding="async"></button>
+            <a class="ad-spot" href="/paginas-web/#planes"><span class="sr-only">¿Quieres ver un ejemplo? Ver planes y ejemplos de páginas web</span></a>
+          </div>
           <p class="ad-hint">Toca la imagen para verla en grande</p>
           <div class="ad-actions">
             <a class="btn btn-wa btn-big" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Quiero mi página web</a>
-            <a class="btn btn-line btn-big" href="/paginas-web/">Ver planes y ejemplos</a>
+            <a class="btn btn-amarillo btn-big" href="/paginas-web/">Ver planes y ejemplos</a>
           </div>
         </div>
       </div>
@@ -865,6 +868,20 @@
 </div>
 
 <!-- ===== GALERÍA DE CATEGORÍA ===== -->
+<!-- Plans shown first inside the "Creación de páginas web" gallery (prices must match paginas-web/index.html; a test checks it) -->
+<template id="galPlanes">
+  <div class="gal-group gal-planes">
+    <h3>Planes y ejemplos</h3>
+    <ul class="gp-list">
+    <li><a class="gp-card" href="/paginas-web/#plan-emprendedor"><img src="/paginas-web/assets/img/portafolio/emprendedor-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Emprendedor</b><span class="gp-price">S/&nbsp;497</span><small>Una página completa</small></span></a></li>
+    <li><a class="gp-card" href="/paginas-web/#plan-negocio"><img src="/paginas-web/assets/img/portafolio/negocio-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Negocio</b><span class="gp-price">S/&nbsp;897</span><small>Galería y pedidos por WhatsApp</small></span></a></li>
+    <li><a class="gp-card" href="/paginas-web/#plan-premium"><img src="/paginas-web/assets/img/portafolio/premium-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Premium</b><span class="gp-price">S/&nbsp;1,497</span><small>Como la web que estás viendo</small></span></a></li>
+    <li><a class="gp-card" href="/paginas-web/#plan-mini"><img src="/paginas-web/assets/img/portafolio/mini-web-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Mini web</b><span class="gp-price">S/&nbsp;247</span><small>Una sola pantalla</small></span></a></li>
+    </ul>
+    <a class="btn btn-amarillo" href="/paginas-web/">Ver todos los planes y ejemplos</a>
+  </div>
+</template>
+
 <div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="galTitle" hidden>
   <div class="gal-panel">
     <div class="gal-head">

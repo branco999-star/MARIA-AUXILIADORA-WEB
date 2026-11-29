@@ -1278,6 +1278,41 @@ test.describe("web pages service and Google files", () => {
     await expect(page.locator(".pack")).toHaveCount(3);
   });
 
+  test("the 'Creación de páginas web' gallery shows the 4 plans first, with the same prices as /paginas-web/", async ({ page }) => {
+    await page.goto("/paginas-web/");
+    const prices = {};
+    for (const id of ["emprendedor", "negocio", "premium", "mini"]) prices[id] = (await page.locator("#plan-" + id + " .price").innerText()).match(/[\d,]+/)[0];
+    for (const width of [375, 1440]) for (const colorScheme of ["light", "dark"]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto("/");
+      await openService(page, "creacion-de-paginas-web");
+      await expect(page.locator(".gp-card")).toHaveCount(4);
+      for (const id in prices) await expect(page.locator(`.gp-card[href="/paginas-web/#plan-${id}"] .gp-price`)).toHaveText(new RegExp("^S/\\s" + prices[id] + "$"));
+      await expect(page.locator("#galBody .gal-thumb")).toHaveCount(2);
+      const r = await new AxeBuilder({ page }).include("#gal").analyze();
+      expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
+    }
+    await page.locator(".gal-planes .btn").click();
+    await expect(page).toHaveURL(/\/paginas-web\/?$/);
+    // Other services keep their gallery without plans
+    await page.goto("/");
+    await openService(page, "sellos");
+    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(7);
+    await expect(page.locator(".gp-card")).toHaveCount(0);
+  });
+
+  test("the yellow strip of the hero ad leads to the plans, and the buttons are on the first screen of a laptop", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 850 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).evaluate(b => b.click());
+    await page.waitForTimeout(1000);
+    const box = await page.locator(".ad-actions").boundingBox();
+    expect(box.y + box.height).toBeLessThanOrEqual(850);
+    await page.locator(".ad-spot").click();
+    await expect(page).toHaveURL(/\/paginas-web\/?#planes$/);
+  });
+
   test("both hero ad buttons fit on a phone and on a desktop", async ({ page }) => {
     for (const width of [375, 768, 1440]) {
       await page.setViewportSize({ width, height: 800 });
@@ -1287,7 +1322,7 @@ test.describe("web pages service and Google files", () => {
       await expect(link).toBeVisible();
       await page.waitForTimeout(900);
       // Nothing from the hero may sit on top of the button
-      expect(await link.evaluate(a => { a.scrollIntoView({ block: "center" }); const r = a.getBoundingClientRect(); return a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), String(width)).toBe(true);
+      expect(await link.evaluate(a => { a.scrollIntoView({ block: "center", behavior: "instant" }); const r = a.getBoundingClientRect(); return a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), String(width)).toBe(true);
     }
   });
 

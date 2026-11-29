@@ -133,4 +133,6 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Enlaces desde la escena 5 de la portada, Servicios, Productos, el pie y el menú móvil
 - [x] `robots.txt`, `sitemap.xml` y datos estructurados con los datos ya publicados
 - [x] `.vercelignore` permite publicar lo nuevo
+- [x] Anuncio de la portada: la franja «¿Quieres ver un ejemplo?» lleva a los planes (en pantallas anchas) y los dos botones se ven sin bajar en un portátil de 850 px de alto
+- [x] Servicios → «Creación de páginas web»: la galería muestra primero los 4 planes con captura y precio (los mismos que `/paginas-web/`) y un botón a la página completa
 - [ ] Alta en Google Search Console y envío del sitemap
