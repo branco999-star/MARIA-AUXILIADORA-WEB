@@ -7,6 +7,7 @@
    "addon": "",
    "tag": "",
    "desc": "Una página completa para que tus clientes te encuentren en Google y te escriban.",
+   "ideal": "Ideal si ofreces pocos servicios y quieres que te encuentren.",
    "feats": [
     "Quiénes somos, servicios y contacto",
     "WhatsApp, Google Maps y redes",
@@ -25,6 +26,7 @@
    "addon": "",
    "tag": "Recomendado",
    "desc": "Para mostrar tus productos o trabajos y recibir pedidos directo a tu WhatsApp.",
+   "ideal": "Ideal si quieres mostrar tus trabajos y recibir pedidos.",
    "feats": [
     "Todo lo del plan Emprendedor",
     "Diseño propio de 5 a 7 secciones",
@@ -44,6 +46,7 @@
    "addon": "",
    "tag": "El más completo",
    "desc": "Una web que destaca, como la nuestra: hecha a medida y con todo lo necesario para vender.",
+   "ideal": "Ideal si tienes muchos productos o un catálogo y quieres distinguirte.",
    "feats": [
     "Todo lo del plan Negocio",
     "Diseño exclusivo con animaciones",
@@ -64,6 +67,7 @@
    "addon": "Con animación: S/ 297",
    "tag": "",
    "desc": "Tu negocio en una sola pantalla, con su propio enlace para tus estados de WhatsApp e Instagram.",
+   "ideal": "Ideal si estás empezando y quieres un enlace para compartir.",
    "feats": [
     "Logo y colores de tu marca",
     "Botones de WhatsApp, llamada, mapa y redes",

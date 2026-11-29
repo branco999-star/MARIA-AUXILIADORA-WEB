@@ -310,3 +310,8 @@ section[id]{scroll-margin-top:84px}
 .hero-cat:active{transform:scale(.97)}
 .hero-packs{vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.hero-cat{transition:none}}
+
+/* Who each plan is for */
+.ideal{margin-top:var(--s3);padding:10px 14px;border-left:4px solid var(--accent-bright);border-radius:0 var(--r-sm) var(--r-sm) 0;background:var(--accent-soft);color:var(--ink);line-height:1.4}
+.plan-top .ideal{background:#1B3390;color:#fff}
+.plan-top .ideal b{color:var(--accent-bright)}

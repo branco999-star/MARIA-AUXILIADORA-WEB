@@ -1360,6 +1360,7 @@ test.describe("web pages catalog and campaign switch", () => {
     const now = await page.evaluate(scrape);
     const built = await (await page.request.get("/assets/catalogo-web/datos.json")).json();
     expect(built).toEqual(now);
+    for (const p of now.plans) expect(p.ideal, p.id).toMatch(/^Ideal si .{20,}/);
     expect(now.plans.map(p => p.price)).toEqual(["497", "897", "1,497", "247"]);
     await page.goto("/?campana=web");
     await expect(page.locator(".cb-from")).toHaveText(new RegExp(now.plans.find(p => p.id === "mini").price + "$"));

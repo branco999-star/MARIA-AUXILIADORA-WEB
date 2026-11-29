@@ -14,6 +14,7 @@ exports.scrape = function () {
         addon: text(p.querySelector('.addon')),
         tag: text(p.querySelector('.tag')),
         desc: text(p.querySelector('.desc')),
+        ideal: text(p.querySelector('.ideal')),
         feats: all(p, '.feats li').map(text),
         meta: all(p, '.meta span').map(text)
       };
