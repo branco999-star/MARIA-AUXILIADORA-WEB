@@ -1419,6 +1419,8 @@ button.cat-peek:focus-visible{outline-offset:6px}
 .gp-txt{display:grid;gap:2px;padding:10px 12px 12px;line-height:1.25}
 .gp-price{font-size:1.3rem;font-weight:800}
 .gp-txt small{font-size:.86rem;color:var(--gris)}
+.gp-actions{display:grid;gap:10px}
+@media (min-width:768px){ .gp-actions{grid-template-columns:1fr 1fr} }
 .gal-planes .btn{width:100%;white-space:normal;text-align:center}
 @media (min-width:768px){ .gp-list{grid-template-columns:repeat(4,1fr)} }
 /* The other scenes are taller: pin the ad to the top instead of centering it */

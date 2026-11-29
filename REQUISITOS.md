@@ -135,4 +135,8 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] `.vercelignore` permite publicar lo nuevo
 - [x] Anuncio de la portada: la franja «¿Quieres ver un ejemplo?» lleva a los planes (en pantallas anchas) y los dos botones se ven sin bajar en un portátil de 850 px de alto
 - [x] Servicios → «Creación de páginas web»: la galería muestra primero los 4 planes con captura y precio (los mismos que `/paginas-web/`) y un botón a la página completa
+- [x] Catálogo de páginas web (16 páginas) en el mismo visor que el de calendarios: se abre desde la galería «Creación de páginas web», desde `/paginas-web/` y con el enlace `#catalogo-web`
+- [x] El catálogo toma precios y textos de `/paginas-web/`; un test avisa si dejan de coincidir. Para rehacerlo, con el servidor en marcha: `node tools/catalogo-web/build.mjs [archivo.pdf]`
+- [x] Interruptor de campaña: `data-campana="calendarios"` o `"web"` en la etiqueta `<html>` de `index.html`. Cambia la franja roja, la mini portada, la franja grande y el orden de la portada. Vista previa sin publicar nada: `/?campana=web`
+- [x] Sección «Web + impresos» destacada en `/paginas-web/` (fondo azul, ilustración, sellos de ahorro, acceso desde la portada y el menú)
 - [ ] Alta en Google Search Console y envío del sitemap

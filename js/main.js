@@ -30,8 +30,34 @@
     if (!saved) applyTheme(e.matches ? 'dark' : 'light');
   });
 
-  /* Portada por escenas (campaña de almanaques) */
+  /* Campaña activa: data-campana en <html> ("calendarios" o "web"). Se puede previsualizar con ?campana=web */
   var hero = document.getElementById('inicio');
+  var campaign = (location.search.match(/[?&]campana=(web|calendarios)/) || [])[1] || root.getAttribute('data-campana');
+  if (campaign === 'web'){
+    // Each <template data-camp-for="selector"> replaces the content of that element
+    document.querySelectorAll('template[data-camp-for]').forEach(function(t){
+      var target = document.querySelector(t.getAttribute('data-camp-for'));
+      target.textContent = '';
+      target.appendChild(t.content.cloneNode(true));
+    });
+    // Hero: the web pages ad goes second and only one almanac scene stays (the last one, with the big button)
+    var campScenes = hero.querySelectorAll('.scene'), campDots = hero.querySelectorAll('.scene-dot');
+    [campScenes, campDots].forEach(function(l){
+      l[3].parentNode.insertBefore(l[4], l[3]);
+      l[1].remove();
+      l[2].remove();
+    });
+    campScenes = hero.querySelectorAll('.scene');
+    campScenes.forEach(function(s, i){
+      s.setAttribute('aria-label', s.getAttribute('aria-label').replace(/^\d+ de \d+/, (i + 1) + ' de ' + campScenes.length));
+    });
+    hero.querySelectorAll('.scene-dot').forEach(function(d, i){
+      d.dataset.goto = i;
+      d.setAttribute('aria-label', d.getAttribute('aria-label').replace(/\d+/, i + 1));
+    });
+  }
+
+  /* Portada por escenas */
   var scenes = Array.prototype.slice.call(hero.querySelectorAll('.scene'));
   var dots = Array.prototype.slice.call(hero.querySelectorAll('.scene-dot'));
   var pauseBtn = document.getElementById('scenePause');
@@ -79,7 +105,8 @@
       if (k === sceneIdx){ void d.offsetWidth; d.classList.add('is-on'); d.setAttribute('aria-current', 'true'); }
       else d.removeAttribute('aria-current');
     });
-    hero.dataset.scene = sceneIdx;
+    // The scene's own id, not its position: the campaign switch may reorder them
+    hero.dataset.scene = scenes[sceneIdx].dataset.scene;
     playSceneVideo(scenes[sceneIdx]);
     startTimer(SCENE_MS);
   }
@@ -576,15 +603,28 @@
     svcPlay();
   }
 
-  /* Catálogo de calendarios 2027 (visor tipo libro) */
+  /* Visor tipo libro: catálogo de calendarios y catálogo de páginas web */
   var cat = document.getElementById('cat');
   if (cat){
-    var CAT_N = 66;
-    var CAT_SECTIONS = [
-      ['Portada', 1], ['Cromos y tacos', 2], ['Anuales', 4], ['Decorativos', 6], ['Edinas', 14],
-      ['Cuatrimestrales', 20], ['Escritorio jumbo anillado', 25], ['Calendario tarjeta', 31],
-      ['Pared, comercial y bolsillo', 34], ['Imágenes 2027', 37]
-    ];
+    var CATS = {
+      calendarios: {
+        n: 66, dir: 'assets/catalogo/', hash: '#catalogo', name: 'catálogo de calendarios 2027', title: ['de calendarios ', '2027'],
+        sections: [
+          ['Portada', 1], ['Cromos y tacos', 2], ['Anuales', 4], ['Decorativos', 6], ['Edinas', 14],
+          ['Cuatrimestrales', 20], ['Escritorio jumbo anillado', 25], ['Calendario tarjeta', 31],
+          ['Pared, comercial y bolsillo', 34], ['Imágenes 2027', 37]
+        ]
+      },
+      web: {
+        n: 16, dir: 'assets/catalogo-web/', hash: '#catalogo-web', name: 'catálogo de páginas web', title: ['de ', 'páginas web'],
+        sections: [
+          ['Portada', 1], ['¿Por qué una web?', 2], ['Los planes, de un vistazo', 3], ['Emprendedor', 4], ['Negocio', 6],
+          ['Premium', 8], ['Mini web', 10], ['Paquetes web + impresos', 11], ['Desde el segundo año', 12],
+          ['Google Maps', 13], ['Cómo trabajamos', 14], ['Preguntas', 15], ['Contacto', 16]
+        ]
+      }
+    };
+    var catId = 'calendarios', CAT = CATS.calendarios, CAT_N = CAT.n;
     var catBook = document.getElementById('catBook'),
         catLeft = catBook.querySelector('.cat-left img'),
         catRight = catBook.querySelector('.cat-right img'),
@@ -602,7 +642,7 @@
     var catSpreadMq = window.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)');
     var catPage = 1, catOpener = null, catAnim = null, catCache = {}, catThumbsBuilt = false;
 
-    var catSrc = function(n){ return 'assets/catalogo/pagina-' + (n < 10 ? '0' : '') + n + '.webp'; };
+    var catSrc = function(n){ return CAT.dir + 'pagina-' + (n < 10 ? '0' : '') + n + '.webp'; };
     var catSpread = function(){ return catSpreadMq.matches; };
     // In book mode pages pair as [—,1] [2,3] … [66,—]; on phones one page at a time
     var catPair = function(n){
@@ -612,19 +652,21 @@
     };
     var catLoad = function(n){
       if (!n) return Promise.resolve();
-      if (!catCache[n]){
+      var key = catId + n;
+      if (!catCache[key]){
         var im = new Image();
         im.src = catSrc(n);
-        catCache[n] = im.decode ? im.decode().catch(function(){}) : Promise.resolve();
+        catCache[key] = im.decode ? im.decode().catch(function(){}) : Promise.resolve();
       }
       // Never keep the reader waiting on a slow page for long
-      return Promise.race([catCache[n], new Promise(function(r){ setTimeout(r, 1500); })]);
+      return Promise.race([catCache[key], new Promise(function(r){ setTimeout(r, 1500); })]);
     };
+    var catSection = function(n){ return CAT.sections.filter(function(s){ return s[1] <= n; }).pop()[0]; };
     var catSet = function(img, n){
       img.parentNode.classList.toggle('is-empty', !n);
       if (n){
         img.src = catSrc(n);
-        img.alt = 'Página ' + n + ' del catálogo de calendarios 2027';
+        img.alt = 'Página ' + n + ' del ' + CAT.name + (catId === 'web' ? ': ' + catSection(n) : '');
       } else {
         img.removeAttribute('src');
         img.alt = '';
@@ -645,8 +687,8 @@
       document.getElementById('catFirst').disabled = atStart;
       document.getElementById('catNext').disabled = atEnd;
       document.getElementById('catLast').disabled = atEnd;
-      catWa.href = WA + encodeURIComponent('Hola, vi el catálogo de calendarios 2027 en la página web y me interesa ' + (p[0] && p[1] ? 'lo de las ' : 'lo de la ') + catLabel(p).toLowerCase() + '.');
-      history.replaceState(null, '', '#catalogo-' + catPage);
+      catWa.href = WA + encodeURIComponent('Hola, vi el ' + CAT.name + ' en la página web y me interesa ' + (p[0] && p[1] ? 'lo de las ' : 'lo de la ') + catLabel(p).toLowerCase() + (catId === 'web' ? ' (' + catSection(p[1] || p[0]) + ')' : '') + '.');
+      history.replaceState(history.state, '', CAT.hash + '-' + catPage);
       // Warm up the next and previous pages so turning feels instant
       var step = catSpread() ? 2 : 1;
       [catPage + step, catPage + step + 1, catPage - step].forEach(function(n){ if (n >= 1 && n <= CAT_N) catLoad(n); });
@@ -796,7 +838,8 @@
       if (catThumbsBuilt) return;
       catThumbsBuilt = true;
       var list = document.getElementById('catSections'), grid = document.getElementById('catThumbs');
-      CAT_SECTIONS.forEach(function(s){
+      list.textContent = grid.textContent = '';
+      CAT.sections.forEach(function(s){
         var b = el('button', { type: 'button', 'class': 'cat-sec' });
         b.appendChild(el('span', {}, s[0]));
         b.appendChild(el('small', {}, 'pág. ' + s[1]));
@@ -842,7 +885,18 @@
       document.getElementById('catZoomBtn').focus();
     };
 
-    var catOpen = function(n, opener){
+    var catBackTo = false;
+    var catOpen = function(n, opener, id){
+      id = CATS[id] ? id : 'calendarios';
+      if (id !== catId) catThumbsBuilt = false;
+      catId = id;
+      CAT = CATS[id];
+      CAT_N = CAT.n;
+      var h = document.getElementById('catTitle');
+      h.querySelector('i').textContent = CAT.title[0];
+      h.querySelector('span').textContent = CAT.title[1];
+      // From a service gallery: close it and give the focus back to its card later
+      if (!gal.hidden){ opener = galOpener; closeGaleria(); }
       catOpener = opener || null;
       cat.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -860,12 +914,16 @@
       cat.hidden = true;
       document.body.style.overflow = '';
       if (typeof hold === 'function') hold(false);
-      history.replaceState(null, '', location.pathname + location.search);
+      history.replaceState(history.state, '', location.pathname + location.search);
       if (catOpener) catOpener.focus();
+      // Opened from a link on /paginas-web/: closing the book goes back there
+      if (catBackTo){ catBackTo = false; history.back(); }
     };
 
-    document.querySelectorAll('[data-catalogo]').forEach(function(b){
-      b.addEventListener('click', function(){ catOpen(+b.dataset.catalogo || 1, b); });
+    // Delegated, because the service gallery adds its button later. data-catalogo="web" opens the web pages catalog
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('[data-catalogo]');
+      if (b) catOpen(1, b, b.dataset.catalogo);
     });
     document.getElementById('catClose').addEventListener('click', catClose);
     document.getElementById('catNext').addEventListener('click', catNext);
@@ -934,10 +992,14 @@
       }
     });
 
-    // Shareable links: #catalogo opens the cover, #catalogo-12 opens page 12
+    // Shareable links: #catalogo opens the cover, #catalogo-12 page 12, #catalogo-web the web pages catalog
     var catFromHash = function(){
-      var m = location.hash.match(/^#catalogo(?:-(\d+))?$/);
-      if (m && cat.hidden) catOpen(m[1] ? +m[1] : 1, null);
+      var m = location.hash.match(/^#catalogo(-web)?(?:-(\d+))?$/);
+      if (!m || !cat.hidden) return;
+      var from = document.createElement('a');
+      from.href = document.referrer;
+      catBackTo = !!m[1] && from.host === location.host && from.pathname.indexOf('/paginas-web') === 0 && history.length > 1;
+      catOpen(m[2] ? +m[2] : 1, null, m[1] ? 'web' : 'calendarios');
     };
     window.addEventListener('hashchange', catFromHash);
     catFromHash();

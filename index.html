@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es-PE">
+<!-- Campaign switch: data-campana="calendarios" (almanacs) or "web" (web pages). Preview with /?campana=web -->
+<html lang="es-PE" data-campana="calendarios">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -878,7 +879,40 @@
     <li><a class="gp-card" href="/paginas-web/#plan-premium"><img src="/paginas-web/assets/img/portafolio/premium-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Premium</b><span class="gp-price">S/&nbsp;1,497</span><small>Como la web que estás viendo</small></span></a></li>
     <li><a class="gp-card" href="/paginas-web/#plan-mini"><img src="/paginas-web/assets/img/portafolio/mini-web-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Mini web</b><span class="gp-price">S/&nbsp;247</span><small>Una sola pantalla</small></span></a></li>
     </ul>
-    <a class="btn btn-amarillo" href="/paginas-web/">Ver todos los planes y ejemplos</a>
+    <div class="gp-actions">
+      <button class="btn btn-azul" type="button" data-catalogo="web" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Hojear el catálogo</button>
+      <a class="btn btn-amarillo" href="/paginas-web/">Ver todos los planes y ejemplos</a>
+    </div>
+  </div>
+</template>
+
+<!-- "web" campaign: what replaces the almanac pieces when data-campana="web" (see js/main.js) -->
+<template data-camp-for=".camp-strip"><button class="camp-strip-btn" type="button" data-catalogo="web" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span><b>Nuevo:</b> Catálogo de páginas web</span><span class="camp-strip-go"><span class="camp-strip-more">Míralo aquí</span> <span aria-hidden="true">→</span></span></button></template>
+<template data-camp-for="#catFloat"><button class="cat-float-open" type="button" data-catalogo="web" aria-haspopup="dialog" aria-label="Catálogo web: ábrelo"><img src="assets/catalogo-web/pagina-01-mini.webp" alt="" width="220" height="256" decoding="async"><span class="cat-float-tag" aria-hidden="true">Catálogo web</span></button>
+  <button class="cat-float-x" id="catFloatX" type="button" aria-label="Ocultar catálogo"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></template>
+<template data-camp-for=".teaser"><span>Nuevo: tu negocio en internet</span> <span aria-hidden="true">→</span></template>
+<template data-camp-for=".catband">
+  <div class="wrap catband-in">
+    <div class="catband-txt rv">
+      <span class="eyebrow catband-badge">Nuevo servicio</span>
+      <h2 class="sec-title" id="catbandTitle">Catálogo de <span class="catband-year">páginas web</span></h2>
+      <p class="catband-lead">Hojéalo como si lo tuvieras en la mano: mira cada plan con su precio y elige el que va con tu negocio.</p>
+      <ul class="catband-facts">
+        <li><b>4</b><span>planes</span></li>
+        <li><b class="cb-from">S/&nbsp;247</b><span>precio desde</span></li>
+        <li><b>1 año</b><span>incluido</span></li>
+      </ul>
+      <div class="catband-actions">
+        <button class="btn btn-cat btn-big" type="button" data-catalogo="web" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Mira el catálogo</button>
+        <a class="catband-link" href="/paginas-web/">o ve los planes y ejemplos →</a>
+      </div>
+    </div>
+    <button class="catband-book rv" type="button" data-catalogo="web" aria-haspopup="dialog" aria-label="Ábreme: catálogo de páginas web">
+      <span class="cb-page cb-p1"><img src="assets/catalogo-web/pagina-03-mini.webp" alt="" width="220" height="256" loading="lazy" decoding="async"></span>
+      <span class="cb-page cb-p2"><img src="assets/catalogo-web/pagina-11-mini.webp" alt="" width="220" height="256" loading="lazy" decoding="async"></span>
+      <span class="cb-cover"><img src="assets/catalogo-web/portada.webp" alt="" width="460" height="537" loading="lazy" decoding="async"></span>
+      <span class="cb-tag" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Ábreme</span>
+    </button>
   </div>
 </template>
 

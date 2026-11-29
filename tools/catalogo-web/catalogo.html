@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>Catálogo de páginas web</title>
+<style>
+/* Source of the web pages catalog: 14 pages of 700x817 px, exported at 2x by build.mjs.
+   Prices and texts come from /paginas-web/ (window.DATA), never typed here.
+   Minimum text is 21px so a page can still be read full width on a phone. */
+@font-face{font-family:'Outfit';font-weight:100 900;src:url(/assets/fonts/outfit-latin.woff2) format('woff2')}
+:root{--navy:#0A1F6E;--blue:#1339C9;--yellow:#FFC72C;--red:#E8112D;--red-d:#B3122B;--cream:#FFF4D9;--soft:#E7ECFF;--muted:#4F5675}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;color:var(--navy);background:#ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:700px 817px;margin:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+.p{position:relative;width:700px;height:817px;overflow:hidden;background:var(--cream);padding:42px 50px 64px;display:flex;flex-direction:column;break-after:page}
+.p:last-child{break-after:auto}
+.p.navy{background:linear-gradient(165deg,var(--blue),var(--navy) 70%);color:#fff}
+.p.yellow{background:var(--yellow)}
+.num{position:absolute;bottom:20px;left:50px;right:50px;display:flex;justify-content:space-between;font-size:17px;font-weight:600;color:var(--muted)}
+.navy .num{color:#C9D3FF}.yellow .num{color:var(--navy)}
+h1,h2{font-weight:900;letter-spacing:-.03em;line-height:1}
+h2{font-size:50px}
+.pk p{line-height:1.2}.kick{display:inline-block;align-self:flex-start;background:var(--red-d);color:#fff;font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase;padding:6px 18px;border-radius:99px;margin-bottom:14px}
+.sub{font-size:24px;line-height:1.3;color:var(--muted);margin-top:12px}
+.navy .sub{color:#DCE3FF}
+.bar{height:10px;width:110px;border-radius:9px;background:var(--yellow);margin:16px 0 0}
+.lap{border-radius:16px;overflow:hidden;border:9px solid #0B1440;border-bottom-width:18px;background:#0B1440}
+.lap img,.ph img{display:block;width:100%}
+.ph{border-radius:30px;overflow:hidden;border:8px solid #0B1440;background:#0B1440}
+.cta{display:block;text-align:center;background:#25D366;color:#06301A;font-weight:800;font-size:27px;padding:18px;border-radius:99px}
+.feats{display:grid;gap:11px;font-size:24px;line-height:1.22;font-weight:500}
+.feats li{position:relative;padding-left:40px}
+.feats li::before{content:'';position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--blue)}
+.feats li::after{content:'';position:absolute;left:9px;top:8px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.navy .feats li::before{background:var(--yellow)}.navy .feats li::after{border-color:var(--navy)}
+.price{font-weight:900;font-size:92px;letter-spacing:-.05em;line-height:1}
+.price small{font-size:44px;letter-spacing:0}
+.meta{display:flex;gap:12px;margin-top:auto;margin-bottom:18px}
+.meta span{flex:1;background:#fff;border-radius:16px;padding:13px 16px;font-size:22px;font-weight:700;line-height:1.2}
+.navy .meta span{background:rgba(255,255,255,.13)}
+/* cover */
+.cover{padding:0;background:linear-gradient(165deg,#1F4BE8,var(--navy) 72%);color:#fff}
+.cover .rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 78%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 14deg)}
+.cover .brand{position:relative;display:flex;align-items:center;gap:16px;padding:38px 46px 0;font-weight:800;font-size:28px;line-height:1.05}
+.cover .brand img{width:76px;height:76px;border-radius:50%}
+.cover .brand small{display:block;font-size:19px;font-weight:600;color:#C9D3FF;margin-top:5px}
+.cover h1{position:relative;font-size:102px;padding:30px 46px 0}
+.cover h1 em{font-style:normal;color:var(--yellow)}
+.cover .tag{position:relative;margin:24px 46px 0;align-self:flex-start;background:var(--red);font-size:30px;font-weight:800;padding:11px 24px;border-radius:14px;transform:rotate(-2deg)}
+.cover .lap{position:absolute;left:46px;bottom:46px;width:500px}
+.cover .ph{position:absolute;right:40px;bottom:30px;width:170px;height:330px;transform:rotate(4deg)}
+/* rows, steps, boxes */
+.rows{display:grid;gap:11px;margin-top:20px;flex:1;align-content:space-between}
+.row{display:flex;align-items:center;gap:20px;background:#fff;border-radius:20px;padding:11px 24px;border-left:12px solid var(--c,var(--blue))}
+.row b{display:block;font-size:29px;font-weight:800;line-height:1.1}
+.row p{font-size:22px;line-height:1.25;color:var(--muted);margin-top:4px}
+.row>div{flex:1}
+.row .pr{font-size:42px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.row .pr small{font-size:22px}
+.yellow .row p{color:#3B4266}
+.n{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-size:28px;font-weight:900}
+.shots{position:relative;flex:1;margin-top:26px}
+.shots .lap{width:520px}
+.shots .ph{position:absolute;right:0;bottom:0;width:215px;height:440px}
+.shots .note{position:absolute;left:0;bottom:6px;width:355px;font-size:25px;font-weight:700;line-height:1.28}
+.shots .note a{display:block;margin-top:16px;background:var(--navy);color:#fff;border-radius:99px;padding:13px 20px;text-align:center;font-size:24px}
+.packs{display:grid;gap:14px;margin-top:16px;flex:1}
+.pk{position:relative;background:#fff;color:var(--navy);border-radius:20px;padding:12px 22px;display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-content:center}
+.pk.best{background:var(--yellow)}
+.pk b{font-size:31px;font-weight:900}
+.pk .pr{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1;text-align:right}
+.pk .pr small{font-size:24px}
+.pk p{font-size:21px;line-height:1.25;color:#3B4266}
+.pk .sv{justify-self:end;align-self:start;background:var(--red-d);color:#fff;font-weight:800;font-size:20px;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.fine{font-size:20px;line-height:1.22;color:#DCE3FF;margin-top:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:25px;margin-top:6px}
+.tbl td{padding:4px 0;border-bottom:2px solid rgba(255,255,255,.18)}
+.tbl td:last-child{text-align:right;font-weight:800}
+.tbl tr:last-child td{border:0}
+.light .tbl td{border-color:#DDE3F5}
+.box{background:#fff;border-radius:20px;padding:12px 24px;margin-top:12px}
+.box h3{font-size:29px;font-weight:800;line-height:1.1}
+.box p{font-size:22px;line-height:1.3;color:var(--muted);margin-top:5px}
+.box.dark{background:var(--navy);color:#fff}.box.dark p{color:#DCE3FF}
+.back{align-items:center;text-align:center;justify-content:center;gap:20px}
+.back img{width:170px;height:170px;border-radius:50%}
+.back h2{font-size:70px}.back h2 em{font-style:normal;color:var(--yellow)}
+.back .cta{font-size:42px;padding:22px 46px}
+.back p{font-size:26px;line-height:1.4;color:#DCE3FF}
+/* In the flip book the pages are images: links must not look like buttons (the PDF keeps them) */
+.img .cta{background:none;color:inherit;padding:6px 0}
+.img .back .cta{color:var(--yellow);padding:0}
+.img .shots .note a{display:none}
+</style>
+</head>
+<body>
+<script>
+(function () {
+  var D = window.DATA;
+  var SHOT = '/screenshots/catalogo-web/';
+  var plan = function (id) { return D.plans.filter(function (p) { return p.id === id; })[0]; };
+  var wa = function (t) { return 'https://wa.me/51999759353?text=' + encodeURIComponent(t); };
+  var pages = [];
+  var page = function (cls, html) { pages.push({ cls: cls, html: html }); };
+  var price = function (v) { return '<small>S/</small> ' + v; };
+  var lap = function (s) { return '<div class="lap"><img src="' + SHOT + s + '-pc.jpg" alt=""></div>'; };
+  var ph = function (s) { return '<div class="ph"><img src="' + SHOT + s + '-movil.jpg" alt=""></div>'; };
+  var li = function (a) { return a.map(function (x) { return '<li>' + x + '</li>'; }).join(''); };
+
+  page('cover', '<div class="rays"></div><div class="brand"><img src="/assets/img/logo.webp" alt=""><span>Imprenta María Auxiliadora<small>Chosica · Páginas web</small></span></div><h1>Tu negocio,<br><em>en internet</em></h1><div class="tag">Catálogo de páginas web</div>' + lap('premium') + ph('premium'));
+
+  page('', '<span class="kick">¿Por qué una web?</span><h2>Ya te buscan en el celular</h2><div class="bar"></div><div class="rows">' +
+    [['Te encuentran', 'Tu web queda lista para aparecer en Google cuando busquen lo que vendes.', '#1339C9'],
+     ['Te escriben al instante', 'El botón de WhatsApp abre el chat con el mensaje ya escrito.', '#0E8A4F'],
+     ['Saben llegar', 'Tu dirección y tu horario, con enlace a Google Maps.', '#B3122B'],
+     ['Ven lo que ofreces', 'Tus productos, servicios y fotos, siempre abiertos.', '#FFC72C'],
+     ['Es tuya', 'La web y el dominio quedan a tu nombre.', '#0A1F6E']].map(function (r) { return '<div class="row" style="--c:' + r[2] + '"><div><b>' + r[0] + '</b><p>' + r[1] + '</p></div></div>'; }).join('') + '</div>');
+
+  page('yellow', '<h2>Los planes, de un vistazo</h2><div class="rows">' + D.plans.map(function (p) {
+    return '<div class="row" style="--c:#0A1F6E"><div><b>' + p.name + '</b><p>' + p.desc + '</p></div><span class="pr">' + price(p.price) + '</span></div>';
+  }).join('') + '</div><p style="font-size:22px;font-weight:600;margin-top:20px;line-height:1.3">Precios con IGV. El primer año va incluido. ' + D.valid + '.</p>');
+
+  [['emprendedor', '', 'Mira el ejemplo completo en nuestra web.'], ['negocio', 'navy', 'Con galería, filtros y formulario de pedido.'], ['premium', '', 'Es nuestra propia web: ábrela y pruébala.']].forEach(function (x) {
+    var p = plan(x[0]);
+    page(x[1], '<span class="kick">' + (p.tag || 'Plan') + '</span><h2>' + p.name + '</h2><p class="sub">' + p.desc + '</p><p class="price" style="margin:14px 0 18px">' + price(p.price) + '</p><ul class="feats">' + li(p.feats) + '</ul><div class="meta">' + p.meta.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div><a class="cta" href="' + wa('Hola, vi el catálogo de páginas web y me interesa el plan ' + p.name + '.') + '">WhatsApp 999 759 353</a>');
+    page(x[1] === 'navy' ? '' : 'yellow', '<h2>' + (x[0] === 'premium' ? 'Así se ve la nuestra' : 'Así se vería la tuya') + '</h2><div class="shots">' + lap(x[0]) + ph(x[0]) + '<div class="note">' + x[2] + '<a href="' + (x[0] === 'premium' ? 'https://www.imprentamariaauxiliadora.com/' : 'https://www.imprentamariaauxiliadora.com/paginas-web/' + x[0] + '/') + '">Ver en vivo</a></div></div>');
+  });
+
+  var m = plan('mini');
+  page('', '<span class="kick">Más económico</span><h2>Mini web</h2><p class="sub">' + m.desc + '</p><div style="position:relative;flex:1;margin-top:18px"><div style="width:370px"><p class="price" style="font-size:88px">' + price(m.price) + '</p><p style="font-size:25px;font-weight:700;color:#1339C9;margin:4px 0 20px">' + m.addon + '</p><ul class="feats">' + li(m.feats) + '</ul><p style="font-size:22px;font-weight:700;margin-top:20px;line-height:1.35">' + m.meta.join('<br>') + '</p></div><div class="ph" style="position:absolute;right:0;top:0;width:205px;height:400px"><img src="' + SHOT + 'mini-web-movil.jpg" alt=""></div></div><a class="cta" href="' + wa('Hola, vi el catálogo de páginas web y me interesa la Mini web.') + '">WhatsApp 999 759 353</a>');
+
+  page('navy', '<span class="kick">Web + impresos</span><h2>Paquetes que te ahorran</h2><div class="packs">' + D.packs.map(function (k, i) {
+    return '<div class="pk' + (i === 1 ? ' best' : '') + '"><b>' + k.name + '</b><span class="pr">' + price(k.price) + '</span><p>' + k.items.map(function (x) { return x.replace(' a todo color, ambas caras', ''); }).join(' + ') + '</p><span class="sv">' + k.save + '</span></div>';
+  }).join('') + '</div><p class="fine">' + D.packsNote + '</p>');
+
+  page('light', '<span class="kick">Desde el segundo año</span><h2>Sin sorpresas después</h2><p class="sub">El primer año ya va incluido. Después eliges:</p>' +
+    '<div class="box"><h3>A · ' + D.opts[0].title + '</h3><p style="font-size:28px;font-weight:800;color:#0A1F6E">' + D.opts[0].price + '</p></div>' +
+    '<div class="box"><h3>B · ' + D.opts[1].title + '</h3><table class="tbl">' + D.opts[1].rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table><p>La opción A se paga aparte.</p></div>' +
+    '<div class="box dark"><h3>C · ' + D.opts[2].title + '</h3><table class="tbl" style="color:#fff">' + D.opts[2].rows.map(function (r) { return '<tr style="--l:1"><td style="border-color:#2E469E">' + r[0] + '</td><td style="border-color:#2E469E;color:#FFC72C">' + r[1] + '</td></tr>'; }).join('') + '</table></div>');
+
+  page('yellow', '<span class="kick">Google Maps</span><h2 style="font-size:66px">Que te encuentren en el mapa</h2><p style="font-size:33px;line-height:1.32;font-weight:600;margin-top:26px">' + D.maps + '</p><svg viewBox="0 0 24 24" width="190" height="190" style="margin:auto" fill="#B3122B"><path d="M12 1.5a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8"/><circle cx="12" cy="9.5" r="3.2" fill="#fff"/></svg><a class="cta" href="' + wa('Hola, quiero poner mi negocio en Google Maps.') + '">WhatsApp 999 759 353</a>');
+
+  page('', '<span class="kick">Cómo trabajamos</span><h2>Tu web en 4 pasos</h2><div class="rows">' + D.steps.map(function (s, i) {
+    return '<div class="row" style="border:0;padding:20px 24px"><span class="n">' + (i + 1) + '</span><div><b>' + s[0] + '</b><p>' + s[1] + '</p></div></div>';
+  }).join('') + '</div>');
+
+  page('', '<span class="kick">Preguntas</span><h2>Lo que más nos preguntan</h2>' + D.faq.slice(0, 4).map(function (q) { return '<div class="box"><h3 style="font-size:26px">' + q[0] + '</h3><p>' + q[1] + '</p></div>'; }).join(''));
+
+  page('navy back', '<img src="/assets/img/logo.webp" alt=""><h2>¿Hablamos<br>de <em>tu web</em>?</h2><p>Te asesoramos sin compromiso y te decimos<br>qué plan va con tu negocio.</p><a class="cta" href="' + wa('Hola, vi el catálogo de páginas web y quisiera más información.') + '">999 759 353</a><p>Av. 28 de Julio 422, Chosica<br><b>imprentamariaauxiliadora.com/paginas-web</b></p>');
+
+  document.body.insertAdjacentHTML('beforeend', pages.map(function (p, i) {
+    var plain = i === 0 || i === pages.length - 1;
+    return '<section class="p ' + p.cls + '">' + p.html + (plain ? '' : '<div class="num"><span>Imprenta María Auxiliadora</span><span>' + (i + 1) + '</span></div>') + '</section>';
+  }).join(''));
+})();
+</script>
+</body>
+</html>

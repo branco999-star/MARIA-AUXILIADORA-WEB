@@ -1293,7 +1293,7 @@ test.describe("web pages service and Google files", () => {
       const r = await new AxeBuilder({ page }).include("#gal").analyze();
       expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
     }
-    await page.locator(".gal-planes .btn").click();
+    await page.locator(".gal-planes .btn-amarillo").click();
     await expect(page).toHaveURL(/\/paginas-web\/?$/);
     // Other services keep their gallery without plans
     await page.goto("/");
@@ -1348,5 +1348,129 @@ test.describe("web pages service and Google files", () => {
     expect(ld.telephone).toBe("+51999759353");
     const allow = fs.readFileSync(".vercelignore", "utf8");
     for (const f of ["!paginas-web/", "!robots.txt", "!sitemap.xml"]) expect(allow).toContain(f);
+  });
+});
+
+test.describe("web pages catalog and campaign switch", () => {
+  const { scrape } = require("../tools/catalogo-web/scrape.cjs");
+  const count = page => page.locator("#catCount");
+
+  test("the catalog has the same prices and texts as /paginas-web/ (if this fails, rebuild it: node tools/catalogo-web/build.mjs)", async ({ page }) => {
+    await page.goto("/paginas-web/");
+    const now = await page.evaluate(scrape);
+    const built = await (await page.request.get("/assets/catalogo-web/datos.json")).json();
+    expect(built).toEqual(now);
+    expect(now.plans.map(p => p.price)).toEqual(["497", "897", "1,497", "247"]);
+    await page.goto("/?campana=web");
+    await expect(page.locator(".cb-from")).toHaveText(new RegExp(now.plans.find(p => p.id === "mini").price + "$"));
+    for (let i = 1; i <= 16; i++) for (const s of ["", "-mini"]) expect((await page.request.head("/assets/catalogo-web/pagina-" + String(i).padStart(2, "0") + s + ".webp")).ok()).toBe(true);
+  });
+
+  test("today's campaign is still the almanacs, and the web catalog stays out of their way", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".camp-strip")).toContainText("calendarios 2027");
+    await expect(page.locator("#inicio .scene")).toHaveCount(7);
+    await expect(page.locator('[data-catalogo="web"]')).toHaveCount(0);
+    const files = [];
+    page.on("request", q => { if (q.url().includes("/assets/catalogo-web/")) files.push(q.url()); });
+    await page.reload({ waitUntil: "networkidle" });
+    expect(files).toEqual([]);
+  });
+
+  test("from the service gallery the web catalog opens, turns pages, has its own index and gives the focus back", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const card = await openService(page, "creacion-de-paginas-web");
+    await page.locator('#galBody [data-catalogo="web"]').click();
+    await expect(page.locator("#cat")).toBeVisible();
+    await expect(page.locator("#gal")).toBeHidden();
+    await expect(page.locator("#catTitle")).toHaveText("Catálogo de páginas web");
+    await expect(count(page)).toHaveText("Página 1 de 16");
+    await page.locator("#catNext").click();
+    await expect(count(page)).toHaveText("Páginas 2 y 3 de 16");
+    await expect(page.locator(".cat-right img")).toHaveAttribute("src", "assets/catalogo-web/pagina-03.webp");
+    await expect(page.locator(".cat-right img")).toHaveAttribute("alt", /Los planes, de un vistazo/);
+    await page.locator("#catIndexBtn").click();
+    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(16);
+    await page.getByRole("button", { name: /Paquetes web/ }).click();
+    await expect(count(page)).toHaveText("Páginas 10 y 11 de 16");
+    expect(decodeURIComponent(await page.locator("#catWa").getAttribute("href"))).toContain("catálogo de páginas web en la página web y me interesa lo de las páginas 10 y 11 (Paquetes web + impresos)");
+    const r = await new AxeBuilder({ page }).include("#cat").analyze();
+    expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
+    await page.keyboard.press("End");
+    await expect(count(page)).toHaveText("Página 16 de 16");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#cat")).toBeHidden();
+    await expect(card).toBeFocused();
+    // The almanac catalog is untouched afterwards
+    await page.locator(".camp-strip-btn").click();
+    await expect(page.locator("#catTitle")).toHaveText("Catálogo de calendarios 2027");
+    await expect(count(page)).toHaveText("Página 1 de 66");
+    await page.locator("#catIndexBtn").click();
+    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(66);
+  });
+
+  test("#catalogo-web is a shareable link; opened from /paginas-web/, closing goes back there", async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto("/#catalogo-web-4");
+    await expect(count(page)).toHaveText("Página 4 de 16");
+    await page.locator("#catClose").click();
+    await expect(page).toHaveURL(/\/$/);
+    await page.goto("/paginas-web/");
+    await page.locator(".hero-cat").click();
+    await expect(count(page)).toHaveText("Página 1 de 16");
+    await page.locator("#catNext").click();
+    await expect(count(page)).toHaveText("Página 2 de 16");
+    await page.locator("#catClose").click();
+    await expect(page).toHaveURL(/\/paginas-web\/?$/);
+  });
+
+  for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
+    test("with the web campaign, every main spot promotes the web catalog at " + viewport.width + "px", async ({ page }) => {
+      const errors = [];
+      page.on("pageerror", e => errors.push(e.message));
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/?campana=web");
+      await expect(page.locator("#inicio .scene")).toHaveCount(5);
+      await expect(page.locator("#inicio .scene-dot")).toHaveCount(5);
+      await expect(page.locator("#catbandTitle")).toHaveText("Catálogo de páginas web");
+      await page.getByRole("button", { name: "Ver escena 2: Páginas web" }).click();
+      await expect(page.locator(".scene-ad")).toBeVisible();
+      await expect(page.locator(".scene-ad")).toHaveAttribute("aria-label", /^2 de 5/);
+      await page.getByRole("button", { name: /Ver escena 3/ }).click();
+      await expect(page.locator('#inicio .scene[data-scene="3"]')).toBeVisible();
+      for (const s of [".camp-strip-btn", ".cat-float-open", ".catband-book"]) {
+        await page.locator(s).click();
+        await expect(count(page)).toHaveText("Página 1 de 16");
+        await page.keyboard.press("Escape");
+        await expect(page.locator(s)).toBeFocused();
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      for (const s of [".camp-strip", "#catFloat", ".catband"]) {
+        await page.locator(s).scrollIntoViewIfNeeded();
+        await page.waitForTimeout(700);
+        const r = await new AxeBuilder({ page }).include(s).analyze();
+        expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
+      }
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test("/paginas-web/ passes axe and its bundles section is first-class: menu, hero and savings", async ({ page }) => {
+    for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/paginas-web/");
+      await expect(page.locator(".hero-packs")).toContainText("337");
+      await expect(page.locator(".pack-stamp")).toHaveText(["Ahorras S/\u00a015", "Ahorras S/\u00a052", "Ahorras S/\u00a085"]);
+      // Each saving is really the sum of the items minus the bundle price
+      const sums = await page.$$eval(".pack", ps => ps.map(p => { const n = e => +e.textContent.replace(/[^0-9]/g, ""); return [...p.querySelectorAll("dd")].reduce((s, d) => s + n(d), 0) - n(p.querySelector(".pack-price")) - n(p.querySelector(".pack-stamp")); }));
+      expect(sums).toEqual([0, 0, 0]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      const r = await new AxeBuilder({ page }).analyze();
+      expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
+    }
   });
 });

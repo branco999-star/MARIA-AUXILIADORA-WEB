@@ -263,3 +263,50 @@ section[id]{scroll-margin-top:84px}
 .packs-note{margin-top:var(--s5);text-align:center}
 .packs-small{margin-top:var(--s2);text-align:center;color:var(--muted);font-size:.92rem}
 @media (min-width:960px){.packs-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Bundles, loud version: the shop front's blue, yellow and red ---------- */
+.packs{position:relative;overflow:hidden;isolation:isolate;padding:var(--s8) 0;background:linear-gradient(165deg,#1F4BE8,#0A1F6E 75%);color:#fff}
+.packs::before{content:'';position:absolute;z-index:-1;left:-20%;right:-20%;top:-300px;bottom:0;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 15deg)}
+.packs-hero{display:grid;gap:var(--s5);align-items:center;margin-bottom:var(--s7)}
+.packs-kick{display:inline-block;padding:8px 20px;border-radius:14px;background:#E8112D;color:#fff;font-family:var(--f-title);font-size:1.35rem;font-weight:800;transform:rotate(-2deg);box-shadow:0 5px 0 #8F0E20}
+.packs-head h2{margin-top:var(--s4);font-size:clamp(2.5rem,7vw,4.2rem);font-weight:900;letter-spacing:-.035em;line-height:1}
+.packs-head h2 em{font-style:normal;color:#FFC72C}
+.packs-head h2 + p{margin-top:var(--s4);font-size:1.2rem;color:#DCE3FF;max-width:30em}
+.packs-big{margin-top:var(--s4);font-size:1.25rem;font-weight:600}
+.packs-big b{font-size:2.6rem;font-weight:900;letter-spacing:-.03em;color:#FFC72C;vertical-align:-4px}
+.packs-art{width:100%;max-width:560px;height:auto;margin-inline:auto;font-family:var(--f-title)}
+.pa-float{animation:paFloat 5s ease-in-out infinite}
+.pa-2{animation-delay:-1.6s}.pa-3{animation-delay:-3.2s}
+@keyframes paFloat{50%{transform:translateY(-9px)}}
+.packs .pack{color:var(--ink);border:0;border-top:10px solid #E8112D;border-radius:var(--r-lg);box-shadow:0 12px 24px rgba(4,10,40,.25),0 30px 60px rgba(4,10,40,.3);transition:transform .25s ease}
+.packs .pack:hover{transform:translateY(-6px)}
+.packs .pack-best{background:#FFC72C;border-top-color:#fff}
+.packs .pack h3{font-size:1.8rem;font-weight:800}
+.packs .pack-price{font-size:4rem;font-weight:900}
+.packs .pack .pack-save{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:#3B4266}
+.packs .pack-best .pack-price small{color:#3B4266}
+.packs .pack .pack-stamp{padding:5px 14px;border-radius:10px;background:#B3122B;color:#fff;font-size:1.05rem;font-weight:800;transform:rotate(-3deg)}
+.packs .pack-best .pack-list div{border-bottom-color:rgba(10,31,110,.3)}
+.packs .pack-best .pack-rec{background:#0A1F6E;color:#fff;font-size:.82rem}
+.packs-note{font-size:1.1rem}
+.packs .packs-small{color:#C9D3FF}
+.packs :focus-visible{outline-color:#FFC72C}
+.packs .pack :focus-visible{outline-color:#0A1F6E}
+.nav a.nav-hot{color:#B3122B;font-weight:700}
+.hero-packs{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:var(--s5);padding:8px 20px;border-radius:14px;background:#FFC72C;color:#0A1F6E;font-size:1.1rem;text-decoration:none;transform:rotate(-1.5deg);transition:transform .18s ease}
+.hero-packs:hover{transform:rotate(0) scale(1.03)}
+.hero-packs:active{transform:scale(.97)}
+@media (min-width:960px){
+  .packs-hero{grid-template-columns:1.15fr 1fr}
+  .packs-grid{align-items:center}
+  .packs .pack-best{padding-block:var(--s6)}
+}
+@media (prefers-reduced-motion:reduce){.pa-float{animation:none}.packs .pack,.hero-packs{transition:none}}
+
+/* Link to the flip-book catalog (opens in the main site's viewer) */
+.hero-cat{display:inline-flex;align-items:center;gap:12px;min-height:56px;margin:var(--s5) var(--s4) 0 0;padding:4px 18px 4px 6px;border-radius:14px;background:var(--paper);border:2px solid var(--accent);color:var(--accent);font-size:1.1rem;font-weight:700;text-decoration:none;vertical-align:middle;transition:transform .18s ease}
+.hero-cat img{border-radius:6px;transform:rotate(-4deg)}
+.hero-cat:hover{transform:translateY(-2px)}
+.hero-cat:active{transform:scale(.97)}
+.hero-packs{vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.hero-cat{transition:none}}
