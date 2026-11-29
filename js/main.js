@@ -286,7 +286,7 @@
   }
   enlazar(promos);
   enlazar(Array.prototype.slice.call(document.querySelectorAll('.cuadro')));
-  enlazar(Array.prototype.slice.call(document.querySelectorAll('.ad-zoom')));
+  enlazar(Array.prototype.slice.call(document.querySelectorAll('.cartel-zoom')));
   document.getElementById('lbClose').addEventListener('click', close);
   document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
   document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });

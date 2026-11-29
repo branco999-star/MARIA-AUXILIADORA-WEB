@@ -610,11 +610,11 @@ test.describe("hero almanac campaign scenes", () => {
     await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
     const web = page.locator('#inicio .scene[data-scene="4"]');
     await expect(web).toBeVisible();
-    await expect(web.locator(".ad-zoom img")).toHaveAttribute("src", "assets/img/anuncio-paginas-web.webp");
-    await expect(web.locator(".ad-zoom img")).toHaveAttribute("alt", /tu negocio ahora en internet/);
+    await expect(web.locator(".cartel-zoom img")).toHaveAttribute("src", "assets/img/anuncio-paginas-web.webp");
+    await expect(web.locator(".cartel-zoom img")).toHaveAttribute("alt", /tu negocio ahora en internet/);
     await expect(web.getByRole("link", { name: /Quiero mi página web/ })).toHaveAttribute("href", /wa\.me\/51999759353\?text=/);
     // Tapping the ad opens it large in the viewer, without prev/next arrows; Escape returns to the ad
-    const zoom = web.locator(".ad-zoom");
+    const zoom = web.locator(".cartel-zoom");
     await zoom.click();
     const lb = page.locator("#lb");
     await expect(lb).toHaveClass(/open/);
@@ -651,8 +651,8 @@ test.describe("hero almanac campaign scenes", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
-    await expect(page.locator(".ad-hint")).toBeVisible();
-    await page.locator(".ad-zoom").click();
+    await expect(page.locator(".cartel-hint")).toBeVisible();
+    await page.locator(".cartel-zoom").click();
     const pic = page.locator("#lb .lb-pic");
     await expect(page.locator("#lb .lb-hint")).toBeVisible();
     const { scrollW, clientW, start } = await pic.evaluate(e => ({ scrollW: e.scrollWidth, clientW: e.clientWidth, start: e.scrollLeft }));
@@ -1271,7 +1271,7 @@ test.describe("brand palette", () => {
 test.describe("web pages service and Google files", () => {
   test("the site links to /paginas-web/ from the hero ad, services, products, footer and mobile menu", async ({ page }) => {
     await page.goto("/");
-    for (const s of [".scene-ad", ".sec-sub", ".card.c8", "footer", "#mobileMenu"]) await expect(page.locator(s + ' a[href="/paginas-web/"]'), s).toHaveCount(1);
+    for (const s of [".scene-cartel", ".sec-sub", ".card.c8", "footer", "#mobileMenu"]) await expect(page.locator(s + ' a[href="/paginas-web/"]'), s).toHaveCount(1);
     await page.locator('footer a[href="/paginas-web/"]').click();
     await expect(page).toHaveURL(/\/paginas-web\/?$/);
     await expect(page.locator(".plan")).toHaveCount(4);
@@ -1307,9 +1307,9 @@ test.describe("web pages service and Google files", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).evaluate(b => b.click());
     await page.waitForTimeout(1000);
-    const box = await page.locator(".ad-actions").boundingBox();
+    const box = await page.locator(".cartel-actions").boundingBox();
     expect(box.y + box.height).toBeLessThanOrEqual(850);
-    await page.locator(".ad-spot").click();
+    await page.locator(".cartel-spot").click();
     await expect(page).toHaveURL(/\/paginas-web\/?#planes$/);
   });
 
@@ -1318,7 +1318,7 @@ test.describe("web pages service and Google files", () => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/");
       await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
-      const link = page.locator('.scene-ad a[href="/paginas-web/"]');
+      const link = page.locator('.scene-cartel a[href="/paginas-web/"]');
       await expect(link).toBeVisible();
       await page.waitForTimeout(900);
       // Nothing from the hero may sit on top of the button
@@ -1438,8 +1438,8 @@ test.describe("web pages catalog and campaign switch", () => {
       await expect(page.locator("#inicio .scene-dot")).toHaveCount(5);
       await expect(page.locator("#catbandTitle")).toHaveText("Catálogo de páginas web");
       await page.getByRole("button", { name: "Ver escena 2: Páginas web" }).click();
-      await expect(page.locator(".scene-ad")).toBeVisible();
-      await expect(page.locator(".scene-ad")).toHaveAttribute("aria-label", /^2 de 5/);
+      await expect(page.locator(".scene-cartel")).toBeVisible();
+      await expect(page.locator(".scene-cartel")).toHaveAttribute("aria-label", /^2 de 5/);
       await page.getByRole("button", { name: /Ver escena 3/ }).click();
       await expect(page.locator('#inicio .scene[data-scene="3"]')).toBeVisible();
       for (const s of [".camp-strip-btn", ".cat-float-open", ".catband-book"]) {
@@ -1544,23 +1544,46 @@ test.describe("hero ad has no empty hole", () => {
       const m = await page.evaluate(() => {
         const bottom = e => e.getBoundingClientRect().bottom, kids = s => Math.max(...[...s.children].map(bottom)) - Math.min(...[...s.children].map(e => e.getBoundingClientRect().top));
         const all = [...document.querySelectorAll(".scene")];
-        return { gap: document.querySelector(".scene-ctl").getBoundingClientRect().top - bottom(document.querySelector(".ad-plans")), hero: document.querySelector(".scenes").offsetHeight, first: kids(all[0]), over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll(".ad-plan")].filter(a => a.offsetHeight < 44 || a.scrollWidth > a.clientWidth + 1).length };
+        return { gap: document.querySelector(".scene-ctl").getBoundingClientRect().top - bottom(document.querySelector(".cartel-plans")), hero: document.querySelector(".scenes").offsetHeight, first: kids(all[0]), over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll(".cartel-plan")].filter(a => a.offsetHeight < 44 || a.scrollWidth > a.clientWidth + 1).length };
       });
       expect(m.gap).toBeLessThanOrEqual(110);
       expect(m.gap).toBeGreaterThanOrEqual(10);
       expect(m.hero).toBeLessThanOrEqual(m.first + 12);
       expect(m.over).toBeLessThanOrEqual(0);
       expect(m.small).toBe(0);
-      const r = await new AxeBuilder({ page }).include(".scene-ad").analyze();
+      const r = await new AxeBuilder({ page }).include(".scene-cartel").analyze();
       expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
     });
   }
 
   test("the plans in the ad have the same prices as /paginas-web/", async ({ page }) => {
     await page.goto("/");
-    const inAd = await page.$$eval(".ad-plan", as => as.map(a => [a.getAttribute("href").split("#")[1], a.querySelector(".ad-plan-price").textContent.replace(/[^0-9,]/g, "")]));
+    const inAd = await page.$$eval(".cartel-plan", as => as.map(a => [a.getAttribute("href").split("#")[1], a.querySelector(".cartel-plan-price").textContent.replace(/[^0-9,]/g, "")]));
     expect(inAd).toHaveLength(4);
     await page.goto("/paginas-web/");
     for (const [id, price] of inAd) expect((await page.locator("#" + id + " .price").textContent()).match(/[0-9,]+/)[0]).toBe(price);
+  });
+});
+
+test.describe("ad blockers must not hide our own content", () => {
+  for (const path of ["/", "/?campana=web", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/"]) {
+    test("no class, id or file name on " + path + " looks like advertising", async ({ page }) => {
+      await page.goto(path);
+      const bad = await page.evaluate(() => [...document.querySelectorAll("*")].flatMap(e => [...e.classList, e.id, (e.getAttribute("src") || "").split("/").pop()].filter(n => /^(ad|ads|adv|advert|advertising|banner|sponsor|sponsored)([-_]|$)/i.test(n))));
+      expect([...new Set(bad)]).toEqual([]);
+    });
+  }
+
+  test("with the blockers' rules on, the three posters of the hero are still visible", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    // Generic rules taken from EasyList and AdGuard that used to hide them
+    await page.addStyleTag({ content: ".ad-card,.ad-wrap,.ad-hint,.ad-spot,.ad-banner,.ad-box,.ads{display:none!important}" });
+    for (const [i, img] of [[4, "anuncio-paginas-web"], [5, "anuncio-horario"], [6, "anuncio-pagos"]]) {
+      await page.evaluate(n => document.querySelector('.scene-dot[data-goto="' + n + '"]').click(), i);
+      const el = page.locator('#inicio img[src*="' + img + '"]');
+      await expect(el).toBeVisible();
+      expect((await el.boundingBox()).height).toBeGreaterThan(150);
+    }
   });
 });
