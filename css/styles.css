@@ -1425,3 +1425,50 @@ button.cat-peek:focus-visible{outline-offset:6px}
 @media (min-width:768px){ .gp-list{grid-template-columns:repeat(4,1fr)} }
 /* The other scenes are taller: pin the ad to the top instead of centering it */
 .scenes .scene-ad{align-items:start;align-content:start}
+
+/* ============ TU NEGOCIO EN INTERNET (ad between promotions and star products) ============ */
+.rubros{position:relative;overflow:hidden;isolation:isolate;padding:84px 0;background:#FFC72C;color:#0A1F6E}
+.rubros::before{content:'';position:absolute;inset:-40%;z-index:-1;background:repeating-conic-gradient(from 0deg at 72% 50%, rgba(255,255,255,.28) 0 5deg, transparent 5deg 13deg)}
+.rubros-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+.rubros-title{font-size:clamp(2.7rem,6.4vw,4.6rem);font-weight:900;letter-spacing:-.04em;line-height:.98}
+.rubros-lead{margin-top:20px;font-size:1.22rem;line-height:1.45}
+.rubros-price{display:inline-block;margin-top:22px;padding:8px 18px;border-radius:14px;background:#B3122B;color:#fff;font-size:1.08rem;font-weight:600;line-height:1.3;transform:rotate(-1.5deg)}
+.rubros-price b{font-size:1.65rem;font-weight:900;letter-spacing:-.02em}
+.rubros-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.browser{border-radius:24px;overflow:hidden;background:#fff;border:5px solid #0A1F6E;box-shadow:0 12px 28px rgba(90,60,0,.22), 0 34px 70px rgba(90,60,0,.26)}
+.browser-bar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;background:#0A1F6E;color:#fff}
+.browser-dots{display:flex;gap:6px;flex:none}
+.browser-dots i{width:11px;height:11px;border-radius:50%;background:#E8112D}
+.browser-dots i:nth-child(2){background:#FFC72C}.browser-dots i:nth-child(3){background:#25D366}
+.browser-url{position:relative;flex:1;min-width:0;height:46px;display:flex;align-items:center;justify-content:center;border-radius:99px;background:#fff;color:#4F5675;font-size:1.12rem;font-weight:600;overflow:hidden;white-space:nowrap}
+/* All the words share one grid cell so the bar never changes size */
+.browser-url{display:grid;grid-template-columns:auto auto auto}
+.browser-url span:first-child{grid-area:1/1;text-align:right}
+.browser-url span:last-child{grid-area:1/3}
+.browser-url b{grid-area:1/2;text-align:center;padding-inline:3px;color:#1339C9;font-weight:900;opacity:0;transform:translateY(22px);transition:opacity .3s ease, transform .45s var(--ease-spring)}
+.browser-url b.on{opacity:1;transform:none}
+.browser-url b.off{transform:translateY(-22px)}
+.browser-pause{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;transition:transform .2s ease}
+.browser-pause:hover{transform:scale(1.08)}
+.browser-pause:active{transform:scale(.94)}
+.browser-pause:focus-visible{outline-color:#FFC72C}
+.browser-pause .i-play,.browser-pause[aria-pressed="true"] .i-pause{display:none}
+.browser-pause[aria-pressed="true"] .i-play{display:inline}
+.rubros-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
+.rubros-list li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 8px;border-radius:16px;background:#E7ECFF;font-weight:700;line-height:1.2;text-align:center;transition:transform .3s var(--ease-spring)}
+.rubros-list svg{color:#1339C9}
+.rubros-list li.on{transform:scale(1.07);background:#0A1F6E;color:#fff}
+.rubros-list li.on svg{color:#FFC72C}
+.rubros-list .rubros-more{background:#B3122B;color:#fff;font-size:1.15rem;font-weight:800}
+.rubros :focus-visible{outline-color:#0A1F6E}
+@media (max-width:980px){ .rubros-in{grid-template-columns:1fr;gap:40px} }
+@media (max-width:640px){
+  .rubros{padding:64px 0}
+  .browser-dots{display:none}
+  .browser-bar{padding:8px;gap:8px}
+  .browser-url{font-size:clamp(.76rem,3.9vw,1.05rem)}
+  .rubros-list{gap:8px;padding:12px}
+  .rubros-list li{min-height:92px;font-size:.88rem;padding:8px 4px}
+  .rubros-actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){ .browser-url b,.rubros-list li,.browser-pause{transition:none} .browser-pause{display:none} }

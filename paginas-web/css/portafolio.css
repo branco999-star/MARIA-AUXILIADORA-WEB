@@ -315,3 +315,11 @@ section[id]{scroll-margin-top:84px}
 .ideal{margin-top:var(--s3);padding:10px 14px;border-left:4px solid var(--accent-bright);border-radius:0 var(--r-sm) var(--r-sm) 0;background:var(--accent-soft);color:var(--ink);line-height:1.4}
 .plan-top .ideal{background:#1B3390;color:#fff}
 .plan-top .ideal b{color:var(--accent-bright)}
+
+/* ---------- Who it is for: strip under the hero ---------- */
+.who-for{padding:var(--s6) 0;background:#FFC72C;color:#0A1F6E;text-align:center}
+.who-for h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800}
+.who-for ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:var(--s4)}
+.who-for li{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;background:#fff;font-weight:600}
+.who-for svg{color:#1339C9}
+.who-for .who-more{background:#B3122B;color:#fff}

@@ -140,4 +140,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Interruptor de campaña: `data-campana="calendarios"` o `"web"` en la etiqueta `<html>` de `index.html`. Cambia la franja roja, la mini portada, la franja grande y el orden de la portada. Vista previa sin publicar nada: `/?campana=web`
 - [x] Sección «Web + impresos» destacada en `/paginas-web/` (fondo azul, ilustración, sellos de ahorro, acceso desde la portada y el menú)
 - [x] Cada plan dice para quién es («Ideal si…»), en la página y en el catálogo; la etiqueta «Recomendado» se queda en Negocio
+- [x] Anuncio «Tu negocio en internet» entre Promociones y Productos estrella: barra de navegador que cambia de rubro (con botón de pausa; quieta con «reducir movimiento») y franja de rubros en `/paginas-web/`
+- [x] Las direcciones de ejemplo llevan espacios («TU RESTAURANTE») para no enviar a nadie a webs ajenas: tunegocio.com ya es de otra persona
+- [x] Imagen cuadrada del anuncio: `node tools/anuncio-cuadrado/build.mjs <archivo.jpg>` (con el servidor en marcha)
 - [ ] Alta en Google Search Console y envío del sitemap

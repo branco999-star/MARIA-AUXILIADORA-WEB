@@ -1475,3 +1475,60 @@ test.describe("web pages catalog and campaign switch", () => {
     }
   });
 });
+
+test.describe("ad: your business on the internet", () => {
+  const S = "#tu-negocio-en-internet";
+
+  test("sits between promotions and star products, with the price of /paginas-web/ and no address that could be someone else's", async ({ page }) => {
+    await page.goto("/");
+    expect(await page.$eval(S, e => [e.previousElementSibling.id, e.nextElementSibling.id])).toEqual(["promociones", "productos"]);
+    await expect(page.locator(S + " h2")).toHaveText("Tu negocio en internet");
+    await expect(page.locator(S + " .rubros-lead")).toContainText("pequeños negocios, MYPES y empresas");
+    await expect(page.locator(S + " .rubros-list li")).toHaveCount(9);
+    await expect(page.locator(S + ' a[href="/paginas-web/"]')).toHaveCount(1);
+    await expect(page.locator(S + " a.btn-wa")).toHaveAttribute("href", /wa.me.51999759353/);
+    // Every word in the address bar has a space: it cannot be typed as a real domain
+    for (const w of await page.locator("#rubrosUrl b").allTextContents()) expect(w).toContain(" ");
+    const price = (await page.locator(S + " .rubros-price b").textContent()).replace(/[^0-9]/g, "");
+    await page.goto("/paginas-web/");
+    expect((await page.locator("#plan-mini .price").textContent()).match(/[0-9]+/)[0]).toBe(price);
+    await expect(page.locator(".who-for li")).toHaveCount(9);
+  });
+
+  test("the address bar changes, the button pauses it, and it stays still with reduced motion", async ({ page }) => {
+    await page.goto("/");
+    const word = page.locator("#rubrosUrl b.on");
+    await expect(word).toHaveText("TU NEGOCIO AQUÍ");
+    await page.locator(S + " .browser").scrollIntoViewIfNeeded();
+    await expect(word).toHaveText("TU RESTAURANTE", { timeout: 6000 });
+    await expect(page.locator(S + " li.on")).toHaveText("Restaurantes");
+    await page.locator("#rubrosPause").click();
+    await expect(page.locator("#rubrosPause")).toHaveAttribute("aria-pressed", "true");
+    const now = await word.textContent();
+    await page.waitForTimeout(4200);
+    await expect(word).toHaveText(now);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await page.locator(S + " .browser").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(4200);
+    await expect(word).toHaveText("TU NEGOCIO AQUÍ");
+    await expect(page.locator("#rubrosPause")).toBeHidden();
+  });
+
+  for (const width of [320, 375, 768, 1440]) for (const colorScheme of ["light", "dark"]) {
+    test("every word fits in the bar and axe passes at " + width + "px (" + colorScheme + ")", async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/");
+      await page.locator(S).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(800);
+      const cut = await page.evaluate(() => { const bar = document.getElementById("rubrosUrl").getBoundingClientRect(); const f = document.querySelector("#rubrosUrl span:first-child").getBoundingClientRect(), l = document.querySelector("#rubrosUrl span:last-child").getBoundingClientRect(); return f.left < bar.left + 4 || l.right > bar.right - 4; });
+      expect(cut).toBe(false);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      await page.locator("#rubrosPause").click();
+      await page.waitForTimeout(500);
+      const res = await new AxeBuilder({ page }).include(S).analyze();
+      expect(res.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
+    });
+  }
+});

@@ -1020,6 +1020,33 @@
     });
   }
 
+  /* Anuncio «Tu negocio en internet»: la barra del navegador va cambiando de rubro */
+  var rubros = document.getElementById('tu-negocio-en-internet');
+  if (rubros && !reduceMotion && 'IntersectionObserver' in window){
+    var rbWords = rubros.querySelectorAll('#rubrosUrl b'), rbItems = rubros.querySelectorAll('.rubros-list li');
+    var rbBtn = document.getElementById('rubrosPause');
+    var rbIdx = 0, rbTimer = null, rbSeen = false, rbPaused = false;
+    var rbNext = function(){
+      rbWords.forEach(function(w, i){ w.classList.toggle('off', i === rbIdx); w.classList.remove('on'); });
+      rbIdx = (rbIdx + 1) % rbWords.length;
+      rbWords[rbIdx].classList.remove('off');
+      rbWords[rbIdx].classList.add('on');
+      // Word 0 is "TU NEGOCIO AQUÍ"; the rest match the list, in order
+      rbItems.forEach(function(li, i){ li.classList.toggle('on', i === rbIdx - 1); });
+    };
+    var rbPlay = function(){
+      clearInterval(rbTimer);
+      rbTimer = rbSeen && !rbPaused && !document.hidden ? setInterval(rbNext, 1900) : null;
+    };
+    new IntersectionObserver(function(es){ rbSeen = es[0].isIntersecting; rbPlay(); }, { threshold: .25 }).observe(rubros.querySelector('.browser'));
+    document.addEventListener('visibilitychange', rbPlay);
+    rbBtn.addEventListener('click', function(){
+      rbPaused = !rbPaused;
+      rbBtn.setAttribute('aria-pressed', rbPaused ? 'true' : 'false');
+      rbPlay();
+    });
+  }
+
   /* Formulario -> WhatsApp */
   document.getElementById('cotiza').addEventListener('submit', function(e){
     e.preventDefault();
