@@ -4,6 +4,9 @@
 !css/
 !js/
 !assets/
+!paginas-web/
+!robots.txt
+!sitemap.xml
 
 # Explicitly excluded (already covered by the allowlist above)
 /Almanaques/

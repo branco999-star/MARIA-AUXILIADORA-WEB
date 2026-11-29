@@ -126,3 +126,11 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - La web está en https://www.imprentamariaauxiliadora.com/ (dominio propio; también responde en mariaauxiliadora-ruby.vercel.app). Ya puesta en `og:url`, `og:image` y `canonical`.
 - Confirmar que siguen vigentes: oferta del 10 % por la web, "Graduación 2026" y "Más de una década".
 - Los vídeos y PDFs de las carpetas de material original no se usan todavía. Para añadir vídeos hace falta `ffmpeg` (no instalado).
+
+## Servicio de páginas web y Google (2026-11-29)
+
+- [x] `/paginas-web/`: planes, paquetes web + impresos y ejemplos. Se edita en `NEGOCIOS/PÁGINAS WEB/paginas-web` y se copia aquí
+- [x] Enlaces desde la escena 5 de la portada, Servicios, Productos, el pie y el menú móvil
+- [x] `robots.txt`, `sitemap.xml` y datos estructurados con los datos ya publicados
+- [x] `.vercelignore` permite publicar lo nuevo
+- [ ] Alta en Google Search Console y envío del sitemap

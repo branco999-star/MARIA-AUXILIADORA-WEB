@@ -1389,3 +1389,11 @@ button.cat-peek:focus-visible{outline-offset:6px}
 .cat-sound .snd-off,.cat-sound.is-off .snd-on{display:none}
 .cat-sound.is-off .snd-off{display:block}
 .cat-sound.is-off{opacity:.75}
+
+/* ===== Links to the web pages service (/paginas-web/) ===== */
+.web-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+.web-link:hover{text-decoration-thickness:2px}
+.web-link:active{opacity:.7}
+.card.c8 .web-link{color:inherit}
+[data-theme="dark"] .sec-sub .web-link{color:var(--azul-txt)}
+.ad-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}

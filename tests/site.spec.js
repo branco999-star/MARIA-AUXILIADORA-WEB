@@ -1267,3 +1267,51 @@ test.describe("brand palette", () => {
     });
   }
 });
+
+test.describe("web pages service and Google files", () => {
+  test("the site links to /paginas-web/ from the hero ad, services, products, footer and mobile menu", async ({ page }) => {
+    await page.goto("/");
+    for (const s of [".scene-ad", ".sec-sub", ".card.c8", "footer", "#mobileMenu"]) await expect(page.locator(s + ' a[href="/paginas-web/"]'), s).toHaveCount(1);
+    await page.locator('footer a[href="/paginas-web/"]').click();
+    await expect(page).toHaveURL(/\/paginas-web\/?$/);
+    await expect(page.locator(".plan")).toHaveCount(4);
+    await expect(page.locator(".pack")).toHaveCount(3);
+  });
+
+  test("both hero ad buttons fit on a phone and on a desktop", async ({ page }) => {
+    for (const width of [375, 768, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
+      const link = page.locator('.scene-ad a[href="/paginas-web/"]');
+      await expect(link).toBeVisible();
+      await page.waitForTimeout(900);
+      // Nothing from the hero may sit on top of the button
+      expect(await link.evaluate(a => { a.scrollIntoView({ block: "center" }); const r = a.getBoundingClientRect(); return a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), String(width)).toBe(true);
+    }
+  });
+
+  test("the service pages load without errors or missing files", async ({ page }) => {
+    const bad = [];
+    page.on("response", r => { if (r.url().includes("localhost") && r.status() >= 400) bad.push(r.status() + " " + r.url()); });
+    page.on("pageerror", e => bad.push(e.message));
+    for (const p of ["", "emprendedor/", "negocio/", "mini-web/", "mini-web-2/"]) {
+      await page.goto("/paginas-web/" + p);
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } });
+    }
+    expect(bad).toEqual([]);
+  });
+
+  test("robots.txt, sitemap and structured data are valid and published", async ({ page }) => {
+    const fs = require("fs");
+    expect(await (await page.request.get("/robots.txt")).text()).toContain("Sitemap: https://www.imprentamariaauxiliadora.com/sitemap.xml");
+    const map = await (await page.request.get("/sitemap.xml")).text();
+    for (const p of ["", "paginas-web/"]) expect(map).toContain("<loc>https://www.imprentamariaauxiliadora.com/" + p + "</loc>");
+    await page.goto("/");
+    const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    expect(ld["@type"]).toBe("LocalBusiness");
+    expect(ld.telephone).toBe("+51999759353");
+    const allow = fs.readFileSync(".vercelignore", "utf8");
+    for (const f of ["!paginas-web/", "!robots.txt", "!sitemap.xml"]) expect(allow).toContain(f);
+  });
+});
