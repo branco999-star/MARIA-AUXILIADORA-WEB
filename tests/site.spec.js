@@ -614,7 +614,7 @@ test.describe("hero almanac campaign scenes", () => {
     await expect(web.locator("img")).toHaveAttribute("alt", /tu negocio ahora en internet/);
     await expect(web.getByRole("link", { name: /Quiero mi página web/ })).toHaveAttribute("href", /wa\.me\/51999759353\?text=/);
     // Tapping the ad opens it large in the viewer, without prev/next arrows; Escape returns to the ad
-    const zoom = web.locator(".ad-zoom");
+    const zoom = web.locator(".cartel-zoom");
     await zoom.click();
     const lb = page.locator("#lb");
     await expect(lb).toHaveClass(/open/);
@@ -651,8 +651,8 @@ test.describe("hero almanac campaign scenes", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
-    await expect(page.locator(".ad-hint")).toBeVisible();
-    await page.locator(".ad-zoom").click();
+    await expect(page.locator(".cartel-hint")).toBeVisible();
+    await page.locator(".cartel-zoom").click();
     const pic = page.locator("#lb .lb-pic");
     await expect(page.locator("#lb .lb-hint")).toBeVisible();
     const { scrollW, clientW, start } = await pic.evaluate(e => ({ scrollW: e.scrollWidth, clientW: e.clientWidth, start: e.scrollLeft }));
@@ -1266,4 +1266,10 @@ test.describe("brand palette", () => {
       expect(offenders).toEqual([]);
     });
   }
+});
+
+test("ad blockers must not hide our own posters: no class or id looks like advertising", async ({ page }) => {
+  await page.goto("/");
+  const bad = await page.evaluate(() => [...document.querySelectorAll("*")].flatMap(e => [...e.classList, e.id].filter(n => /^(ad|ads|adv|advert|banner|sponsor)([-_]|$)/i.test(n))));
+  expect([...new Set(bad)]).toEqual([]);
 });
