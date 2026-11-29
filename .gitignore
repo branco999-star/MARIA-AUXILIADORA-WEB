@@ -77,3 +77,8 @@ desktop.ini
 CLAUDE.md
 /Logo Imprenta María Auxiliadora.pdf
 /genericas/
+
+# Original audio spots (voice recordings): never commit them
+/Spot voz nino/
+/spot *.mp3*
+/spot *.mpeg
