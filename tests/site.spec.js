@@ -218,7 +218,7 @@ test("images have alt, size attributes, WebP and lazy loading below the fold", a
   const imgs = await page.$$eval("main img, nav img, footer img", els => els.map(i => ({
     src: i.getAttribute("src"), alt: i.getAttribute("alt"), w: i.getAttribute("width"), h: i.getAttribute("height"), lazy: i.getAttribute("loading"),
   })));
-  expect(imgs.length).toBe(74);
+  expect(imgs.length).toBe(78);
   for (const i of imgs) {
     expect(i.alt, i.src).not.toBeNull();
     expect(i.w && i.h, i.src).toBeTruthy();
@@ -610,8 +610,8 @@ test.describe("hero almanac campaign scenes", () => {
     await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
     const web = page.locator('#inicio .scene[data-scene="4"]');
     await expect(web).toBeVisible();
-    await expect(web.locator("img")).toHaveAttribute("src", "assets/img/anuncio-paginas-web.webp");
-    await expect(web.locator("img")).toHaveAttribute("alt", /tu negocio ahora en internet/);
+    await expect(web.locator(".ad-zoom img")).toHaveAttribute("src", "assets/img/anuncio-paginas-web.webp");
+    await expect(web.locator(".ad-zoom img")).toHaveAttribute("alt", /tu negocio ahora en internet/);
     await expect(web.getByRole("link", { name: /Quiero mi página web/ })).toHaveAttribute("href", /wa\.me\/51999759353\?text=/);
     // Tapping the ad opens it large in the viewer, without prev/next arrows; Escape returns to the ad
     const zoom = web.locator(".ad-zoom");
@@ -1531,4 +1531,36 @@ test.describe("ad: your business on the internet", () => {
       expect(res.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
     });
   }
+});
+
+test.describe("hero ad has no empty hole", () => {
+  for (const [width, height] of [[320, 700], [375, 800], [430, 930], [600, 900], [768, 1024], [936, 790], [980, 800], [1024, 768], [1366, 650], [1440, 850], [1920, 950]]) {
+    test("at " + width + "px the plans fill the space under the buttons without making the hero taller", async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/");
+      await page.evaluate(() => document.querySelector('.scene-dot[data-goto="4"]').click());
+      await page.waitForTimeout(500);
+      const m = await page.evaluate(() => {
+        const bottom = e => e.getBoundingClientRect().bottom, kids = s => Math.max(...[...s.children].map(bottom)) - Math.min(...[...s.children].map(e => e.getBoundingClientRect().top));
+        const all = [...document.querySelectorAll(".scene")];
+        return { gap: document.querySelector(".scene-ctl").getBoundingClientRect().top - bottom(document.querySelector(".ad-plans")), hero: document.querySelector(".scenes").offsetHeight, first: kids(all[0]), over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll(".ad-plan")].filter(a => a.offsetHeight < 44 || a.scrollWidth > a.clientWidth + 1).length };
+      });
+      expect(m.gap).toBeLessThanOrEqual(110);
+      expect(m.gap).toBeGreaterThanOrEqual(10);
+      expect(m.hero).toBeLessThanOrEqual(m.first + 12);
+      expect(m.over).toBeLessThanOrEqual(0);
+      expect(m.small).toBe(0);
+      const r = await new AxeBuilder({ page }).include(".scene-ad").analyze();
+      expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
+    });
+  }
+
+  test("the plans in the ad have the same prices as /paginas-web/", async ({ page }) => {
+    await page.goto("/");
+    const inAd = await page.$$eval(".ad-plan", as => as.map(a => [a.getAttribute("href").split("#")[1], a.querySelector(".ad-plan-price").textContent.replace(/[^0-9,]/g, "")]));
+    expect(inAd).toHaveLength(4);
+    await page.goto("/paginas-web/");
+    for (const [id, price] of inAd) expect((await page.locator("#" + id + " .price").textContent()).match(/[0-9,]+/)[0]).toBe(price);
+  });
 });

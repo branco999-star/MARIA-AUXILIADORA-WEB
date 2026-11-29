@@ -143,4 +143,5 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Anuncio «Tu negocio en internet» entre Promociones y Productos estrella: barra de navegador que cambia de rubro (con botón de pausa; quieta con «reducir movimiento») y franja de rubros en `/paginas-web/`
 - [x] Las direcciones de ejemplo llevan espacios («TU RESTAURANTE») para no enviar a nadie a webs ajenas: tunegocio.com ya es de otra persona
 - [x] Imagen cuadrada del anuncio: `node tools/anuncio-cuadrado/build.mjs <archivo.jpg>` (con el servidor en marcha)
+- [x] Anuncio de la portada sin huecos en ningún tamaño: debajo de los botones salen los 4 planes con captura y precio, y la portada no cambia de altura
 - [ ] Alta en Google Search Console y envío del sitemap
