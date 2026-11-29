@@ -133,7 +133,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Enlaces desde la escena 5 de la portada, Servicios, Productos, el pie y el menú móvil
 - [x] `robots.txt`, `sitemap.xml` y datos estructurados con los datos ya publicados
 - [x] `.vercelignore` permite publicar lo nuevo
-- [x] Anuncio de la portada: la franja «¿Quieres ver un ejemplo?» lleva a los planes (en pantallas anchas) y los dos botones se ven sin bajar en un portátil de 850 px de alto
+- [x] Anuncio de la portada: la franja «¿Quieres ver un ejemplo?» lleva a los planes (en pantallas anchas); en ordenador la imagen se ve grande (hasta 1040 px)
 - [x] Servicios → «Creación de páginas web»: la galería muestra primero los 4 planes con captura y precio (los mismos que `/paginas-web/`) y un botón a la página completa
 - [x] Catálogo de páginas web (16 páginas) en el mismo visor que el de calendarios: se abre desde la galería «Creación de páginas web», desde `/paginas-web/` y con el enlace `#catalogo-web`
 - [x] El catálogo toma precios y textos de `/paginas-web/`; un test avisa si dejan de coincidir. Para rehacerlo, con el servidor en marcha: `node tools/catalogo-web/build.mjs [archivo.pdf]`
@@ -143,5 +143,5 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Anuncio «Tu negocio en internet» entre Promociones y Productos estrella: barra de navegador que cambia de rubro (con botón de pausa; quieta con «reducir movimiento») y franja de rubros en `/paginas-web/`
 - [x] Las direcciones de ejemplo llevan espacios («TU RESTAURANTE») para no enviar a nadie a webs ajenas: tunegocio.com ya es de otra persona
 - [x] Imagen cuadrada del anuncio: `node tools/anuncio-cuadrado/build.mjs <archivo.jpg>` (con el servidor en marcha)
-- [x] Anuncio de la portada sin huecos en ningún tamaño: debajo de los botones salen los 4 planes con captura y precio, y la portada no cambia de altura
+- [x] Anuncio de la portada sin huecos en ningún tamaño: en celular y tablet, debajo de los botones salen 4 capturas con «Ver ejemplo» (sin precios); la portada no cambia de altura entre escenas
 - [ ] Alta en Google Search Console y envío del sitemap

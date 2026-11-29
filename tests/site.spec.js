@@ -1302,13 +1302,13 @@ test.describe("web pages service and Google files", () => {
     await expect(page.locator(".gp-card")).toHaveCount(0);
   });
 
-  test("the yellow strip of the hero ad leads to the plans, and the buttons are on the first screen of a laptop", async ({ page }) => {
+  test("the yellow strip of the hero ad leads to the plans, and on desktop the ad is shown big", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 850 });
     await page.goto("/");
     await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).evaluate(b => b.click());
     await page.waitForTimeout(1000);
-    const box = await page.locator(".cartel-actions").boundingBox();
-    expect(box.y + box.height).toBeLessThanOrEqual(850);
+    expect((await page.locator(".cartel-zoom").boundingBox()).width).toBeGreaterThanOrEqual(1030);
+    await expect(page.locator(".cartel-plans")).toBeHidden();
     await page.locator(".cartel-spot").click();
     await expect(page).toHaveURL(/\/paginas-web\/?#planes$/);
   });
@@ -1535,7 +1535,7 @@ test.describe("ad: your business on the internet", () => {
 
 test.describe("hero ad has no empty hole", () => {
   for (const [width, height] of [[320, 700], [375, 800], [430, 930], [600, 900], [768, 1024], [936, 790], [980, 800], [1024, 768], [1366, 650], [1440, 850], [1920, 950]]) {
-    test("at " + width + "px the plans fill the space under the buttons without making the hero taller", async ({ page }) => {
+    test("at " + width + "px nothing is left empty under the buttons, and the hero is only as tall as it needs to be", async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/");
@@ -1544,11 +1544,12 @@ test.describe("hero ad has no empty hole", () => {
       const m = await page.evaluate(() => {
         const bottom = e => e.getBoundingClientRect().bottom, kids = s => Math.max(...[...s.children].map(bottom)) - Math.min(...[...s.children].map(e => e.getBoundingClientRect().top));
         const all = [...document.querySelectorAll(".scene")];
-        return { gap: document.querySelector(".scene-ctl").getBoundingClientRect().top - bottom(document.querySelector(".cartel-plans")), hero: document.querySelector(".scenes").offsetHeight, first: kids(all[0]), over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll(".cartel-plan")].filter(a => a.offsetHeight < 44 || a.scrollWidth > a.clientWidth + 1).length };
+        return { gap: document.querySelector(".scene-ctl").getBoundingClientRect().top - bottom(document.querySelector(innerWidth > 980 ? ".cartel-actions" : ".cartel-plans")), hero: document.querySelector(".scenes").offsetHeight, first: kids(all[0]), ad: kids(all[4]), over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll(".cartel-plan")].filter(a => a.getClientRects().length && (a.offsetHeight < 44 || a.scrollWidth > a.clientWidth + 1)).length };
       });
       expect(m.gap).toBeLessThanOrEqual(110);
       expect(m.gap).toBeGreaterThanOrEqual(10);
-      expect(m.hero).toBeLessThanOrEqual(m.first + 12);
+      // Phones and tablets: not taller than the first scene. Desktop: the big ad may be the tallest one
+      expect(m.hero).toBeLessThanOrEqual(width > 980 ? Math.max(m.first, m.ad) + 12 : m.first + 12);
       expect(m.over).toBeLessThanOrEqual(0);
       expect(m.small).toBe(0);
       const r = await new AxeBuilder({ page }).include(".scene-cartel").analyze();
@@ -1556,12 +1557,13 @@ test.describe("hero ad has no empty hole", () => {
     });
   }
 
-  test("the plans in the ad have the same prices as /paginas-web/", async ({ page }) => {
+  test("the ad shows no prices; on phones its four examples open pages that exist", async ({ page }) => {
+    await page.setViewportSize(MOBILE);
     await page.goto("/");
-    const inAd = await page.$$eval(".cartel-plan", as => as.map(a => [a.getAttribute("href").split("#")[1], a.querySelector(".cartel-plan-price").textContent.replace(/[^0-9,]/g, "")]));
-    expect(inAd).toHaveLength(4);
-    await page.goto("/paginas-web/");
-    for (const [id, price] of inAd) expect((await page.locator("#" + id + " .price").textContent()).match(/[0-9,]+/)[0]).toBe(price);
+    expect(await page.locator(".scene-cartel").textContent()).not.toMatch(/S\/|[0-9],[0-9]{3}/);
+    const links = await page.$$eval(".cartel-plan", as => as.map(a => a.getAttribute("href")));
+    expect(links).toEqual(["/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/#plan-premium", "/paginas-web/mini-web-2/"]);
+    for (const l of links) expect((await page.request.get(l)).ok(), l).toBe(true);
   });
 });
 
