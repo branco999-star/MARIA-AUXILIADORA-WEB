@@ -1278,17 +1278,16 @@ test.describe("web pages service and Google files", () => {
     await expect(page.locator(".pack")).toHaveCount(3);
   });
 
-  test("the 'Creación de páginas web' gallery shows the 4 plans first, with the same prices as /paginas-web/", async ({ page }) => {
+  test("the 'Creación de páginas web' gallery shows the 4 plans first, with a single price: the lowest one", async ({ page }) => {
     await page.goto("/paginas-web/");
-    const prices = {};
-    for (const id of ["emprendedor", "negocio", "premium", "mini"]) prices[id] = (await page.locator("#plan-" + id + " .price").innerText()).match(/[\d,]+/)[0];
+    const from = (await page.locator(".from-price").textContent()).replace(/[^0-9]/g, "");
     for (const width of [375, 1440]) for (const colorScheme of ["light", "dark"]) {
       await page.setViewportSize({ width, height: 800 });
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.goto("/");
       await openService(page, "creacion-de-paginas-web");
       await expect(page.locator(".gp-card")).toHaveCount(4);
-      for (const id in prices) await expect(page.locator(`.gp-card[href="/paginas-web/#plan-${id}"] .gp-price`)).toHaveText(new RegExp("^S/\\s" + prices[id] + "$"));
+      expect((await page.locator(".gal-planes").textContent()).match(/S\/.?[0-9,]+/g).map(x => x.replace(/[^0-9]/g, ""))).toEqual([from]);
       await expect(page.locator("#galBody .gal-thumb")).toHaveCount(2);
       const r = await new AxeBuilder({ page }).include("#gal").analyze();
       expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
@@ -1361,9 +1360,8 @@ test.describe("web pages catalog and campaign switch", () => {
     const built = await (await page.request.get("/assets/catalogo-web/datos.json")).json();
     expect(built).toEqual(now);
     for (const p of now.plans) expect(p.ideal, p.id).toMatch(/^Ideal si .{20,}/);
-    expect(now.plans.map(p => p.price)).toEqual(["497", "897", "1,497", "247"]);
     await page.goto("/?campana=web");
-    await expect(page.locator(".cb-from")).toHaveText(new RegExp(now.plans.find(p => p.id === "mini").price + "$"));
+    await expect(page.locator(".cb-from")).toHaveText(new RegExp(now.from + "$"));
     for (let i = 1; i <= 16; i++) for (const s of ["", "-mini"]) expect((await page.request.head("/assets/catalogo-web/pagina-" + String(i).padStart(2, "0") + s + ".webp")).ok()).toBe(true);
   });
 
@@ -1459,16 +1457,19 @@ test.describe("web pages catalog and campaign switch", () => {
     });
   }
 
-  test("/paginas-web/ passes axe and its bundles section is first-class: menu, hero and savings", async ({ page }) => {
+  test("/paginas-web/ passes axe and shows the promotion with totals and an end date", async ({ page }) => {
     for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/paginas-web/");
-      await expect(page.locator(".hero-packs")).toContainText("337");
-      await expect(page.locator(".pack-stamp")).toHaveText(["Ahorras S/\u00a015", "Ahorras S/\u00a052", "Ahorras S/\u00a085"]);
-      // Each saving is really the sum of the items minus the bundle price
-      const sums = await page.$$eval(".pack", ps => ps.map(p => { const n = e => +e.textContent.replace(/[^0-9]/g, ""); return [...p.querySelectorAll("dd")].reduce((s, d) => s + n(d), 0) - n(p.querySelector(".pack-price")) - n(p.querySelector(".pack-stamp")); }));
-      expect(sums).toEqual([0, 0, 0]);
+      await expect(page.locator(".hero-packs")).toContainText("Promoción");
+      await expect(page.locator(".pack-price")).toHaveText(["S/337", "S/1,037", "S/1,647"]);
+      await expect(page.locator(".pack-all")).toHaveText(["Llévate todo por", "Llévate todo por", "Llévate todo por"]);
+      await expect(page.locator("#pack-arranca")).toContainText("1 carnet enmicado");
+      await expect(page.locator("#pack-total")).toContainText("2 carnets enmicados");
+      await expect(page.locator(".packs-legal")).toContainText("25 de diciembre de 2026");
+      // The customer pays for the bundle, so nothing in it may be called free
+      expect((await page.locator("#paquetes").textContent()).toLowerCase()).not.toMatch(/gratis|regal/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       const r = await new AxeBuilder({ page }).analyze();
       expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
@@ -1491,7 +1492,7 @@ test.describe("ad: your business on the internet", () => {
     for (const w of await page.locator("#rubrosUrl b").allTextContents()) expect(w).toContain(" ");
     const price = (await page.locator(S + " .rubros-price b").textContent()).replace(/[^0-9]/g, "");
     await page.goto("/paginas-web/");
-    expect((await page.locator("#plan-mini .price").textContent()).match(/[0-9]+/)[0]).toBe(price);
+    expect((await page.locator(".from-price").textContent()).match(/[0-9]+/)[0]).toBe(price);
     await expect(page.locator(".who-for li")).toHaveCount(9);
   });
 
@@ -1587,5 +1588,33 @@ test.describe("ad blockers must not hide our own content", () => {
       await expect(el).toBeVisible();
       expect((await el.boundingBox()).height).toBeGreaterThan(150);
     }
+  });
+});
+
+test.describe("prices on request", () => {
+  for (const path of ["/", "/?campana=web", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/", "/assets/catalogo-web/datos.json"]) {
+    test("only 'Desde S/ 247' and the promotion totals are public on " + path, async ({ page }) => {
+      await page.goto(path);
+      const found = await page.evaluate(() => (document.documentElement.outerHTML.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").match(/S\/ ?[0-9]+(?:,[0-9]{3})*/g) || []).map(x => x.replace(/[^0-9,]/g, "")));
+      expect([...new Set(found)].filter(x => !["247", "337", "1,037", "1,647"].includes(x))).toEqual([]);
+    });
+  }
+
+  for (const [when, visible] of [["2026-12-25T23:30:00-05:00", true], ["2026-12-26T00:30:00-05:00", false]]) {
+    test("the promotion is " + (visible ? "still there on" : "gone after") + " December 25, Peru time (" + when + ")", async ({ page }) => {
+      await page.clock.setFixedTime(new Date(when));
+      await page.goto("/paginas-web/");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      for (const s of ["#paquetes", ".hero-packs", ".nav-hot"]) await expect(page.locator(s)).toBeVisible({ visible });
+    });
+  }
+
+  test("every plan asks for the price on WhatsApp", async ({ page }) => {
+    await page.goto("/paginas-web/");
+    await expect(page.locator(".plan .ask")).toHaveText(Array(4).fill("Pide tu precio por WhatsApp"));
+    // One button per plan, each closed inside its own card
+    expect(await page.$$eval(".plan", ps => ps.map(p => p.querySelectorAll(".btn-wa").length))).toEqual([1, 1, 1, 1]);
+    expect(await page.$$eval("#paquetes a", as => as.length)).toBe(3);
+    expect(await page.$$eval(".plan .btn-wa", as => as.every(a => a.href.startsWith("https://wa.me/51999759353?text=")))).toBe(true);
   });
 });

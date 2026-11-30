@@ -3,7 +3,6 @@
   {
    "id": "emprendedor",
    "name": "Emprendedor",
-   "price": "497",
    "addon": "",
    "tag": "",
    "desc": "Una página completa para que tus clientes te encuentren en Google y te escriban.",
@@ -22,7 +21,6 @@
   {
    "id": "negocio",
    "name": "Negocio",
-   "price": "897",
    "addon": "",
    "tag": "Recomendado",
    "desc": "Para mostrar tus productos o trabajos y recibir pedidos directo a tu WhatsApp.",
@@ -42,7 +40,6 @@
   {
    "id": "premium",
    "name": "Premium",
-   "price": "1,497",
    "addon": "",
    "tag": "El más completo",
    "desc": "Una web que destaca, como la nuestra: hecha a medida y con todo lo necesario para vender.",
@@ -63,8 +60,7 @@
   {
    "id": "mini",
    "name": "Mini web",
-   "price": "247",
-   "addon": "Con animación: S/ 297",
+   "addon": "También con animación",
    "tag": "",
    "desc": "Tu negocio en una sola pantalla, con su propio enlace para tus estados de WhatsApp e Instagram.",
    "ideal": "Ideal si estás empezando y quieres un enlace para compartir.",
@@ -83,82 +79,62 @@
   {
    "name": "Arranca",
    "price": "337",
-   "save": "Ahorras S/ 15",
    "items": [
     "Mini web",
     "1,000 tarjetas a todo color, ambas caras, con QR",
-    "Cartel con el QR de tu web"
+    "1 carnet enmicado con el QR de tu web"
    ]
   },
   {
    "name": "Negocio Completo",
    "price": "1,037",
-   "save": "Ahorras S/ 52",
    "items": [
     "Plan Negocio",
     "Ficha de Google Maps",
     "1,000 tarjetas a todo color, ambas caras, con QR",
-    "Cartel con QR para pedir reseñas"
+    "1 carnet enmicado con el QR de tu web"
    ]
   },
   {
    "name": "Premium Total",
    "price": "1,647",
-   "save": "Ahorras S/ 85",
    "items": [
     "Plan Premium, con Google Maps",
     "1,000 tarjetas a todo color, ambas caras, con QR",
     "1,000 volantes de 1/4 de hoja a todo color, ambas caras",
     "1 sello automático empresarial",
-    "Cartel con QR para pedir reseñas"
+    "2 carnets enmicados con el QR de tu web"
    ]
   }
  ],
- "packsNote": "¿Prefieres otro plan? Súmale lo que quieras: 1,000 tarjetas S/ 100 · 1,000 volantes S/ 100 · sello automático desde S/ 30 · cartel QR de 1/4 de hoja plastificado S/ 5.",
+ "from": "247",
+ "legal": "Promoción válida hasta el 25 de diciembre de 2026. Precios con IGV.",
  "opts": [
   {
    "title": "Dominio y alojamiento",
-   "price": "S/ 197 al año",
+   "desc": "Tu web sigue publicada. Los cambios sueltos se cotizan aparte.",
    "rows": []
   },
   {
    "title": "Mes a mes",
-   "price": "",
+   "desc": "Tus cambios, pagando cada mes. La opción A se paga aparte.",
    "rows": [
-    [
-     "Emprendedor",
-     "S/ 37/mes"
-    ],
-    [
-     "Negocio",
-     "S/ 57/mes"
-    ],
-    [
-     "Premium",
-     "S/ 97/mes"
-    ]
+    "Emprendedor: 2 cambios al mes",
+    "Negocio: 4 cambios al mes",
+    "Premium: 8 cambios al mes"
    ]
   },
   {
    "title": "Anual todo incluido",
-   "price": "",
+   "desc": "Dominio, alojamiento, seguridad y cambios en un solo pago. 2 meses gratis.",
    "rows": [
-    [
-     "Emprendedor",
-     "S/ 567/año"
-    ],
-    [
-     "Negocio",
-     "S/ 767/año"
-    ],
-    [
-     "Premium",
-     "S/ 1,167/año"
-    ]
+    "Emprendedor: 2 cambios al mes",
+    "Negocio: 4 cambios al mes",
+    "Premium: 8 cambios al mes"
    ]
   }
  ],
- "maps": "Te dejamos tu ficha de Google completa y verificada, con fotos, horario y WhatsApp. S/ 87, gratis en Premium. Con cartel de reseñas con QR para tu mostrador: S/ 97, que incluyen el diseño del cartel, la impresión y el plastificado.",
+ "maps": "Te dejamos tu ficha de Google completa y verificada, con fotos, horario y WhatsApp. Va incluida en Premium, y puedes sumarle un cartel de reseñas con QR para tu mostrador. Pregúntanos el precio por WhatsApp.",
  "steps": [
   [
    "Nos cuentas tu negocio",
@@ -179,6 +155,10 @@
  ],
  "faq": [
   [
+   "¿Cuánto cuesta?",
+   "Desde S/ 247, según el plan. Escríbenos de qué es tu negocio y te damos el precio exacto al momento, sin compromiso."
+  ],
+  [
    "¿Qué necesito para empezar?",
    "Tu logo, unas fotos de tu negocio o tus productos y los datos de contacto. Los textos también los aportas tú."
   ],
@@ -192,12 +172,12 @@
   ],
   [
    "¿Qué pasa después del primer año?",
-   "Eliges entre dominio y alojamiento (S/ 197 al año), mes a mes o el pago anual con todos tus cambios incluidos. La Mini web renueva por S/ 97 al año con tu .com, o S/ 57 sin él."
+   "Eliges entre dominio y alojamiento, mes a mes o el pago anual con todos tus cambios incluidos. Te decimos el precio de la renovación antes de empezar, para que no haya sorpresas."
   ],
   [
    "¿Y si quiero cambiar algo más adelante?",
    "Con mantenimiento, tus cambios del mes van incluidos y los hacemos en máximo 48 horas laborables. Sin mantenimiento, cada cambio se cotiza aparte. Los cambios no usados no se acumulan."
   ]
  ],
- "valid": "Válidos hasta el 30/06/2027"
+ "second": "El primer año ya va incluido. El precio de la renovación te lo decimos antes de empezar, por escrito. Después tú eliges cómo seguir."
 }

@@ -144,4 +144,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Las direcciones de ejemplo llevan espacios («TU RESTAURANTE») para no enviar a nadie a webs ajenas: tunegocio.com ya es de otra persona
 - [x] Imagen cuadrada del anuncio: `node tools/anuncio-cuadrado/build.mjs <archivo.jpg>` (con el servidor en marcha)
 - [x] Anuncio de la portada sin huecos en ningún tamaño: en celular y tablet, debajo de los botones salen 4 capturas con «Ver ejemplo» (sin precios); la portada no cambia de altura entre escenas
+- [x] Precios a pedido: en público solo «Desde S/ 247» y el total de las tres promociones; un test vigila que no aparezca ningún otro. La lista completa está fuera del proyecto
+- [x] Promoción web + impresos hasta el 25 de diciembre de 2026 (hora de Perú): después se oculta sola. Dice «Llévate todo por», nunca «gratis», porque el cliente paga el paquete
+- [x] La página avisa de que la renovación se comunica por escrito antes de empezar
 - [ ] Alta en Google Search Console y envío del sitemap
