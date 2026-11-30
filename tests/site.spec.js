@@ -1618,3 +1618,22 @@ test.describe("prices on request", () => {
     expect(await page.$$eval(".plan .btn-wa", as => as.every(a => a.href.startsWith("https://wa.me/51999759353?text=")))).toBe(true);
   });
 });
+
+test.describe("way back home from the web plans", () => {
+  for (const viewport of [MOBILE, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    test("at " + viewport.width + "px there is a button on the first screen and another at the end, and both go home", async ({ page }) => {
+      await page.setViewportSize(viewport);
+      for (const i of [0, 1]) {
+        await page.goto("/paginas-web/");
+        const back = page.locator(".back").nth(i);
+        await expect(back).toHaveText("Volver al inicio");
+        if (i === 0) await expect(back).toBeInViewport();
+        expect((await back.boundingBox()).height).toBeGreaterThanOrEqual(44);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+        await back.click();
+        expect(new URL(page.url()).pathname).toBe("/");
+        await expect(page.locator("h1")).toBeVisible();
+      }
+    });
+  }
+});

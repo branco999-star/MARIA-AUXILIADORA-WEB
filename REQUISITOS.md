@@ -147,4 +147,5 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Precios a pedido: en público solo «Desde S/ 247» y el total de las tres promociones; un test vigila que no aparezca ningún otro. La lista completa está fuera del proyecto
 - [x] Promoción web + impresos hasta el 25 de diciembre de 2026 (hora de Perú): después se oculta sola. Dice «Llévate todo por», nunca «gratis», porque el cliente paga el paquete
 - [x] La página avisa de que la renovación se comunica por escrito antes de empezar
+- [x] En los planes hay un botón «Volver al inicio» arriba y otro al final, que llevan a la portada de la imprenta
 - [ ] Alta en Google Search Console y envío del sitemap

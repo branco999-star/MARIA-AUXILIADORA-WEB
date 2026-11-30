@@ -333,3 +333,15 @@ p.addon{display:block;width:max-content;max-width:100%;margin-top:var(--s2)}
 .packs .pack-best .pack-list svg{background:#0A1F6E;color:#FFC72C}
 .packs-legal{margin-top:var(--s5);text-align:center;color:#DCE3FF}
 .opt-inc{display:grid;gap:6px;margin-top:auto;padding-top:var(--s3)}
+
+/* ---------- Way back to the printing shop's home page ---------- */
+.back-bar{background:#0A1F6E}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none}
+.back .ico{transform:rotate(180deg);transition:transform .2s ease}
+.back:hover .ico{transform:translateX(-4px) rotate(180deg)}
+.back:active{opacity:.75}
+.back:focus-visible{outline:3px solid #FFC72C;outline-offset:2px;border-radius:8px}
+.back-bar .back{color:#fff}
+.foot .back{padding:0 20px;border-radius:999px;background:#FFC72C;color:#0A1F6E}
+.foot .back:focus-visible{outline-color:#1339C9}
+@media (prefers-reduced-motion:reduce){.back .ico{transition:none}}
