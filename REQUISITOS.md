@@ -58,6 +58,9 @@ Web de una sola página para la Imprenta, Librería y Bazar "María Auxiliadora"
 - [x] La galería no descarga nada hasta que se abre una categoría (salvo las 8 miniaturas de portada del carrusel)
 - [x] Para regenerar la galería tras cambiar las carpetas: `FFMPEG=<ruta a ffmpeg.exe> node tools/build-gallery.mjs` (con `npm run serve` en marcha)
 
+- [x] Nuevo servicio «Vídeos promocionales» (28 servicios): en la lista de Imprenta, en el panel de iconos (la ✕ ocupa 3 filas y los 3 últimos quedan centrados), en el carrusel con 3 vídeos de muestra y en el formulario de cotización. Sin precio en la web (se cotiza por WhatsApp)
+- [x] Los vídeos de muestra solo llevan música propia (nada de «Feliz Navidad» ni canciones con derechos). Originales en la carpeta «Videos promocionales» (excluida de git)
+
 - [x] La web no usa morado ni fucsia (salvo los colores oficiales de Yape y Tunki en las formas de pago)
 
 ### Calidad

@@ -218,7 +218,7 @@ test("images have alt, size attributes, WebP and lazy loading below the fold", a
   const imgs = await page.$$eval("main img, nav img, footer img", els => els.map(i => ({
     src: i.getAttribute("src"), alt: i.getAttribute("alt"), w: i.getAttribute("width"), h: i.getAttribute("height"), lazy: i.getAttribute("loading"),
   })));
-  expect(imgs.length).toBe(78);
+  expect(imgs.length).toBe(79);
   for (const i of imgs) {
     expect(i.alt, i.src).not.toBeNull();
     expect(i.w && i.h, i.src).toBeTruthy();
@@ -353,7 +353,7 @@ test.describe("category galleries", () => {
   const CATS = ["almanaques", "bolsas-kraft", "cajas-con-tu-logo", "cirios-velas-y-velones", "llaveros-y-souvenirs", "invitaciones", "cuadros-de-promocion", "diseno-grafico",
     "impresiones-y-copias", "diagramacion", "sellos", "serigrafia", "enmicados", "empastados", "corte-y-anillado", "tarjetas-y-volantes",
     "placas-de-reconocimiento", "copas-personalizadas", "imagenes-de-santos", "sobres-y-folders", "agendas", "libros-contables",
-    "cintas-de-embalaje-y-film", "escaneos", "tipeos", "creacion-de-paginas-web", "diplomas"];
+    "cintas-de-embalaje-y-film", "escaneos", "tipeos", "creacion-de-paginas-web", "videos-promocionales", "diplomas"];
 
   test("the service carousel has one gallery card per material folder, and no separate gallery section", async ({ page }) => {
     await page.goto("/");
@@ -375,6 +375,21 @@ test.describe("category galleries", () => {
       await page.keyboard.press("Escape");
       await expect(page.locator("#gal")).toBeHidden();
     }
+  });
+
+  test("the promo videos service plays its 3 sample videos, with sound, and can be asked for in the form", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
+    await expect(page.locator("#servicios li", { hasText: "Vídeos promocionales" })).toHaveCount(1);
+    await openService(page, "videos-promocionales");
+    await expect(page.locator("#gal")).toBeVisible();
+    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(3);
+    await page.locator("#galBody .gal-thumb").first().click();
+    const v = page.locator("#galMedia video");
+    await expect(v).toBeVisible();
+    await expect.poll(() => v.evaluate(e => e.readyState)).toBeGreaterThan(0);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#f-servicio option", { hasText: "Vídeo promocional" })).toHaveCount(1);
   });
 
   test("each service card counts the photos and videos its gallery really has", async ({ page }) => {
@@ -447,7 +462,7 @@ test.describe("category galleries", () => {
     page.on("request", r => { if (r.url().includes("/assets/galeria/")) requested.push(new URL(r.url()).pathname.slice(1)); });
     await page.goto("/", { waitUntil: "networkidle" });
     const covers = await page.$$eval(".svc-card img", imgs => imgs.map(i => i.getAttribute("src")));
-    expect(covers).toHaveLength(27);
+    expect(covers).toHaveLength(28);
     // Covers are light thumbnails, or catalog photos already shown elsewhere on the page
     expect(covers.every(c => /-mini\.webp$/.test(c) || /^assets\/img\/cuadro-/.test(c))).toBe(true);
     expect(requested.filter(u => !covers.includes(u))).toEqual([]);
@@ -720,7 +735,7 @@ test.describe("service carousel", () => {
   const PILLS = ["Almanaques", "Bolsas kraft", "Cajas con tu logo", "Cirios, velas y velones", "Llaveros y souvenirs", "Invitaciones", "Cuadros de promoción", "Diseño gráfico",
     "Impresiones y copias", "Diagramación", "Sellos", "Serigrafía", "Enmicados", "Empastados", "Corte y anillado", "Tarjetas y volantes",
     "Placas de reconocimiento", "Copas personalizadas", "Imágenes de santos", "Sobres y folders", "Agendas", "Libros contables",
-    "Cintas de embalaje y film", "Escaneos", "Tipeos", "Creación de páginas web", "Diplomas"];
+    "Cintas de embalaje y film", "Escaneos", "Tipeos", "Creación de páginas web", "Vídeos promocionales", "Diplomas"];
 
   test("a single button opens every service as icons; picking one jumps to its card without opening the gallery", async ({ page }) => {
     await page.goto("/");

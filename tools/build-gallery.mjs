@@ -90,6 +90,8 @@ const CATEGORIES = [
     alts: ["Manos tipeando un documento en una laptop", "Manos escribiendo en el teclado de una laptop"] },
   { id: "creacion-de-paginas-web", title: "Creación de páginas web", folder: "genericas/creacion-de-paginas-web",
     alts: ["Página web de la imprenta vista en una computadora", "Página web de la imprenta vista en un celular"] },
+  // Own promo videos (own music only, no copyrighted songs), kept in the git-ignored "Videos promocionales" folder
+  { id: "videos-promocionales", title: "Vídeos promocionales", folder: "Videos promocionales" },
   // One diploma per template; children's faces, names, group photos and class lists are blurred
   { id: "diplomas", title: "Diplomas", folder: "Diplomas", pick: [
     ["9.53.06 PM (2).jpeg", "Diploma de egresada con diseño «Mi Dulce Princesa»"],
