@@ -1289,7 +1289,7 @@ test.describe("web pages service and Google files", () => {
     for (const s of [".scene-cartel", ".sec-sub", ".card.c8", "footer", "#mobileMenu"]) await expect(page.locator(s + ' a[href="/paginas-web/"]'), s).toHaveCount(1);
     await page.locator('footer a[href="/paginas-web/"]').click();
     await expect(page).toHaveURL(/\/paginas-web\/?$/);
-    await expect(page.locator(".plan")).toHaveCount(4);
+    await expect(page.locator(".plan:not(.plan-ejemplo)")).toHaveCount(4);
     await expect(page.locator(".pack")).toHaveCount(3);
   });
 
@@ -1344,7 +1344,7 @@ test.describe("web pages service and Google files", () => {
     const bad = [];
     page.on("response", r => { if (r.url().includes("localhost") && r.status() >= 400) bad.push(r.status() + " " + r.url()); });
     page.on("pageerror", e => bad.push(e.message));
-    for (const p of ["", "emprendedor/", "negocio/", "mini-web/", "mini-web-2/"]) {
+    for (const p of ["", "emprendedor/", "negocio/", "mini-web/", "mini-web-2/", "restaurante/"]) {
       await page.goto("/paginas-web/" + p);
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } });
     }
@@ -1628,7 +1628,7 @@ test.describe("prices on request", () => {
     await page.goto("/paginas-web/");
     await expect(page.locator(".plan .ask")).toHaveText(Array(4).fill("Pide tu precio por WhatsApp"));
     // One button per plan, each closed inside its own card
-    expect(await page.$$eval(".plan", ps => ps.map(p => p.querySelectorAll(".btn-wa").length))).toEqual([1, 1, 1, 1]);
+    expect(await page.$$eval(".plan:not(.plan-ejemplo)", ps => ps.map(p => p.querySelectorAll(".btn-wa").length))).toEqual([1, 1, 1, 1]);
     expect(await page.$$eval("#paquetes a", as => as.length)).toBe(3);
     expect(await page.$$eval(".plan .btn-wa", as => as.every(a => a.href.startsWith("https://wa.me/51999759353?text=")))).toBe(true);
   });

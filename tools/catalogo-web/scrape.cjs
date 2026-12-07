@@ -5,7 +5,8 @@ exports.scrape = function () {
   var all = function (root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
   var amount = function (e) { return (text(e).match(/[\d,]+/) || [''])[0]; };
   return {
-    plans: all(document, '.plan').map(function (p) {
+    // Example cards (e.g. the restaurant) are not plans and stay out of the catalog
+    plans: all(document, '.plan:not(.plan-ejemplo)').map(function (p) {
       var id = p.id.replace('plan-', '');
       return {
         id: id,
