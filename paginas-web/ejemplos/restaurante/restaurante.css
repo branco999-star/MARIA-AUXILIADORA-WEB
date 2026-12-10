@@ -1,11 +1,11 @@
 /* Restaurant demo (Mini web): daily menu with big dish photos, drinks row and sides carousel */
 @font-face{
   font-family:'Oswald';font-style:normal;font-weight:400 700;font-display:swap;
-  src:url(../assets/fonts/oswald-latin.woff2) format('woff2');
+  src:url(/paginas-web/assets/fonts/oswald-latin.woff2) format('woff2');
 }
 @font-face{
   font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;
-  src:url(../assets/fonts/dmsans-latin.woff2) format('woff2');
+  src:url(/paginas-web/assets/fonts/dmsans-latin.woff2) format('woff2');
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{

@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
 const MOBILE = { width: 375, height: 800 };
-const PATH = "/paginas-web/restaurante/";
+const PATH = "/paginas-web/ejemplos/restaurante/";
 const WA = "wa.me/51999759353";
 
 test.describe("restaurant demo", () => {
@@ -133,6 +133,12 @@ test("the plans page shows the restaurant card with captures and a link to the d
   const card = page.locator("#ejemplo-restaurante");
   await expect(card.locator(".laptop img")).toHaveCount(1);
   await expect(card.locator(".phone img")).toHaveCount(1);
-  await expect(card.locator('a[href="/paginas-web/restaurante/"]')).toHaveCount(1);
+  await expect(card.locator('a[href="/paginas-web/ejemplos/restaurante/"]')).toHaveCount(1);
   await expect(card.locator(".btn-wa")).toHaveAttribute("href", /wa\.me\/51999759353/);
+});
+
+test("the old address /paginas-web/restaurante/ redirects to the examples folder", async ({ page }) => {
+  await page.goto("/paginas-web/restaurante/");
+  await expect(page).toHaveURL(/\/paginas-web\/ejemplos\/restaurante\/$/);
+  await expect(page).toHaveTitle(/Kuyay/);
 });

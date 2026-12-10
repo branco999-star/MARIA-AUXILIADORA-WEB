@@ -152,3 +152,11 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] La página avisa de que la renovación se comunica por escrito antes de empezar
 - [x] En los planes hay un botón «Volver al inicio» arriba y otro al final, que llevan a la portada de la imprenta
 - [ ] Alta en Google Search Console y envío del sitemap
+
+## Carpeta de modelos de ejemplo (`paginas-web/ejemplos/`, 2026-12-11)
+
+Cada modelo de web nuevo (restaurante, peluquería…) va en su propia carpeta `paginas-web/ejemplos/<modelo>/`, con todo lo suyo: `index.html`, su CSS, su JS e `img/`. Las fuentes se comparten en `paginas-web/assets/fonts/`.
+
+- Los modelos se crean en el proyecto del portafolio (`NEGOCIOS/PÁGINAS WEB/planes/<modelo>/`) y se envían aquí con `node tools/enviar-ejemplo.mjs <modelo>`, ejecutado desde allí. El script adapta las rutas y la franja de ejemplo (sin precio del plan, con «Quiero una así» al 999 759 353). Si se vuelve a enviar, la carpeta del modelo se reemplaza entera.
+- Después, aquí: tarjeta en `paginas-web/index.html` con clase `plan plan-ejemplo` (el catálogo y los tests de los 4 planes la ignoran), capturas en `paginas-web/assets/img/portafolio/`, tests y commit.
+- [x] Restaurante en `/paginas-web/ejemplos/restaurante/`. La dirección antigua `/paginas-web/restaurante/` redirige allí.
