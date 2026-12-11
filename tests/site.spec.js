@@ -109,6 +109,17 @@ test("contact data is visible", async ({ page }) => {
   await expect(page.locator("footer")).toContainText("RUC 20554569847");
 });
 
+test("footer links to the Instagram profile in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const ig = page.locator('footer a[href="https://www.instagram.com/imprentamariaauxiliadora/"]');
+  await expect(ig).toHaveCount(1);
+  await expect(ig).toHaveAttribute("target", "_blank");
+  await expect(ig).toHaveAttribute("rel", /noopener/);
+  await expect(ig).toContainText("Instagram");
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  expect(ld.sameAs).toContain("https://www.instagram.com/imprentamariaauxiliadora/");
+});
+
 test("promotion filters show only the chosen category", async ({ page }) => {
   await page.goto("/");
   const promos = page.locator("#galeria .promo");
