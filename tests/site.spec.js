@@ -120,6 +120,17 @@ test("footer links to the Instagram profile in a new tab", async ({ page }) => {
   expect(ld.sameAs).toContain("https://www.instagram.com/imprentamariaauxiliadora/");
 });
 
+test("footer links to the TikTok profile in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const tt = page.locator('footer a[href="https://www.tiktok.com/@pilar.soledad.bri"]');
+  await expect(tt).toHaveCount(1);
+  await expect(tt).toHaveAttribute("target", "_blank");
+  await expect(tt).toHaveAttribute("rel", /noopener/);
+  await expect(tt).toContainText("TikTok");
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  expect(ld.sameAs).toContain("https://www.tiktok.com/@pilar.soledad.bri");
+});
+
 test("promotion filters show only the chosen category", async ({ page }) => {
   await page.goto("/");
   const promos = page.locator("#galeria .promo");
