@@ -1344,7 +1344,7 @@ test.describe("web pages service and Google files", () => {
     const bad = [];
     page.on("response", r => { if (r.url().includes("localhost") && r.status() >= 400) bad.push(r.status() + " " + r.url()); });
     page.on("pageerror", e => bad.push(e.message));
-    for (const p of ["", "emprendedor/", "negocio/", "mini-web/", "mini-web-2/", "ejemplos/restaurante/"]) {
+    for (const p of ["", "emprendedor/", "negocio/", "mini-web/", "mini-web-2/", "ejemplos/restaurante/", "ejemplos/peluqueria/"]) {
       await page.goto("/paginas-web/" + p);
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } });
     }

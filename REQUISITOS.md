@@ -157,6 +157,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 
 Cada modelo de web nuevo (restaurante, peluquería…) va en su propia carpeta `paginas-web/ejemplos/<modelo>/`, con todo lo suyo: `index.html`, su CSS, su JS e `img/`. Las fuentes se comparten en `paginas-web/assets/fonts/`.
 
-- Los modelos se crean en el proyecto del portafolio (`NEGOCIOS/PÁGINAS WEB/planes/<modelo>/`) y se envían aquí con `node tools/enviar-ejemplo.mjs <modelo>`, ejecutado desde allí. El script adapta las rutas y la franja de ejemplo (sin precio del plan, con «Quiero una así» al 999 759 353). Si se vuelve a enviar, la carpeta del modelo se reemplaza entera.
+- Los modelos se crean en el proyecto del portafolio (`NEGOCIOS/PÁGINAS WEB/planes/<modelo>/`) y se envían aquí con `node tools/enviar-ejemplo.mjs <modelo> "nombre con tildes"` (por ejemplo `peluqueria "peluquería"`), ejecutado desde allí. El script adapta las rutas y la franja de ejemplo (sin precio del plan, con «Quiero una así» al 999 759 353). Si se vuelve a enviar, la carpeta del modelo se reemplaza entera.
 - Después, aquí: tarjeta en `paginas-web/index.html` con clase `plan plan-ejemplo` (el catálogo y los tests de los 4 planes la ignoran), capturas en `paginas-web/assets/img/portafolio/`, tests y commit.
 - [x] Restaurante en `/paginas-web/ejemplos/restaurante/`. La dirección antigua `/paginas-web/restaurante/` redirige allí.
+- [x] Peluquería (plan Negocio, «Nébula Salón», inventado) en `/paginas-web/ejemplos/peluqueria/`, con tarjeta en la página de planes. Solo la versión de Perú: esta web es para público de Perú e hispanohablante; las versiones de Italia van en otro portafolio.
