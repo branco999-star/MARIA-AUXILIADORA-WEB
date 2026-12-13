@@ -109,6 +109,12 @@ test("contact data is visible", async ({ page }) => {
   await expect(page.locator("footer")).toContainText("RUC 20554569847");
 });
 
+test("footer states more than 50 years in business", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("footer")).toContainText("Más de 50 años imprimiendo");
+  await expect(page.locator("body")).not.toContainText("década");
+});
+
 test("promotion filters show only the chosen category", async ({ page }) => {
   await page.goto("/");
   const promos = page.locator("#galeria .promo");

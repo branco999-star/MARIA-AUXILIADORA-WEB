@@ -127,7 +127,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 
 ## Datos pendientes
 - La web está en https://www.imprentamariaauxiliadora.com/ (dominio propio; también responde en mariaauxiliadora-ruby.vercel.app). Ya puesta en `og:url`, `og:image` y `canonical`.
-- Confirmar que siguen vigentes: oferta del 10 % por la web, "Graduación 2026" y "Más de una década".
+- Confirmar que siguen vigentes: oferta del 10 % por la web y "Graduación 2026". (Antigüedad confirmada por el dueño el 2026-12-13: "Más de 50 años", en el pie.)
 - Los vídeos y PDFs de las carpetas de material original no se usan todavía. Para añadir vídeos hace falta `ffmpeg` (no instalado).
 
 ## Servicio de páginas web y Google (2026-11-29)
