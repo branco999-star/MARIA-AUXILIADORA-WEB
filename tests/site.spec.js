@@ -109,6 +109,55 @@ test("contact data is visible", async ({ page }) => {
   await expect(page.locator("footer")).toContainText("RUC 20554569847");
 });
 
+test("footer links to the Instagram profile in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const ig = page.locator('footer a[href="https://www.instagram.com/imprentamariaauxiliadora/"]');
+  await expect(ig).toHaveCount(1);
+  await expect(ig).toHaveAttribute("target", "_blank");
+  await expect(ig).toHaveAttribute("rel", /noopener/);
+  await expect(ig).toContainText("Instagram");
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  expect(ld.sameAs).toContain("https://www.instagram.com/imprentamariaauxiliadora/");
+});
+
+for (const vp of [MOBILE, { width: 1440, height: 900 }]) {
+  test(`social links are visible in the top bar on the first screen at ${vp.width}px`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    await page.goto("/");
+    for (const href of ["https://www.facebook.com/imprentamariaauxiliadora/", "https://www.instagram.com/imprentamariaauxiliadora/", "https://www.tiktok.com/@pilar.soledad.bri"]) {
+      const link = page.locator(`.topbar a[href="${href}"]`);
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      await expect(link).toHaveAttribute("aria-label", /.+/);
+      const box = await link.boundingBox();
+      expect(box.y + box.height).toBeLessThan(vp.height);
+    }
+  });
+}
+
+test("footer links to the Facebook page in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const fb = page.locator('footer a[href="https://www.facebook.com/imprentamariaauxiliadora/"]');
+  await expect(fb).toHaveCount(1);
+  await expect(fb).toHaveAttribute("target", "_blank");
+  await expect(fb).toHaveAttribute("rel", /noopener/);
+  await expect(fb).toContainText("Facebook");
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  expect(ld.sameAs).toContain("https://www.facebook.com/imprentamariaauxiliadora/");
+});
+
+test("footer links to the TikTok profile in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const tt = page.locator('footer a[href="https://www.tiktok.com/@pilar.soledad.bri"]');
+  await expect(tt).toHaveCount(1);
+  await expect(tt).toHaveAttribute("target", "_blank");
+  await expect(tt).toHaveAttribute("rel", /noopener/);
+  await expect(tt).toContainText("TikTok");
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  expect(ld.sameAs).toContain("https://www.tiktok.com/@pilar.soledad.bri");
+});
+
 test("promotion filters show only the chosen category", async ({ page }) => {
   await page.goto("/");
   const promos = page.locator("#galeria .promo");
@@ -241,7 +290,7 @@ test("initial page weight is under 1.5 MB", async ({ page }) => {
 test("touch targets are at least 44x44 px on mobile", async ({ page }) => {
   await page.setViewportSize(MOBILE);
   await page.goto("/");
-  const small = await page.$$eval("#burger, #themeToggle, .filtro, .btn, .fab, .field input, .field select", els =>
+  const small = await page.$$eval("#burger, #themeToggle, .filtro, .btn, .fab, .field input, .field select, .social-link", els =>
     els.filter(e => e.offsetParent !== null || e.classList.contains("fab"))
       .map(e => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 30), w: r.width, h: r.height }; })
       .filter(r => r.w < 44 || r.h < 44));
