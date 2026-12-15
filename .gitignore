@@ -46,46 +46,16 @@ desktop.ini
 .vscode/
 .idea/
 
-# Original source material (only optimized copies in assets/ are committed)
-/Almanaques/
-/Bolsas kraft/
-/Cajas con tu logo/
-/Cirios, velas y velones/
-/Llaveros y souvenirs/
-/Recuerdos para eventos/
-/Invitaciones/
-/cuadros de promocion/
-/diseño grafico/
+# Original source material: product photos and videos, logo PDF, voice spots, references
+# (only optimized copies in assets/ are committed)
+/material/
+# Safety net: original audio spots must never be committed, wherever they end up
+*.mp3*
+*.mpeg
 /.playwright-mcp/
-/referencia/
-/PORTADA-PAGINA DE INICIO/
-/Corte y anillado/
-/Diagramacion/
-/Empastados/
-/Enmicados/
-/Impresiones y copias/
-/Serigrafia/
-/Tarjetas y volantes/
-/sellos/
-/Copas personalizadas/
-/Diplomas/
-/Placas de reconocimiento/
-/magenes de santos/
-/Imágenes de santos/
 
 # Local AI assistant instructions
 CLAUDE.md
-/Logo Imprenta María Auxiliadora.pdf
-/genericas/
-/Videos promocionales/
 
-# Original audio spots (voice recordings): never commit them
-/Spot voz nino/
-/spot *.mp3*
-/spot *.mpeg
-
-# Promo video: rendered output and working files (local only)
-/video-promocional/
-
-# Instagram kit (local only)
-/instagram/
+# Marketing kit: social media images, videos and client footage (local only)
+/marketing/

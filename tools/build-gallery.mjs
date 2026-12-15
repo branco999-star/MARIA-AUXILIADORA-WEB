@@ -20,7 +20,7 @@ const CATEGORIES = [
   { id: "cajas-con-tu-logo", title: "Cajas con tu logo", folder: "Cajas con tu logo" },
   { id: "cirios-velas-y-velones", title: "Cirios, velas y velones", folder: "Cirios, velas y velones" },
   { id: "llaveros-y-souvenirs", title: "Llaveros y souvenirs", folder: "Llaveros y souvenirs" },
-  { id: "invitaciones", title: "Invitaciones", folder: "Recuerdos para eventos" },
+  { id: "invitaciones", title: "Invitaciones", folder: "Invitaciones" },
   { id: "cuadros-de-promocion", title: "Cuadros de promoción", folder: "cuadros de promocion" },
   { id: "diseno-grafico", title: "Diseño gráfico", folder: "diseño grafico", blur: {
     "PM (1).jpeg": { x: 70, y: 1450, w: 1030, h: 130 },
@@ -200,6 +200,8 @@ const CATEGORIES = [
     "h": 320}],
   } },
 ];
+// Originals live in the git-ignored material/ folder
+for (const c of CATEGORIES) c.folder = `material/${c.folder}`;
 // Catalog photos already published elsewhere on the page (assets/img/), added at the end of a gallery
 const EXTRAS = {
   "diplomas": [

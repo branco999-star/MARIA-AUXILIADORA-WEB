@@ -1,7 +1,7 @@
 // Usage: FFMPEG=<path to ffmpeg.exe> node tools/build-hero-clips.mjs
 // Cuts short web-ready clips (with sound) from the Almanaques videos for the hero scenes:
 //   assets/video/hero-almanaques-N.mp4 (480px wide, H.264 + AAC audio, no metadata) + .webp poster
-// Originals in Almanaques/ are never modified. Edit CLIPS to change which part of each video is used.
+// Originals in material/Almanaques/ are never modified. Edit CLIPS to change which part of each video is used.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, statSync } from "node:fs";
 
@@ -10,9 +10,9 @@ const OUT = "assets/video";
 const SECONDS = 15;
 
 const CLIPS = [
-  { file: "Almanaques/WhatsApp Video 2026-10-31 at 1.20.19 PM.mp4", start: 0 },  // store: new collection
-  { file: "Almanaques/WhatsApp Video 2026-11-03 at 7.38.19 PM.mp4", start: 12 }, // models with "aquí publicidad"
-  { file: "Almanaques/WhatsApp Video 2026-10-31 at 1.18.59 PM.mp4", start: 8 },  // "¡Separa ya! tus almanaques 2027"
+  { file: "material/Almanaques/WhatsApp Video 2026-10-31 at 1.20.19 PM.mp4", start: 0 },  // store: new collection
+  { file: "material/Almanaques/WhatsApp Video 2026-11-03 at 7.38.19 PM.mp4", start: 12 }, // models with "aquí publicidad"
+  { file: "material/Almanaques/WhatsApp Video 2026-10-31 at 1.18.59 PM.mp4", start: 8 },  // "¡Separa ya! tus almanaques 2027"
 ];
 
 const ff = args => execFileSync(FFMPEG, ["-hide_banner", "-loglevel", "error", "-y", ...args]);

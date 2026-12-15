@@ -7,7 +7,7 @@ import { writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
 const SERVER = "http://localhost:3000";
-const PDF = "Logo Imprenta María Auxiliadora.pdf";
+const PDF = "material/Logo Imprenta María Auxiliadora.pdf";
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
