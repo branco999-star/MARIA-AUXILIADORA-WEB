@@ -124,7 +124,7 @@ for (const vp of [MOBILE, { width: 1440, height: 900 }]) {
   test(`social links are visible in the top bar on the first screen at ${vp.width}px`, async ({ page }) => {
     await page.setViewportSize(vp);
     await page.goto("/");
-    for (const href of ["https://www.facebook.com/imprentamariaauxiliadora/", "https://www.instagram.com/imprentamariaauxiliadora/", "https://www.tiktok.com/@pilar.soledad.bri"]) {
+    for (const href of ["https://www.facebook.com/imprentamariaauxiliadora/", "https://www.instagram.com/imprentamariaauxiliadora/", "https://www.tiktok.com/@imprentamariaaux.peru"]) {
       const link = page.locator(`.topbar a[href="${href}"]`);
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute("target", "_blank");
@@ -149,13 +149,13 @@ test("footer links to the Facebook page in a new tab", async ({ page }) => {
 
 test("footer links to the TikTok profile in a new tab", async ({ page }) => {
   await page.goto("/");
-  const tt = page.locator('footer a[href="https://www.tiktok.com/@pilar.soledad.bri"]');
+  const tt = page.locator('footer a[href="https://www.tiktok.com/@imprentamariaaux.peru"]');
   await expect(tt).toHaveCount(1);
   await expect(tt).toHaveAttribute("target", "_blank");
   await expect(tt).toHaveAttribute("rel", /noopener/);
   await expect(tt).toContainText("TikTok");
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
-  expect(ld.sameAs).toContain("https://www.tiktok.com/@pilar.soledad.bri");
+  expect(ld.sameAs).toContain("https://www.tiktok.com/@imprentamariaaux.peru");
 });
 
 test("footer states more than 50 years in business", async ({ page }) => {
