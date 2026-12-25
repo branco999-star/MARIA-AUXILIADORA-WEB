@@ -323,8 +323,6 @@ section[id]{scroll-margin-top:84px}
 .from b{font-size:2.4rem;font-weight:900;letter-spacing:-.03em;color:var(--accent);vertical-align:-3px}
 .ask{display:inline-block;margin-top:var(--s3);padding:7px 16px;border-radius:12px;background:#FFC72C;color:#0A1F6E;font-size:1.1rem;font-weight:800}
 p.addon{display:block;width:max-content;max-width:100%;margin-top:var(--s2)}
-.packs-until{display:inline-block;margin-top:var(--s5);padding:8px 20px;border-radius:14px;background:#FFC72C;color:#0A1F6E;font-size:1.3rem;font-weight:700;transform:rotate(-1.5deg)}
-.packs-until b{font-weight:900}
 .pack-all{margin-top:var(--s2);font-size:1.05rem;font-weight:700;color:#B3122B}
 .pack-best .pack-all{color:#0A1F6E}
 .packs ul.pack-list{gap:10px}
