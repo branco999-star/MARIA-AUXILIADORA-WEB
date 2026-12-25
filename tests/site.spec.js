@@ -1527,7 +1527,7 @@ test.describe("web pages catalog and campaign switch", () => {
     });
   }
 
-  test("/paginas-web/ passes axe and shows the promotion with totals and an end date", async ({ page }) => {
+  test("/paginas-web/ passes axe and shows the promotion with totals and no expired date", async ({ page }) => {
     for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -1537,7 +1537,8 @@ test.describe("web pages catalog and campaign switch", () => {
       await expect(page.locator(".pack-all")).toHaveText(["Llévate todo por", "Llévate todo por", "Llévate todo por"]);
       await expect(page.locator("#pack-arranca")).toContainText("1 carnet enmicado");
       await expect(page.locator("#pack-total")).toContainText("2 carnets enmicados");
-      await expect(page.locator(".packs-legal")).toContainText("25 de diciembre de 2026");
+      await expect(page.locator(".packs-legal")).toHaveText("Precios con IGV.");
+      await expect(page.locator("#paquetes")).not.toContainText(/diciembre|tiempo limitado/i);
       // The customer pays for the bundle, so nothing in it may be called free
       expect((await page.locator("#paquetes").textContent()).toLowerCase()).not.toMatch(/gratis|regal/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -1670,8 +1671,8 @@ test.describe("prices on request", () => {
     });
   }
 
-  for (const [when, visible] of [["2026-12-25T23:30:00-05:00", true], ["2026-12-26T00:30:00-05:00", false]]) {
-    test("the promotion is " + (visible ? "still there on" : "gone after") + " December 25, Peru time (" + when + ")", async ({ page }) => {
+  for (const [when, visible] of [["2026-12-26T00:30:00-05:00", true], ["2027-12-31T23:30:00-05:00", true], ["2028-01-01T00:30:00-05:00", false]]) {
+    test("the promotion is " + (visible ? "shown" : "hidden") + " at " + when, async ({ page }) => {
       await page.clock.setFixedTime(new Date(when));
       await page.goto("/paginas-web/");
       await page.setViewportSize({ width: 1440, height: 900 });
