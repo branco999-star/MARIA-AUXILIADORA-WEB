@@ -88,12 +88,12 @@
     if (e.key === 'Escape' && menu.classList.contains('abierto')){ setMenu(false); burger.focus(); }
   });
 
-  /* Los 28 servicios, plegados hasta que se piden */
+  /* Los 31 servicios, plegados hasta que se piden */
   var allBtn = document.getElementById('verTodos'), allBox = document.getElementById('servicios');
   var setAll = function(open){
     allBox.hidden = !open;
     allBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    allBtn.textContent = open ? 'Ver menos' : 'Ver los 28 servicios';
+    allBtn.textContent = open ? 'Ver menos' : 'Ver los 31 servicios';
   };
   allBtn.addEventListener('click', function(){
     setAll(allBox.hidden);
@@ -106,6 +106,29 @@
     allBox.scrollIntoView();
   };
   window.addEventListener('hashchange', oldHash); oldHash();
+
+  /* Capas (galería, visor, catálogo): cada una ocupa un paso del historial, para que el botón
+     «atrás» del celular la cierre en vez de salir de la página */
+  var layers = [], layerClosing = false;
+  // adopt: the visitor already arrived with a history entry of its own (a link to #catalogo)
+  function openLayer(close, adopt){
+    layers.push(close);
+    history[adopt ? 'replaceState' : 'pushState']({ layer: layers.length }, '');
+  }
+  // Every close button and Escape goes through "back", so the history never gets out of step
+  function closeLayer(){
+    if (layerClosing || !layers.length) return;
+    layerClosing = true;
+    history.back();
+  }
+  window.addEventListener('popstate', function(e){
+    var depth = (e.state && e.state.layer) || 0;
+    layerClosing = false;
+    while (layers.length > depth) layers.pop()();
+  });
+  window.addEventListener('pageshow', function(){ layerClosing = false; });
+  // After a reload no layer is open any more
+  if (history.state && history.state.layer) history.replaceState(null, '');
 
   /* Galería por categorías */
   var gal = document.getElementById('gal'),
@@ -163,6 +186,7 @@
     galWa.href = WA + encodeURIComponent('Hola, vi en la página web la galería de "' + galTitle.textContent + '" y quisiera cotizar.');
     galBody.textContent = 'Cargando…';
     gal.hidden = false;
+    openLayer(closeGaleria);
     document.body.style.overflow = 'hidden';
     document.getElementById('galClose').focus();
     loadGaleria().then(function(data){
@@ -197,6 +221,7 @@
   function openView(i, thumb){
     galThumb = thumb;
     galView.hidden = false;
+    openLayer(closeView);
     showView(i);
     document.getElementById('gvClose').focus();
   }
@@ -210,8 +235,8 @@
   document.querySelectorAll('[data-gal]').forEach(function(b){
     b.addEventListener('click', function(){ openGaleria(b.dataset.gal, b); });
   });
-  document.getElementById('galClose').addEventListener('click', closeGaleria);
-  document.getElementById('gvClose').addEventListener('click', closeView);
+  document.getElementById('galClose').addEventListener('click', closeLayer);
+  document.getElementById('gvClose').addEventListener('click', closeLayer);
   document.getElementById('gvPrev').addEventListener('click', function(){ showView(galIdx - 1); });
   document.getElementById('gvNext').addEventListener('click', function(){ showView(galIdx + 1); });
   // Swipe left or right with a finger to move between photos; vertical moves and pinch-zoom stay native
@@ -235,12 +260,12 @@
   galView.addEventListener('click', function(e){
     if (gvSwiped){ e.stopImmediatePropagation(); e.preventDefault(); gvSwiped = false; }
   }, true);
-  gal.addEventListener('click', function(e){ if (e.target === gal) closeGaleria(); });
-  galView.addEventListener('click', function(e){ if (e.target === galView) closeView(); });
+  gal.addEventListener('click', function(e){ if (e.target === gal) closeLayer(); });
+  galView.addEventListener('click', function(e){ if (e.target === galView) closeLayer(); });
   document.addEventListener('keydown', function(e){
     if (gal.hidden) return;
     var viewing = !galView.hidden;
-    if (e.key === 'Escape'){ e.preventDefault(); if (viewing) closeView(); else closeGaleria(); return; }
+    if (e.key === 'Escape'){ e.preventDefault(); closeLayer(); return; }
     if (viewing && e.key === 'ArrowLeft') showView(galIdx - 1);
     if (viewing && e.key === 'ArrowRight') showView(galIdx + 1);
     // Keep keyboard focus inside the open layer
@@ -325,6 +350,8 @@
     var catLabel = function(p){
       return p[0] && p[1] ? 'Páginas ' + p[0] + ' y ' + p[1] : 'Página ' + (p[1] || p[0]);
     };
+    // A page still turning when the catalog closes must not write its address again
+    var catUrl = function(){ if (!cat.hidden) history.replaceState(history.state, '', CAT.hash + '-' + catPage); };
     var catUpdateUi = function(){
       var p = catPair(catPage);
       catCount.textContent = catLabel(p) + ' de ' + CAT_N;
@@ -338,7 +365,7 @@
       document.getElementById('catNext').disabled = atEnd;
       document.getElementById('catLast').disabled = atEnd;
       catWa.href = WA + encodeURIComponent('Hola, vi el ' + CAT.name + ' en la página web y me interesa ' + (p[0] && p[1] ? 'lo de las ' : 'lo de la ') + catLabel(p).toLowerCase() + (catId === 'web' ? ' (' + catSection(p[1] || p[0]) + ')' : '') + '.');
-      history.replaceState(history.state, '', CAT.hash + '-' + catPage);
+      catUrl();
       // Warm up the next and previous pages so turning feels instant
       var step = catSpread() ? 2 : 1;
       [catPage + step, catPage + step + 1, catPage - step].forEach(function(n){ if (n >= 1 && n <= CAT_N) catLoad(n); });
@@ -510,13 +537,16 @@
       catBuildIndex();
       catIndex.hidden = !open;
       catIndexBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) catIndex.querySelector('.cat-sec').focus();
+      if (open){ catIndex.querySelector('.cat-sec').focus(); openLayer(catHideIndex); }
     };
-    var catPick = function(n){
+    var catPicked = null;
+    var catHideIndex = function(){
       catToggleIndex(false);
       catIndexBtn.focus();
-      catGo(n);
+      if (catPicked) catGo(catPicked);
+      catPicked = null;
     };
+    var catPick = function(n){ catPicked = n; closeLayer(); };
 
     var catOpenZoom = function(pages){
       catZoomBody.textContent = '';
@@ -527,6 +557,7 @@
       catZoomBody.scrollLeft = 0;
       catZoomBody.scrollTop = 0;
       document.getElementById('catZoomClose').focus();
+      openLayer(catCloseZoom);
     };
     var catCloseZoom = function(){
       if (catZoom.hidden) return;
@@ -535,8 +566,7 @@
       document.getElementById('catZoomBtn').focus();
     };
 
-    var catBackTo = false;
-    var catOpen = function(n, opener, id){
+    var catOpen = function(n, opener, id, fromLink){
       id = CATS[id] ? id : 'calendarios';
       if (id !== catId) catThumbsBuilt = false;
       catId = id;
@@ -546,10 +576,12 @@
       h.querySelector('i').textContent = CAT.title[0];
       h.querySelector('span').textContent = CAT.title[1];
       // From a service gallery: close it and give the focus back to its card later
-      if (!gal.hidden){ opener = galOpener; closeGaleria(); }
+      var swap = !gal.hidden;
+      if (swap){ opener = galOpener; closeGaleria(); layers.pop(); }
       catOpener = opener || null;
       cat.hidden = false;
       document.body.style.overflow = 'hidden';
+      openLayer(catClose, swap || fromLink);
       catShow(Math.max(1, Math.min(CAT_N, n || 1)));
       cat.classList.remove('is-in');
       void cat.offsetWidth;
@@ -562,10 +594,7 @@
       catToggleIndex(false);
       cat.hidden = true;
       document.body.style.overflow = '';
-      history.replaceState(history.state, '', location.pathname + location.search);
       if (catOpener) catOpener.focus();
-      // Opened from a link on /paginas-web/: closing the book goes back there
-      if (catBackTo){ catBackTo = false; history.back(); }
     };
 
     // Delegated, because the service gallery adds its button later. data-catalogo="web" opens the web pages catalog
@@ -573,15 +602,15 @@
       var b = e.target.closest('[data-catalogo]');
       if (b) catOpen(1, b, b.dataset.catalogo);
     });
-    document.getElementById('catClose').addEventListener('click', catClose);
+    document.getElementById('catClose').addEventListener('click', closeLayer);
     document.getElementById('catNext').addEventListener('click', catNext);
     document.getElementById('catPrev').addEventListener('click', catPrev);
     document.getElementById('catFirst').addEventListener('click', function(){ catGo(1); });
     document.getElementById('catLast').addEventListener('click', function(){ catGo(CAT_N); });
-    catIndexBtn.addEventListener('click', function(){ catToggleIndex(catIndex.hidden); });
-    document.getElementById('catIndexClose').addEventListener('click', function(){ catToggleIndex(false); catIndexBtn.focus(); });
+    catIndexBtn.addEventListener('click', function(){ if (catIndex.hidden) catToggleIndex(true); else closeLayer(); });
+    document.getElementById('catIndexClose').addEventListener('click', closeLayer);
     document.getElementById('catZoomBtn').addEventListener('click', function(){ catOpenZoom(catPair(catPage)); });
-    document.getElementById('catZoomClose').addEventListener('click', catCloseZoom);
+    document.getElementById('catZoomClose').addEventListener('click', closeLayer);
     // Click the right half to turn forward and the left half to turn back, like a real book
     var catX = null, catSwiped = false;
     catBook.addEventListener('click', function(e){
@@ -617,9 +646,7 @@
       if (cat.hidden) return;
       if (e.key === 'Escape'){
         e.preventDefault();
-        if (!catZoom.hidden) catCloseZoom();
-        else if (!catIndex.hidden){ catToggleIndex(false); catIndexBtn.focus(); }
-        else catClose();
+        closeLayer();
         return;
       }
       if (catZoom.hidden && catIndex.hidden){
@@ -641,13 +668,16 @@
     });
 
     // Shareable links: #catalogo opens the cover, #catalogo-12 page 12, #catalogo-web the web pages catalog
-    var catFromHash = function(){
+    var catFromHash = function(e){
       var m = location.hash.match(/^#catalogo(-web)?(?:-(\d+))?$/);
       if (!m || !cat.hidden) return;
       var from = document.createElement('a');
       from.href = document.referrer;
-      catBackTo = !!m[1] && from.host === location.host && from.pathname.indexOf('/paginas-web') === 0 && history.length > 1;
-      catOpen(m[2] ? +m[2] : 1, null, m[1] ? 'web' : 'calendarios');
+      // Linked from /paginas-web/, or from a link on this page: "back" already leads to where the visitor was.
+      // Arriving from outside, the page itself goes underneath so that closing the catalog stays on the site
+      var back = !!e || (!!m[1] && from.host === location.host && from.pathname.indexOf('/paginas-web') === 0 && history.length > 1);
+      if (!back) history.replaceState(null, '', location.pathname + location.search);
+      catOpen(m[2] ? +m[2] : 1, null, m[1] ? 'web' : 'calendarios', back);
     };
     window.addEventListener('hashchange', catFromHash);
     catFromHash();
@@ -657,6 +687,6 @@
   document.getElementById('cotiza').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, n = f.cantidad.value.trim();
-    window.open(WA + encodeURIComponent('Hola, vi su página web y quiero cotizar: ' + f.producto.value + (n ? '. Cantidad: ' + n : '') + '.'), '_blank', 'noopener');
+    window.open(WA + encodeURIComponent('Hola, vi su página web y quiero cotizar: ' + f.producto.value + (n ? '. Cantidad: ' + n : '') + '. Quisiera el 10 % de descuento por pedir desde la web.'), '_blank', 'noopener');
   });
 })();

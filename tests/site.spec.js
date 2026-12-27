@@ -152,6 +152,10 @@ test("quote form opens WhatsApp with the filled-in message, with or without an a
   await expect(page.locator("form")).toHaveCount(1);
   await expect(page.locator(".cotizador")).toContainText(/10\s% de descuento/);
   await page.evaluate(() => { window.__opened = []; window.open = u => { window.__opened.push(u); return null; }; });
+  // Nothing is chosen beforehand, and without a product nothing is sent
+  await expect(page.locator("#f-servicio")).toHaveValue("");
+  await page.getByRole("button", { name: "Enviar por WhatsApp" }).click();
+  expect(await page.evaluate(() => window.__opened.length)).toBe(0);
   await page.selectOption("#f-servicio", "Bolsas kraft");
   await page.getByRole("button", { name: "Enviar por WhatsApp" }).click();
   await page.fill("#f-cant", "1 millar");
@@ -159,8 +163,8 @@ test("quote form opens WhatsApp with the filled-in message, with or without an a
   const opened = await page.evaluate(() => window.__opened);
   for (const u of opened) expect(u).toContain(`wa.me/${WA_NUMBER}`);
   expect(opened.map(u => decodeURIComponent(u.split("text=")[1]))).toEqual([
-    "Hola, vi su página web y quiero cotizar: Bolsas kraft.",
-    "Hola, vi su página web y quiero cotizar: Bolsas kraft. Cantidad: 1 millar.",
+    "Hola, vi su página web y quiero cotizar: Bolsas kraft. Quisiera el 10 % de descuento por pedir desde la web.",
+    "Hola, vi su página web y quiero cotizar: Bolsas kraft. Cantidad: 1 millar. Quisiera el 10 % de descuento por pedir desde la web.",
   ]);
 });
 
@@ -184,7 +188,7 @@ test("images have alt, size attributes, WebP and lazy loading below the fold", a
   const imgs = await page.$$eval("header img, main img, footer img", els => els.map(i => ({
     src: i.getAttribute("src"), alt: i.getAttribute("alt"), w: i.getAttribute("width"), h: i.getAttribute("height"), lazy: i.getAttribute("loading"),
   })));
-  expect(imgs.length).toBe(45);
+  expect(imgs.length).toBe(47);
   for (const i of imgs) {
     expect(i.alt, i.src).not.toBeNull();
     expect(i.w && i.h, i.src).toBeTruthy();
@@ -309,21 +313,28 @@ async function openService(page, id) {
 }
 
 test.describe("category galleries", () => {
-  const CATS = ["almanaques", "bolsas-kraft", "cajas-con-tu-logo", "cirios-velas-y-velones", "llaveros-y-souvenirs", "invitaciones", "cuadros-de-promocion", "diseno-grafico",
+  const CATS = ["almanaques", "calendarios-imantados", "tazas-personalizadas", "bolsas-kraft", "cajas-con-tu-logo", "cirios-velas-y-velones", "llaveros-y-souvenirs", "invitaciones", "cuadros-de-promocion", "diseno-grafico",
     "impresiones-y-copias", "diagramacion", "sellos", "serigrafia", "enmicados", "empastados", "corte-y-anillado", "tarjetas-y-volantes",
     "placas-de-reconocimiento", "copas-personalizadas", "imagenes-de-santos", "sobres-y-folders", "agendas", "libros-contables",
     "cintas-de-embalaje-y-film", "escaneos", "tipeos", "creacion-de-paginas-web", "videos-promocionales", "diplomas"];
 
-  test("a single products section: the 8 most requested on sight and the 28 services behind one button", async ({ page }) => {
+  test("a single products section: the 8 most requested on sight and the 31 services behind one button", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".rejilla li")).toHaveCount(8);
     const list = page.locator("#servicios"), more = page.locator("#verTodos");
     await expect(list).toBeHidden();
-    await expect(more).toHaveText("Ver los 28 servicios");
+    await expect(more).toHaveText("Ver los 31 servicios");
     await more.click();
     await expect(list).toBeVisible();
     await expect(more).toHaveAttribute("aria-expanded", "true");
     expect(await page.$$eval("#servicios button", bs => bs.map(b => b.dataset.gal))).toEqual(CATS);
+    // Polo shirts have no photos yet: that card asks on WhatsApp instead
+    await expect(list.locator("li")).toHaveCount(31);
+    await expect(list.locator("a")).toHaveCount(1);
+    await expect(list.locator("a")).toContainText("Polos estampados");
+    await expect(list.locator("a")).toHaveAttribute("href", new RegExp(WA_NUMBER + ".*polos"));
+    await expect(list).toContainText(/Desde S\/\s4\.80/);
+    for (const o of ["Tazas personalizadas", "Calendarios imantados 2027", "Polos estampados"]) await expect(page.locator("#f-servicio option", { hasText: o })).toHaveCount(1);
     // The big cards only use galleries that exist
     for (const ids of await page.$$eval(".rejilla button", bs => bs.map(b => b.dataset.gal))) for (const id of ids.split(" ")) expect(CATS).toContain(id);
     await more.click();
@@ -383,7 +394,7 @@ test.describe("category galleries", () => {
 
   test("the new services open their own photo galleries", async ({ page }) => {
     await page.goto("/");
-    for (const [id, n] of [["sellos", 8], ["serigrafia", 3], ["corte-y-anillado", 2], ["empastados", 1], ["tarjetas-y-volantes", 2], ["placas-de-reconocimiento", 9], ["sobres-y-folders", 4], ["diplomas", 14], ["copas-personalizadas", 3]]) {
+    for (const [id, n] of [["tazas-personalizadas", 2], ["calendarios-imantados", 2], ["sellos", 8], ["serigrafia", 3], ["corte-y-anillado", 2], ["empastados", 1], ["tarjetas-y-volantes", 2], ["placas-de-reconocimiento", 9], ["sobres-y-folders", 4], ["diplomas", 14], ["copas-personalizadas", 3]]) {
       await openService(page, id);
       await expect(page.locator("#gal")).toBeVisible();
       await expect(page.locator("#gal img")).toHaveCount(n);
@@ -777,6 +788,92 @@ test.describe("the press on the front page", () => {
   });
 });
 
+test.describe("easy to use on a phone", () => {
+  test.beforeEach(async ({ page }) => { await page.setViewportSize(MOBILE); });
+
+  test("the products come right after the front page, each with a 'Ver fotos' cue", async ({ page }) => {
+    await page.goto("/");
+    expect(await page.$$eval("main > section", ss => ss.map(s => s.id || s.classList[0]))).toEqual(
+      ["inicio", "productos", "vale", "calendarios-2027", "logo", "tienda", "pedir", "tu-negocio-en-internet", "contacto"]);
+    await expect(page.locator(".rejilla .ver")).toHaveText(Array(8).fill("Ver fotos"));
+    const link = page.locator(".hero").getByRole("link", { name: "Ver productos" });
+    await expect(link).toBeInViewport();
+    await link.click();
+    await expect(page.locator("#productos h2")).toBeInViewport();
+  });
+
+  test("the stationery and gift shop are announced under the products, with a button to order", async ({ page }) => {
+    await page.goto("/");
+    const box = page.locator(".tambien");
+    await expect(box).toContainText("También somos librería y bazar");
+    await expect(box.getByRole("link", { name: "Pedir útiles" })).toHaveAttribute("href", new RegExp(WA_NUMBER + ".*" + encodeURIComponent("útiles")));
+    await box.getByRole("link", { name: "Ver librería y bazar" }).click();
+    await expect(page.locator("#tienda h2")).toBeInViewport();
+  });
+
+  test("the floating button is only an icon on phones but keeps its name", async ({ page }) => {
+    await page.goto("/#productos");
+    const fab = page.getByRole("link", { name: "Cotizar", exact: true }).and(page.locator("#fab"));
+    await expect(fab).toBeVisible();
+    expect((await fab.boundingBox()).width).toBeLessThanOrEqual(60);
+  });
+
+  test("the phone's back button closes the photo, then the gallery, and stays on the page", async ({ page }) => {
+    await page.goto("/paginas-web/");
+    await page.goto("/");
+    await page.locator(".rejilla button").first().click();
+    await page.locator("#galBody .gal-thumb").first().click();
+    await expect(page.locator("#galView")).toBeVisible();
+    await page.goBack();
+    await expect(page.locator("#galView")).toBeHidden();
+    await expect(page.locator("#gal")).toBeVisible();
+    await page.goBack();
+    await expect(page.locator("#gal")).toBeHidden();
+    await expect(page.locator(".rejilla button").first()).toBeFocused();
+    expect(new URL(page.url()).pathname).toBe("/");
+    // Closing with the X leaves no spare steps behind: the next "back" really leaves
+    await page.locator(".rejilla button").nth(1).click();
+    await page.locator("#galClose").click();
+    await expect(page.locator("#gal")).toBeHidden();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/paginas-web\/?$/);
+  });
+
+  test("back also steps out of the catalog: zoom, index, book", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#calendarios-2027 .btn-cat").click();
+    await page.locator("#catZoomBtn").click();
+    await page.goBack();
+    await expect(page.locator("#catZoom")).toBeHidden();
+    await page.locator("#catIndexBtn").click();
+    await page.goBack();
+    await expect(page.locator("#catIndex")).toBeHidden();
+    await expect(page.locator("#cat")).toBeVisible();
+    await page.locator("#catIndexBtn").click();
+    await page.locator("#catThumbs .cat-thumb").nth(9).click();
+    await expect(page.locator("#catCount")).toHaveText("Página 10 de 66");
+    await expect(page).toHaveURL(/#catalogo-10$/);
+    await page.goBack();
+    await expect(page.locator("#cat")).toBeHidden();
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test("a shared catalog link: back shows the site, and from a gallery it returns to the products", async ({ page }) => {
+    await page.goto("/#catalogo-12");
+    await expect(page.locator("#catCount")).toHaveText("Página 12 de 66");
+    await page.goBack();
+    await expect(page.locator("#cat")).toBeHidden();
+    await expect(page.locator("h1")).toBeVisible();
+    await openService(page, "creacion-de-paginas-web");
+    await page.locator('#gal [data-catalogo="web"]').first().click();
+    await expect(page.locator("#cat")).toBeVisible();
+    await page.goBack();
+    await expect(page.locator("#cat")).toBeHidden();
+    await expect(page.locator("#gal")).toBeHidden();
+    expect(new URL(page.url()).pathname).toBe("/");
+  });
+});
+
 test.describe("service photo viewer on phones", () => {
   test("swiping with a finger moves between photos without closing the viewer", async ({ page }) => {
     await page.setViewportSize(MOBILE);
@@ -1033,10 +1130,10 @@ test.describe("ad blockers must not hide our own content", () => {
 
 test.describe("prices on request", () => {
   for (const path of ["/", "/?campana=web", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/", "/assets/catalogo-web/datos.json"]) {
-    test("only 'Desde S/ 247' and the promotion totals are public on " + path, async ({ page }) => {
+    test("only the web plans from S/ 247, the promotion totals and the mugs from S/ 4.80 are public on " + path, async ({ page }) => {
       await page.goto(path);
-      const found = await page.evaluate(() => (document.documentElement.outerHTML.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").match(/S\/ ?[0-9]+(?:,[0-9]{3})*/g) || []).map(x => x.replace(/[^0-9,]/g, "")));
-      expect([...new Set(found)].filter(x => !["247", "337", "1,037", "1,647"].includes(x))).toEqual([]);
+      const found = await page.evaluate(() => (document.documentElement.outerHTML.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").match(/S\/ ?[0-9]+(?:,[0-9]{3})*(?:\.[0-9]{2})?/g) || []).map(x => x.replace(/[^0-9,.]/g, "")));
+      expect([...new Set(found)].filter(x => !["247", "337", "1,037", "1,647", "4.80"].includes(x))).toEqual([]);
     });
   }
 

@@ -19,10 +19,15 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 
 ### Contenido y secciones
 - [x] Portada con el titular «Impreso con orgullo en Chosica», botón de WhatsApp y la máquina en movimiento, con botón de pausa; el celular descarga una imagen y un vídeo más ligeros
-- [x] Un solo formulario corto, «Pide tu precio ahora» (producto y cantidad), con el 10 % de descuento por pedir desde la web; abre WhatsApp con el mensaje escrito y no guarda datos
+- [x] Un solo formulario corto, «Pide tu precio ahora» (producto y cantidad), con el 10 % de descuento por pedir desde la web; no trae ningún producto elegido, y abre WhatsApp con el mensaje escrito, que menciona el descuento; no guarda datos
 - [x] Franja de temporada debajo de la portada: catálogo de calendarios 2027 ahora, páginas web cuando cambie la campaña
-- [x] Una sola sección de productos: los 8 más pedidos en grande y un botón «Ver los 28 servicios» con la lista completa
+- [x] Una sola sección de productos: los 8 más pedidos en grande y un botón «Ver los 31 servicios» con la lista completa. Va justo después de la portada, y cada producto lleva «Ver fotos»
 - [x] Al tocar un producto se abren primero sus fotos, con el botón «Cotizar» dentro
+- [x] El botón «atrás» del celular cierra la foto, la galería o el catálogo sin salir de la web
+- [x] «Ver productos» se ve en la portada también en el celular
+- [x] Debajo de los productos, aviso «También somos librería y bazar» con el botón «Pedir útiles»
+- [x] Tazas (desde S/ 4.80), calendarios imantados y polos están en la lista de servicios y en el formulario
+- [x] En el celular, el botón flotante de WhatsApp es solo el icono, para no tapar textos
 - [x] Los carteles de promociones (19) y los 16 cuadros de promoción están dentro de la galería de su producto. Se dejaron fuera 2 carteles de almanaques con calendarios de 2019 y 2022
 - [x] Los beneficios de los cuadros dicen «Graduación 2027»
 - [x] «Tres negocios en una sola tienda» (Imprenta, Librería, Bazar), con la foto de la fachada y las listas completas plegadas
@@ -41,7 +46,7 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] El número de fotos y vídeos de cada servicio coincide con su galería
 - [x] Modo oscuro: sigue la configuración del sistema y tiene un botón que recuerda la elección; no altera las fotos de productos
 - [x] Con «reducir movimiento» la máquina queda quieta y su vídeo no se descarga
-- [x] Los 28 servicios tienen galería. En las fotos se difuminan nombres, teléfonos, correos, direcciones y caras; seis servicios usan fotos genéricas CC0 (fuentes en tools/genericas-fuentes.json)
+- [x] Los servicios tienen galería, menos «Polos estampados», que abre WhatsApp hasta tener fotos. Las tazas y los imantados muestran la publicidad de negocios clientes tal cual (aprobado). En las demás fotos se difuminan nombres, teléfonos, correos, direcciones y caras; seis servicios usan fotos genéricas CC0 (fuentes en tools/genericas-fuentes.json)
 - [x] Los vídeos promocionales de muestra solo llevan música propia
 - [x] Para regenerar la galería tras cambiar las carpetas: `FFMPEG=<ruta a ffmpeg.exe> node tools/build-gallery.mjs` (con `npm run serve` en marcha)
 
