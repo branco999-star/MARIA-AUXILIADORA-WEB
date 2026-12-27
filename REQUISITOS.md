@@ -161,3 +161,34 @@ Cada modelo de web nuevo (restaurante, peluquería…) va en su propia carpeta `
 - Después, aquí: tarjeta en `paginas-web/index.html` con clase `plan plan-ejemplo` (el catálogo y los tests de los 4 planes la ignoran), capturas en `paginas-web/assets/img/portafolio/`, tests y commit.
 - [x] Restaurante en `/paginas-web/ejemplos/restaurante/`. La dirección antigua `/paginas-web/restaurante/` redirige allí.
 - [x] Peluquería (plan Negocio, «Nébula Salón», inventado) en `/paginas-web/ejemplos/peluqueria/`, con tarjeta en la página de planes. Solo la versión de Perú: esta web es para público de Perú e hispanohablante; las versiones de Italia van en otro portafolio.
+
+## Bocetos de rediseño (rama `bocetos`, 2026-12-27)
+
+Tres propuestas de página de inicio para comparar, en `bocetos/` (solo salen en la dirección de prueba de la rama `bocetos`; antes de unir a `main` hay que quitar `bocetos/` de `.vercelignore`). Mezclan los diseños elegidos (`material/referencia/disenos/`) con la estructura de Vistaprint, Ooprint y Onlineprinters. Mismos textos y productos en las tres; solo cambia el diseño.
+
+| | Referencias | Estructura | Tono | Lo memorable |
+|---|---|---|---|---|
+| **A. Taller con orgullo** | 1, 4 y 5 | Vistaprint: portada con foto, categorías enseguida, bandas partidas | Oficio, seria, cálida | Portada azul marino con foto de máquina y una hoja con marcas de corte |
+| **B. Tinta en movimiento** | 3 y 2 | Ooprint: portada centrada, 3 ventajas, cuadrícula 4×2 | Creativa, con color | Cinta de tintas que sale del rodillo y se mueve; se puede cambiar entre CMYK y los colores de la tienda |
+| **C. Geométrico** | 6 | Onlineprinters: mosaico, cotizador a la vista, categorías en bloques | Moderna, ordenada | Mosaico de formas en azul, amarillo y rojo mezclado con productos |
+
+- [x] Cada boceto funciona a 375, 768 y 1440 px, sin scroll horizontal y sin errores en consola
+- [x] Sin violaciones graves de accesibilidad (axe)
+- [x] Mucho más cortos que la web actual (13.001 px en ordenador): entre 4.400 y 4.800 px
+- [x] Página para compararlos: `/bocetos/`
+
+Supuestos: titular provisional «Impreso con orgullo en Chosica» (borrador, inspirado en la referencia 1). Huecos marcados: opiniones reales de clientes y foto de la máquina de la tienda (en el A se usa de momento la foto de la guillotina).
+
+### Boceto único «La prensa» (`/bocetos/prensa/`)
+
+Los tres anteriores no convencieron del todo y se pidió uno solo. A, B y C se conservan en `/bocetos/comparar/`.
+
+- **Tono**: imprenta de verdad, directa y con los colores de la tienda (pared azul, amarillo y rojo del letrero, tintas CMYK).
+- **Lo memorable**: una máquina de imprenta en 3D que imprime una hoja de «Más de 50 años imprimiendo en Chosica».
+- **Referencias**: 1, 3 y 4 (máquina con rodillos y papel saliendo) y la estructura de Vistaprint y Onlineprinters (productos enseguida y pedir precio a la vista).
+- [x] Portada legible sobre la imagen (contraste mínimo 4,5:1) de 375 a 1920 px; el texto no pisa la máquina
+- [x] «Pide tu precio ahora» abre WhatsApp al 999 759 353 con producto y cantidad
+- [x] Menú de celular que abre, cierra y responde a Escape
+- [x] Sin scroll horizontal, sin errores en consola y sin fallos graves de accesibilidad (axe)
+- La máquina es un dibujo 3D hecho para esta web (`bocetos/prensa/render.mjs` y `video.mjs`), no una foto de la máquina de la tienda.
+- Provisional: el titular, las tres opiniones de clientes y que faltan el catálogo de calendarios, las galerías y los vídeos de la web actual.

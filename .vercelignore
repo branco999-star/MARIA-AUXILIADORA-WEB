@@ -7,6 +7,15 @@
 !paginas-web/
 !robots.txt
 !sitemap.xml
+# Sketches: only on the `bocetos` branch preview, never on main
+!bocetos/
+/bocetos/*.mjs
+/bocetos/prensa/*.mjs
+/bocetos/prensa/*.js
+/bocetos/prensa/*.glsl
+/bocetos/prensa/*.json
+/bocetos/comparar/
+/bocetos/capturas/
 
 # Explicitly excluded (already covered by the allowlist above)
 /Almanaques/
