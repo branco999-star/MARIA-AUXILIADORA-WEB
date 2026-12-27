@@ -31,7 +31,6 @@
   });
 
   /* Campaña activa: data-campana en <html> ("calendarios" o "web"). Se puede previsualizar con ?campana=web */
-  var hero = document.getElementById('inicio');
   var campaign = (location.search.match(/[?&]campana=(web|calendarios)/) || [])[1] || root.getAttribute('data-campana');
   if (campaign === 'web'){
     // Each <template data-camp-for="selector"> replaces the content of that element
@@ -40,270 +39,73 @@
       target.textContent = '';
       target.appendChild(t.content.cloneNode(true));
     });
-    // Hero: the web pages ad goes second and only one almanac scene stays (the last one, with the big button)
-    var campScenes = hero.querySelectorAll('.scene'), campDots = hero.querySelectorAll('.scene-dot');
-    [campScenes, campDots].forEach(function(l){
-      l[3].parentNode.insertBefore(l[4], l[3]);
-      l[1].remove();
-      l[2].remove();
-    });
-    campScenes = hero.querySelectorAll('.scene');
-    campScenes.forEach(function(s, i){
-      s.setAttribute('aria-label', s.getAttribute('aria-label').replace(/^\d+ de \d+/, (i + 1) + ' de ' + campScenes.length));
-    });
-    hero.querySelectorAll('.scene-dot').forEach(function(d, i){
-      d.dataset.goto = i;
-      d.setAttribute('aria-label', d.getAttribute('aria-label').replace(/\d+/, i + 1));
-    });
   }
 
-  /* Portada por escenas */
-  var scenes = Array.prototype.slice.call(hero.querySelectorAll('.scene'));
-  var dots = Array.prototype.slice.call(hero.querySelectorAll('.scene-dot'));
-  var pauseBtn = document.getElementById('scenePause');
-  var SCENE_MS = 15000;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var sceneIdx = 0, sceneTimer = null, sceneStart = 0, sceneLeft = SCENE_MS;
-  var userPaused = false, held = false, soundOn = false;
-  var soundBtn = document.getElementById('sceneSound');
-  var heroVideos = Array.prototype.slice.call(hero.querySelectorAll('video'));
 
-  hero.style.setProperty('--scene-ms', SCENE_MS + 'ms');
-
-  function playSceneVideo(scene){
-    var v = scene.querySelector('video');
-    if (!v || reduceMotion) return;
-    if (!v.getAttribute('src')) v.setAttribute('src', v.dataset.src);
-    v.muted = !soundOn;
-    v.currentTime = 0;
-    var p = v.play();
-    if (p && p.catch) p.catch(function(){ /* autoplay blocked: poster stays visible */ });
-  }
-  function stopTimer(){ clearTimeout(sceneTimer); sceneTimer = null; }
-  function startTimer(ms){
-    stopTimer();
-    if (userPaused || held) return;
-    sceneLeft = ms;
-    sceneStart = Date.now();
-    sceneTimer = setTimeout(function(){ goTo(sceneIdx + 1); }, ms);
-  }
-  function goTo(i){
-    sceneIdx = (i + scenes.length) % scenes.length;
-    scenes.forEach(function(s, k){
-      var on = k === sceneIdx;
-      s.classList.toggle('is-on', on);
-      if (on){ s.removeAttribute('aria-hidden'); s.removeAttribute('inert'); }
-      else {
-        s.setAttribute('aria-hidden', 'true'); s.setAttribute('inert', '');
-        var v = s.querySelector('video'); if (v) v.pause();
-      }
-    });
-    dots.forEach(function(d, k){
-      // Restart the progress animation on the active bar
-      d.classList.remove('is-on');
-      d.classList.toggle('is-done', k < sceneIdx);
-      if (k === sceneIdx){ void d.offsetWidth; d.classList.add('is-on'); d.setAttribute('aria-current', 'true'); }
-      else d.removeAttribute('aria-current');
-    });
-    // The scene's own id, not its position: the campaign switch may reorder them
-    hero.dataset.scene = scenes[sceneIdx].dataset.scene;
-    playSceneVideo(scenes[sceneIdx]);
-    startTimer(SCENE_MS);
-  }
-  function setPaused(p){
-    userPaused = p;
-    hero.classList.toggle('is-paused', p);
-    pauseBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
-    pauseBtn.setAttribute('aria-label', p ? 'Reanudar portada' : 'Pausar portada');
-    var v = scenes[sceneIdx].querySelector('video');
-    if (p){ stopTimer(); if (v) v.pause(); }
-    else { playSceneVideo(scenes[sceneIdx]); startTimer(SCENE_MS); }
-  }
-  // Hold only while a keyboard user is moving through the hero (or the tab is hidden)
-  function hold(on){
-    if (held === on || userPaused) { held = on; return; }
-    held = on;
-    hero.classList.toggle('is-hold', on);
-    if (on){ stopTimer(); sceneLeft = Math.max(800, sceneLeft - (Date.now() - sceneStart)); }
-    else startTimer(sceneLeft);
-  }
-
-  // Browsers only autoplay muted video, so sound is an explicit opt-in that lasts for the visit
-  function setSound(on){
-    soundOn = on;
-    hero.classList.toggle('has-sound', on);
-    soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    soundBtn.setAttribute('aria-label', on ? 'Silenciar' : 'Activar sonido');
-    heroVideos.forEach(function(v){ v.muted = !on; });
-    var v = scenes[sceneIdx].querySelector('video');
-    if (on && v){
-      if (!v.getAttribute('src')) v.setAttribute('src', v.dataset.src);
-      v.currentTime = 0;
-      var p = v.play(); if (p && p.catch) p.catch(function(){});
-      if (!userPaused && !held) startTimer(SCENE_MS);
-    }
-  }
-  soundBtn.addEventListener('click', function(){ setSound(!soundOn); });
-  hero.querySelectorAll('[data-sound]').forEach(function(b){
-    b.addEventListener('click', function(){ setSound(true); soundBtn.focus(); });
-  });
-
-  pauseBtn.addEventListener('click', function(){ setPaused(!userPaused); });
-  hero.querySelectorAll('[data-goto]').forEach(function(b){
-    b.addEventListener('click', function(){ goTo(+b.dataset.goto); });
-  });
-  document.getElementById('scenePrev').addEventListener('click', function(){ goTo(sceneIdx - 1); });
-  document.getElementById('sceneNext').addEventListener('click', function(){ goTo(sceneIdx + 1); });
-  var heroGrid = hero.querySelector('.hero-grid');
-  heroGrid.addEventListener('focusin', function(e){ if (e.target.matches(':focus-visible')) hold(true); });
-  heroGrid.addEventListener('focusout', function(e){ if (!heroGrid.contains(e.relatedTarget)) hold(false); });
-  // Clicking a control with the mouse must not leave the carousel stuck on hold
-  heroGrid.addEventListener('pointerdown', function(){ if (held) hold(false); });
-  document.addEventListener('visibilitychange', function(){ hold(document.hidden); });
-  startTimer(SCENE_MS);
-
-  /* Nav scroll */
+  /* Cabecera: transparente sobre la portada, de papel al bajar */
   var nav = document.getElementById('nav');
-  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 12); };
+  var fab = document.getElementById('fab');
+  var hero = document.getElementById('inicio');
+  var onScroll = function(){
+    nav.classList.toggle('papel', window.scrollY > 40);
+    // The hero has its own WhatsApp button: the floating one waits until that one is gone
+    fab.classList.toggle('fuera', window.scrollY < hero.offsetHeight * .6);
+  };
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Portada: la máquina solo se mueve si el visitante acepta animaciones y no ahorra datos */
+  var press = hero.querySelector('video'), pressBtn = document.getElementById('heroPause');
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (!reduceMotion && !saveData){
+    var pressStart = function(){
+      press.src = window.matchMedia('(max-width:1000px)').matches ? press.dataset.movil : press.dataset.pc;
+      press.addEventListener('playing', function(){ press.classList.add('listo'); pressBtn.hidden = false; }, {once:true});
+      var p = press.play(); if (p) p.catch(function(){ /* autoplay blocked: the still image stays */ });
+    };
+    if (document.readyState === 'complete') pressStart(); else window.addEventListener('load', pressStart);
+  }
+  pressBtn.addEventListener('click', function(){
+    var stop = !press.paused;
+    if (stop) press.pause(); else press.play();
+    pressBtn.setAttribute('aria-pressed', stop ? 'true' : 'false');
+    pressBtn.setAttribute('aria-label', stop ? 'Reanudar la animación' : 'Pausar la animación');
+  });
 
   /* Menú móvil */
   var burger = document.getElementById('burger');
-  var mm = document.getElementById('mobileMenu');
-  burger.addEventListener('click', function(){
-    var open = mm.classList.toggle('open');
-    burger.classList.toggle('open', open);
+  var menu = document.getElementById('menu');
+  var setMenu = function(open){
+    menu.classList.toggle('abierto', open);
+    nav.classList.toggle('abierta', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.body.classList.toggle('menu-open', open);
-  });
-  mm.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      mm.classList.remove('open'); burger.classList.remove('open');
-      document.body.classList.remove('menu-open');
-      burger.setAttribute('aria-expanded','false');
-    });
-  });
-
-  /* Reveal on scroll */
-  var rvs = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-    rvs.forEach(function(el, i){ el.style.transitionDelay = (Math.min(i,4)*60) + 'ms'; io.observe(el); });
-  } else {
-    rvs.forEach(function(el){ el.classList.add('in'); });
-  }
-
-  /* Filtros galería */
-  var promos = Array.prototype.slice.call(document.querySelectorAll('.promo'));
-  // Under "Todos" only the first PROMO_LIMIT cards show until the visitor asks for the rest
-  var PROMO_LIMIT = 8,
-      promosExpanded = false,
-      promoFilter = 'todos',
-      promosMore = document.getElementById('promosMore'),
-      promosMoreWrap = document.getElementById('promosMoreWrap');
-  function applyPromos(){
-    var collapsed = promoFilter === 'todos' && !promosExpanded && promos.length > PROMO_LIMIT;
-    promos.forEach(function(p, i){
-      p.classList.toggle('hide', promoFilter !== 'todos' && p.dataset.cat !== promoFilter);
-      p.classList.toggle('cut', collapsed && i >= PROMO_LIMIT);
-    });
-    if (promosMoreWrap) promosMoreWrap.hidden = !collapsed;
-  }
-  if (promosMore){
-    promosMore.textContent = 'Ver las ' + promos.length + ' promociones';
-    promosMore.addEventListener('click', function(){
-      promosExpanded = true;
-      promosMore.setAttribute('aria-expanded', 'true');
-      applyPromos();
-      if (promos[PROMO_LIMIT]) promos[PROMO_LIMIT].focus();
-    });
-  }
-  applyPromos();
-  document.querySelectorAll('.filtro').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.filtro').forEach(function(x){ x.classList.remove('active'); });
-      b.classList.add('active');
-      promoFilter = b.dataset.f;
-      applyPromos();
-    });
-  });
-
-  /* Lightbox */
-  var lb = document.getElementById('lb'),
-      lbImg = document.getElementById('lbImg'),
-      lbTitle = document.getElementById('lbTitle'),
-      lbDesc = document.getElementById('lbDesc'),
-      lbWa = document.getElementById('lbWa'),
-      idx = 0;
-
-  var grupo = promos;   // grupo activo del lightbox
-  function visibles(){ return grupo.filter(function(p){ return !p.classList.contains('hide'); }); }
-  function show(i){
-    var list = visibles();
-    if (!list.length) return;
-    idx = (i + list.length) % list.length;
-    var p = list[idx];
-    lbImg.src = p.querySelector('img').src;
-    lbImg.alt = p.dataset.title;
-    lbTitle.textContent = p.dataset.title;
-    lbDesc.textContent = p.dataset.desc;
-    lbWa.href = WA + encodeURIComponent('Hola, vi en la página web "' + p.dataset.title + '" y quisiera cotizarlo. ¿Me pueden dar más información?');
-  }
-  var lastFocus = null;
-  function open(p, lista){
-    grupo = lista || promos;
-    idx = visibles().indexOf(p);
-    show(idx);
-    lastFocus = p;
-    // A one-image group hides the arrows; data-wide images (the web pages ad) get a wider viewer
-    lb.classList.toggle('lb-single', grupo.length < 2);
-    lb.classList.toggle('lb-wide', p.hasAttribute('data-wide'));
-    // The wide ad can be swiped sideways on phones: start at the left and make the strip keyboard-scrollable
-    var pic = lbImg.parentNode;
-    pic.scrollLeft = 0;
-    if (p.hasAttribute('data-wide')) { pic.tabIndex = 0; pic.setAttribute('aria-label', 'Anuncio ampliado'); }
-    else { pic.removeAttribute('tabindex'); pic.removeAttribute('aria-label'); }
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    document.getElementById('lbClose').focus();
-  }
-  function close(){
-    lb.classList.remove('open'); document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
-  }
-
-  function enlazar(lista){
-    lista.forEach(function(p){
-      p.addEventListener('click', function(){ open(p, lista); });
-      p.addEventListener('keydown', function(e){
-        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(p, lista); }
-      });
-    });
-  }
-  enlazar(promos);
-  enlazar(Array.prototype.slice.call(document.querySelectorAll('.cuadro')));
-  enlazar(Array.prototype.slice.call(document.querySelectorAll('.cartel-zoom')));
-  document.getElementById('lbClose').addEventListener('click', close);
-  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
-  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
-  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('abierto')); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', function(e){ if (!nav.contains(e.target)) setMenu(false); });
   document.addEventListener('keydown', function(e){
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    // Keep keyboard focus inside the open lightbox
-    if (e.key === 'Tab'){
-      var f = lb.querySelectorAll('button, a[href]');
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-    }
-    if (e.key === 'ArrowLeft') show(idx-1);
-    if (e.key === 'ArrowRight') show(idx+1);
+    if (e.key === 'Escape' && menu.classList.contains('abierto')){ setMenu(false); burger.focus(); }
   });
+
+  /* Los 28 servicios, plegados hasta que se piden */
+  var allBtn = document.getElementById('verTodos'), allBox = document.getElementById('servicios');
+  var setAll = function(open){
+    allBox.hidden = !open;
+    allBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    allBtn.textContent = open ? 'Ver menos' : 'Ver los 28 servicios';
+  };
+  allBtn.addEventListener('click', function(){
+    setAll(allBox.hidden);
+    if (!allBox.hidden) document.getElementById('todosTit').focus({preventScroll:true});
+  });
+  // Old links to #servicios, #promociones or #cuadros still land on the products
+  var oldHash = function(){
+    if (!/^#(servicios|promociones|cuadros)$/.test(location.hash)) return;
+    setAll(true);
+    allBox.scrollIntoView();
+  };
+  window.addEventListener('hashchange', oldHash); oldHash();
 
   /* Galería por categorías */
   var gal = document.getElementById('gal'),
@@ -330,11 +132,12 @@
   }
   function renderGaleria(cat){
     galBody.textContent = '';
-    // The web pages service shows its plans (a <template> in the page) before the photos
-    if (cat.id === 'creacion-de-paginas-web') galBody.appendChild(document.getElementById('galPlanes').content.cloneNode(true));
+    // Some services show a <template> of the page before the photos: the web plans, or what a graduation frame includes
+    var intro = { 'creacion-de-paginas-web': 'galPlanes', 'cuadros-de-promocion': 'galCuadros' }[cat.id];
+    if (intro) galBody.appendChild(document.getElementById(intro).content.cloneNode(true));
     var groups = [];
     cat.items.forEach(function(it, i){
-      var name = it.type === 'page' ? it.group : (it.type === 'video' ? 'Vídeos' : 'Fotos');
+      var name = it.group || (it.type === 'video' ? 'Vídeos' : 'Fotos');
       var g = groups.filter(function(x){ return x.name === name; })[0];
       if (!g){ g = { name: name, items: [] }; groups.push(g); }
       g.items.push({ it: it, i: i });
@@ -363,8 +166,11 @@
     document.body.style.overflow = 'hidden';
     document.getElementById('galClose').focus();
     loadGaleria().then(function(data){
-      galCat = data.filter(function(c){ return c.id === id; })[0];
-      if (galCat) renderGaleria(galCat);
+      // "a b" opens both galleries as one
+      var ids = id.split(' ');
+      var found = ids.map(function(x){ return data.filter(function(c){ return c.id === x; })[0]; }).filter(Boolean);
+      galCat = { id: id, items: found.reduce(function(all, c){ return all.concat(c.items); }, []) };
+      renderGaleria(galCat);
     }).catch(function(){ galBody.textContent = 'No se pudo cargar la galería. Inténtalo de nuevo.'; });
   }
   function closeGaleria(){
@@ -446,162 +252,6 @@
       else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
     }
   });
-
-  /* Carrusel de servicios */
-  var svc = document.querySelector('.svc-stage');
-  if (svc){
-    var svcCards = Array.prototype.slice.call(svc.querySelectorAll('.svc-card'));
-    var svcColors = svc.querySelectorAll('.svc-color');
-    var svcDots = svc.querySelectorAll('.svc-dot');
-    var svcOpenBtn = svc.querySelector('.svc-open');
-    var svcPanel = svc.querySelector('.svc-panel');
-    var svcCloseBtn = svc.querySelector('.svc-close');
-    var SVC_MS = 3500, svcIdx = 0, svcTimer = null, svcHover = false, svcFocus = false, svcSeen = false;
-    // Once the visitor picks or moves a card, autoplay stops for good so they can look calmly
-    var svcStopped = false;
-    var svcN = svcCards.length;
-
-    var svcGo = function(i){
-      svcIdx = (i + svcN) % svcN;
-      svcCards.forEach(function(c, k){
-        // Shortest signed distance on the loop, so the deck wraps around
-        var off = k - svcIdx;
-        if (off > svcN / 2) off -= svcN;
-        if (off < -svcN / 2) off += svcN;
-        var abs = Math.abs(off);
-        c.style.setProperty('--off', off);
-        c.style.setProperty('--abs', Math.min(abs, 2));
-        c.classList.toggle('on', off === 0);
-        if (abs > 1) c.setAttribute('inert', ''); else c.removeAttribute('inert');
-      });
-      for (var k = 0; k < svcN; k++){
-        svcColors[k].classList.toggle('on', k === svcIdx);
-        if (k === svcIdx) svcDots[k].setAttribute('aria-current', 'true');
-        else svcDots[k].removeAttribute('aria-current');
-      }
-    };
-    var svcPlay = function(){
-      clearInterval(svcTimer);
-      svcTimer = null;
-      if (svcStopped || reduceMotion || svcHover || svcFocus || !svcSeen || document.hidden || !svcPanel.hidden) return;
-      svcTimer = setInterval(function(){ svcGo(svcIdx + 1); }, SVC_MS);
-    };
-    var svcUser = function(i){
-      svcStopped = true;
-      svcPlay();
-      svcGo(i);
-    };
-
-    svcCards.forEach(function(c, k){
-      c.addEventListener('click', function(){ svcUser(k); });
-    });
-    // "All services" panel: the icons spring out of the middle of the panel, like apps opening from a folder
-    var svcEase = 'cubic-bezier(.34,1.56,.64,1)';
-    var svcFromCentre = function(el){
-      var c = svcPanel.getBoundingClientRect(), r = el.getBoundingClientRect();
-      var dx = (c.left + c.width / 2) - (r.left + r.width / 2);
-      var dy = (c.top + c.height / 2) - (r.top + r.height / 2);
-      return 'translate(' + dx + 'px,' + dy + 'px) scale(.3)';
-    };
-    var svcShow = function(){
-      if (svcPanel.getAnimations) svcPanel.getAnimations({subtree: true}).forEach(function(a){ a.cancel(); });
-      svcPanel.hidden = false;
-      svcOpenBtn.setAttribute('aria-expanded', 'true');
-      // With many services the board can be taller than the deck: let the stage grow while the panel is open
-      svc.style.minHeight = '';
-      if (svcPanel.scrollHeight > svc.clientHeight) svc.style.minHeight = (svcPanel.scrollHeight + 48) + 'px';
-      svcPlay();
-      if (!reduceMotion && svcPanel.animate){
-        svcPanel.animate([{opacity: 0}, {opacity: 1}], {duration: 220, easing: 'ease-out'});
-        svcCloseBtn.animate([{transform: 'scale(.5)'}, {transform: 'none'}], {duration: 420, easing: svcEase});
-        Array.prototype.forEach.call(svcDots, function(d, k){
-          d.animate([{transform: svcFromCentre(d), opacity: 0}, {transform: 'none', opacity: 1}],
-            {duration: 560, delay: 60 + k * 40, easing: svcEase, fill: 'backwards'});
-        });
-      }
-      svcDots[svcIdx].focus();
-    };
-    var svcHide = function(focusEl){
-      if (svcPanel.hidden || svcOpenBtn.getAttribute('aria-expanded') === 'false') return;
-      svcOpenBtn.setAttribute('aria-expanded', 'false');
-      var done = function(){
-        // Reopened while the closing animation ran: leave it open
-        if (svcOpenBtn.getAttribute('aria-expanded') === 'true') return;
-        svcPanel.hidden = true;
-        svc.style.minHeight = '';
-        svcPlay();
-      };
-      if (focusEl) focusEl.focus({preventScroll: true});
-      if (reduceMotion || !svcPanel.animate){ done(); return; }
-      Array.prototype.forEach.call(svcDots, function(d){
-        d.animate([{transform: 'none', opacity: 1}, {transform: svcFromCentre(d), opacity: 0}],
-          {duration: 260, easing: 'ease-in', fill: 'forwards'});
-      });
-      svcPanel.animate([{opacity: 1}, {opacity: 0}], {duration: 300, easing: 'ease-in', fill: 'forwards'}).onfinish = function(){
-        svcPanel.getAnimations({subtree: true}).forEach(function(a){ a.cancel(); });
-        done();
-      };
-    };
-    svcOpenBtn.addEventListener('click', svcShow);
-    svcCloseBtn.addEventListener('click', function(){ svcHide(svcOpenBtn); });
-    // A tap on the empty tiles closes the panel too
-    svcPanel.addEventListener('click', function(e){ if (e.target === svcPanel) svcHide(svcOpenBtn); });
-    // Tabbing out of the panel closes it, so focus never lands on controls hidden underneath
-    svcPanel.addEventListener('focusout', function(e){
-      if (e.relatedTarget && !svcPanel.contains(e.relatedTarget)) svcHide(null);
-    });
-
-    Array.prototype.forEach.call(svcDots, function(d, k){
-      d.addEventListener('click', function(){
-        svcUser(k);
-        svcHide(svcCards[k]);
-      });
-    });
-    svc.querySelector('.svc-prev').addEventListener('click', function(){ svcUser(svcIdx - 1); });
-    svc.querySelector('.svc-next').addEventListener('click', function(){ svcUser(svcIdx + 1); });
-    svc.addEventListener('keydown', function(e){
-      if (!svcPanel.hidden){
-        if (e.key === 'Escape'){ e.preventDefault(); svcHide(svcOpenBtn); }
-        return;
-      }
-      if (e.key === 'ArrowLeft'){ e.preventDefault(); svcUser(svcIdx - 1); }
-      if (e.key === 'ArrowRight'){ e.preventDefault(); svcUser(svcIdx + 1); }
-    });
-    svc.addEventListener('mouseenter', function(){ svcHover = true; svcPlay(); });
-    svc.addEventListener('mouseleave', function(){ svcHover = false; svcPlay(); });
-    svc.addEventListener('focusin', function(){ svcFocus = true; svcPlay(); });
-    svc.addEventListener('focusout', function(e){
-      if (!svc.contains(e.relatedTarget)){ svcFocus = false; svcPlay(); }
-    });
-    document.addEventListener('visibilitychange', svcPlay);
-
-    // Swipe on touch screens; vertical scrolling stays native (touch-action: pan-y)
-    var svcX = null, svcSwiped = false;
-    var svcTrack = svc.querySelector('.svc-track');
-    svcTrack.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse'){ svcX = e.clientX; svcSwiped = false; } });
-    svcTrack.addEventListener('pointerup', function(e){
-      if (svcX === null) return;
-      var dx = e.clientX - svcX;
-      svcX = null;
-      if (Math.abs(dx) > 40){ svcSwiped = true; svcUser(svcIdx + (dx < 0 ? 1 : -1)); }
-    });
-    svcTrack.addEventListener('pointercancel', function(){ svcX = null; });
-    // A swipe must not also open the gallery of the card it started on
-    svcTrack.addEventListener('click', function(e){
-      if (svcSwiped){ e.stopPropagation(); svcSwiped = false; }
-    }, true);
-
-    if ('IntersectionObserver' in window){
-      new IntersectionObserver(function(entries){
-        svcSeen = entries[0].isIntersecting;
-        svcPlay();
-      }, {threshold:.4}).observe(svc);
-    } else {
-      svcSeen = true;
-    }
-    svcGo(0);
-    svcPlay();
-  }
 
   /* Visor tipo libro: catálogo de calendarios y catálogo de páginas web */
   var cat = document.getElementById('cat');
@@ -900,7 +550,6 @@
       catOpener = opener || null;
       cat.hidden = false;
       document.body.style.overflow = 'hidden';
-      if (typeof hold === 'function') hold(true);
       catShow(Math.max(1, Math.min(CAT_N, n || 1)));
       cat.classList.remove('is-in');
       void cat.offsetWidth;
@@ -913,7 +562,6 @@
       catToggleIndex(false);
       cat.hidden = true;
       document.body.style.overflow = '';
-      if (typeof hold === 'function') hold(false);
       history.replaceState(history.state, '', location.pathname + location.search);
       if (catOpener) catOpener.focus();
       // Opened from a link on /paginas-web/: closing the book goes back there
@@ -1005,57 +653,10 @@
     catFromHash();
   }
 
-  /* Mini portada flotante del catálogo */
-  var catFloat = document.getElementById('catFloat');
-  if (catFloat){
-    var CAT_FLOAT_KEY = 'catFloatClosed';
-    var floatClosed = false;
-    try { floatClosed = sessionStorage.getItem(CAT_FLOAT_KEY) === '1'; } catch (e) {}
-    if (!floatClosed) catFloat.hidden = false;
-    document.getElementById('catFloatX').addEventListener('click', function(){
-      try { sessionStorage.setItem(CAT_FLOAT_KEY, '1'); } catch (e) {}
-      if (reduceMotion){ catFloat.hidden = true; return; }
-      catFloat.classList.add('is-out');
-      setTimeout(function(){ catFloat.hidden = true; }, 300);
-    });
-  }
-
-  /* Anuncio «Tu negocio en internet»: la barra del navegador va cambiando de rubro */
-  var rubros = document.getElementById('tu-negocio-en-internet');
-  if (rubros && !reduceMotion && 'IntersectionObserver' in window){
-    var rbWords = rubros.querySelectorAll('#rubrosUrl b'), rbItems = rubros.querySelectorAll('.rubros-list li');
-    var rbBtn = document.getElementById('rubrosPause');
-    var rbIdx = 0, rbTimer = null, rbSeen = false, rbPaused = false;
-    var rbNext = function(){
-      rbWords.forEach(function(w, i){ w.classList.toggle('off', i === rbIdx); w.classList.remove('on'); });
-      rbIdx = (rbIdx + 1) % rbWords.length;
-      rbWords[rbIdx].classList.remove('off');
-      rbWords[rbIdx].classList.add('on');
-      // Word 0 is "TU NEGOCIO AQUÍ"; the rest match the list, in order
-      rbItems.forEach(function(li, i){ li.classList.toggle('on', i === rbIdx - 1); });
-    };
-    var rbPlay = function(){
-      clearInterval(rbTimer);
-      rbTimer = rbSeen && !rbPaused && !document.hidden ? setInterval(rbNext, 1900) : null;
-    };
-    new IntersectionObserver(function(es){ rbSeen = es[0].isIntersecting; rbPlay(); }, { threshold: .25 }).observe(rubros.querySelector('.browser'));
-    document.addEventListener('visibilitychange', rbPlay);
-    rbBtn.addEventListener('click', function(){
-      rbPaused = !rbPaused;
-      rbBtn.setAttribute('aria-pressed', rbPaused ? 'true' : 'false');
-      rbPlay();
-    });
-  }
-
-  /* Formulario -> WhatsApp */
+  /* Pide tu precio -> WhatsApp */
   document.getElementById('cotiza').addEventListener('submit', function(e){
     e.preventDefault();
-    var f = e.target;
-    var txt = 'Hola Imprenta María Auxiliadora, quisiera una cotización.\n\n'
-      + '• Nombre: ' + (f.nombre.value || '-') + '\n'
-      + '• Servicio: ' + f.servicio.value + '\n'
-      + '• Cantidad: ' + (f.cantidad.value || 'por definir') + '\n'
-      + '• Detalles: ' + (f.mensaje.value || '-');
-    window.open(WA + encodeURIComponent(txt), '_blank');
+    var f = e.target, n = f.cantidad.value.trim();
+    window.open(WA + encodeURIComponent('Hola, vi su página web y quiero cotizar: ' + f.producto.value + (n ? '. Cantidad: ' + n : '') + '.'), '_blank', 'noopener');
   });
 })();

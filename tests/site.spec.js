@@ -59,7 +59,7 @@ test("mobile menu opens, closes and its links navigate", async ({ page }) => {
   await page.setViewportSize(MOBILE);
   await page.goto("/");
   const burger = page.locator("#burger");
-  const menu = page.locator("#mobileMenu");
+  const menu = page.locator("#menu");
   await expect(burger).toBeVisible();
   await expect(menu).toBeHidden();
   await burger.click();
@@ -82,17 +82,16 @@ test("every internal link points to an existing section", async ({ page }) => {
 
 test("all main sections exist", async ({ page }) => {
   await page.goto("/");
-  for (const id of ["inicio", "servicios", "promociones", "productos", "cuadros", "pedir", "contacto"]) {
+  for (const id of ["inicio", "calendarios-2027", "productos", "servicios", "tienda", "pedir", "tu-negocio-en-internet", "contacto"]) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
 });
 
 test("WhatsApp calls to action point to the business number", async ({ page }) => {
   await page.goto("/");
-  const heroCta = page.locator('.hero .scene[data-scene="0"] a.btn-wa');
+  const heroCta = page.locator(".hero a.btn");
   await expect(heroCta).toBeVisible();
   await expect(heroCta).toHaveAttribute("href", new RegExp(`wa\\.me/${WA_NUMBER}`));
-  await expect(page.locator("a.fab")).toBeVisible();
   const waLinks = await page.$$eval('a[href*="wa.me"]', as => as.map(a => a.href));
   for (const href of waLinks) expect(href).toContain(WA_NUMBER);
 });
@@ -101,7 +100,7 @@ test("contact data is visible", async ({ page }) => {
   await page.goto("/");
   const contact = page.locator("#contacto");
   await contact.scrollIntoViewIfNeeded();
-  for (const text of ["Av. 28 de Julio 422", "999 759 353", "992 262 028", "mayorgrafsac@gmail.com", "Lunes a sábado", "Yape", "Plin", "BCP", "BBVA", "Tunki", "Efectivo"]) {
+  for (const text of ["Av. 28 de Julio 422", "999 759 353", "992 262 028", "mayorgrafsac@gmail.com", "Lunes a sábado", "Yape", "Plin", "BCP", "BBVA", "Tunki", "efectivo"]) {
     await expect(contact.getByText(text, { exact: false }).first()).toBeVisible();
   }
   await expect(page.locator('a[href="tel:+51992262028"]').first()).toBeVisible();
@@ -119,22 +118,6 @@ test("footer links to the Instagram profile in a new tab", async ({ page }) => {
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
   expect(ld.sameAs).toContain("https://www.instagram.com/imprentamariaauxiliadora/");
 });
-
-for (const vp of [MOBILE, { width: 1440, height: 900 }]) {
-  test(`social links are visible in the top bar on the first screen at ${vp.width}px`, async ({ page }) => {
-    await page.setViewportSize(vp);
-    await page.goto("/");
-    for (const href of ["https://www.facebook.com/imprentamariaauxiliadora/", "https://www.instagram.com/imprentamariaauxiliadora/", "https://www.tiktok.com/@imprentamariaaux.peru"]) {
-      const link = page.locator(`.topbar a[href="${href}"]`);
-      await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute("target", "_blank");
-      await expect(link).toHaveAttribute("rel", /noopener/);
-      await expect(link).toHaveAttribute("aria-label", /.+/);
-      const box = await link.boundingBox();
-      expect(box.y + box.height).toBeLessThan(vp.height);
-    }
-  });
-}
 
 test("footer links to the Facebook page in a new tab", async ({ page }) => {
   await page.goto("/");
@@ -164,93 +147,21 @@ test("footer states more than 50 years in business", async ({ page }) => {
   await expect(page.locator("body")).not.toContainText("década");
 });
 
-test("promotion filters show only the chosen category", async ({ page }) => {
+test("quote form opens WhatsApp with the filled-in message, with or without an amount", async ({ page }) => {
   await page.goto("/");
-  const promos = page.locator("#galeria .promo");
-  await expect(promos).toHaveCount(21);
-  await page.locator('.filtro[data-f="vidrio"]').click();
-  await expect(page.locator("#galeria .promo:not(.hide)")).toHaveCount(5);
-  const cats = await page.$$eval("#galeria .promo:not(.hide)", els => els.map(e => e.dataset.cat));
-  expect(new Set(cats)).toEqual(new Set(["vidrio"]));
-  await page.locator('.filtro[data-f="todos"]').click();
-  await expect(page.locator("#galeria .promo:not(.hide)")).toHaveCount(21);
-});
-
-test("promotions start collapsed to 8 and the button reveals all 21", async ({ page }) => {
-  await page.goto("/");
-  const visible = page.locator("#galeria .promo:visible");
-  const more = page.locator("#promosMore");
-  await expect(visible).toHaveCount(8);
-  await expect(more).toHaveText("Ver las 21 promociones");
-  await expect(more).toHaveAttribute("aria-expanded", "false");
-  // A category filter shows every card of that category, without the button
-  await page.locator('.filtro[data-f="vidrio"]').click();
-  await expect(visible).toHaveCount(5);
-  await expect(more).toBeHidden();
-  await page.locator('.filtro[data-f="todos"]').click();
-  await expect(visible).toHaveCount(8);
-  await more.click();
-  await expect(visible).toHaveCount(21);
-  await expect(more).toBeHidden();
-  await expect(page.locator("#galeria .promo").nth(8)).toBeFocused();
-  // Once expanded, "Todos" keeps showing all of them
-  await page.locator('.filtro[data-f="bazar"]').click();
-  await page.locator('.filtro[data-f="todos"]').click();
-  await expect(visible).toHaveCount(21);
-});
-
-test("lightbox opens from a promotion, links to WhatsApp and closes with Escape", async ({ page }) => {
-  await page.goto("/");
-  const first = page.locator("#galeria .promo").first();
-  await first.click();
-  const lb = page.locator("#lb");
-  await expect(lb).toBeVisible();
-  await expect(page.locator("#lbTitle")).toHaveText("Todo Cajas");
-  await expect(page.locator("#lbWa")).toHaveAttribute("href", /wa\.me\/51999759353\?text=.*Todo%20Cajas/);
-  await expect(page.locator("#lbClose")).toBeFocused();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#lbTitle")).toHaveText("Bolsas de papel kraft");
-  await page.keyboard.press("Escape");
-  await expect(lb).toBeHidden();
-  await expect(first).toBeFocused();
-});
-
-test("promotion cards open with the keyboard", async ({ page }) => {
-  await page.goto("/");
-  await page.locator("#galeria .promo").first().focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#lb")).toBeVisible();
-});
-
-test("graduation frames gallery has 16 models and opens in the lightbox", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator(".cuadro")).toHaveCount(16);
-  await page.locator(".cuadro").nth(2).click();
-  await expect(page.locator("#lbTitle")).toHaveText("Mi Princesa KPOP");
-  await expect(page.locator("#lbDesc")).toContainText("Brillante");
-});
-
-test("quote form opens WhatsApp with the filled-in message", async ({ page }) => {
-  await page.goto("/");
+  await expect(page.locator("form")).toHaveCount(1);
+  await expect(page.locator(".cotizador")).toContainText(/10\s% de descuento/);
   await page.evaluate(() => { window.__opened = []; window.open = u => { window.__opened.push(u); return null; }; });
-  await page.fill("#f-nombre", "Ana Prueba");
-  await page.selectOption("#f-servicio", "Cajas personalizadas");
-  await page.fill("#f-cant", "100 cajas");
-  await page.fill("#f-msg", "Con logo a color");
-  await page.getByRole("button", { name: /Enviar por WhatsApp/ }).click();
+  await page.selectOption("#f-servicio", "Bolsas kraft");
+  await page.getByRole("button", { name: "Enviar por WhatsApp" }).click();
+  await page.fill("#f-cant", "1 millar");
+  await page.getByRole("button", { name: "Enviar por WhatsApp" }).click();
   const opened = await page.evaluate(() => window.__opened);
-  expect(opened).toHaveLength(1);
-  const msg = decodeURIComponent(opened[0]);
-  expect(opened[0]).toContain(`wa.me/${WA_NUMBER}`);
-  for (const t of ["Ana Prueba", "Cajas personalizadas", "100 cajas", "Con logo a color"]) expect(msg).toContain(t);
-});
-
-test("quote form requires a name", async ({ page }) => {
-  await page.goto("/");
-  await page.evaluate(() => { window.__opened = []; window.open = u => { window.__opened.push(u); return null; }; });
-  await page.getByRole("button", { name: /Enviar por WhatsApp/ }).click();
-  expect(await page.evaluate(() => window.__opened.length)).toBe(0);
-  expect(await page.locator("#f-nombre").evaluate(el => el.validity.valueMissing)).toBe(true);
+  for (const u of opened) expect(u).toContain(`wa.me/${WA_NUMBER}`);
+  expect(opened.map(u => decodeURIComponent(u.split("text=")[1]))).toEqual([
+    "Hola, vi su página web y quiero cotizar: Bolsas kraft.",
+    "Hola, vi su página web y quiero cotizar: Bolsas kraft. Cantidad: 1 millar.",
+  ]);
 });
 
 test("one h1 and no skipped heading levels", async ({ page }) => {
@@ -270,17 +181,17 @@ test("semantic landmarks exist", async ({ page }) => {
 
 test("images have alt, size attributes, WebP and lazy loading below the fold", async ({ page }) => {
   await page.goto("/");
-  const imgs = await page.$$eval("main img, nav img, footer img", els => els.map(i => ({
+  const imgs = await page.$$eval("header img, main img, footer img", els => els.map(i => ({
     src: i.getAttribute("src"), alt: i.getAttribute("alt"), w: i.getAttribute("width"), h: i.getAttribute("height"), lazy: i.getAttribute("loading"),
   })));
-  expect(imgs.length).toBe(79);
+  expect(imgs.length).toBe(45);
   for (const i of imgs) {
     expect(i.alt, i.src).not.toBeNull();
     expect(i.w && i.h, i.src).toBeTruthy();
     expect(i.src).toMatch(/\.webp$/);
   }
   const eager = imgs.filter(i => i.lazy !== "lazy").map(i => i.src);
-  expect(eager).toEqual(["assets/img/logo.webp", "assets/img/fachada.webp"]);
+  expect(eager).toEqual(["assets/img/logo.webp", "assets/img/portada-prensa.webp"]);
 });
 
 test("initial page weight is under 1.5 MB", async ({ page }) => {
@@ -296,21 +207,22 @@ test("initial page weight is under 1.5 MB", async ({ page }) => {
 test("touch targets are at least 44x44 px on mobile", async ({ page }) => {
   await page.setViewportSize(MOBILE);
   await page.goto("/");
-  const small = await page.$$eval("#burger, #themeToggle, .filtro, .btn, .fab, .field input, .field select, .social-link", els =>
+  const small = await page.$$eval("#burger, #themeToggle, .btn, .enlace, .fab, .cotizador input, .cotizador select, .rejilla li, .lista button, summary, .datos a, .pie a", els =>
     els.filter(e => e.offsetParent !== null || e.classList.contains("fab"))
       .map(e => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 30), w: r.width, h: r.height }; })
       .filter(r => r.w < 44 || r.h < 44));
   expect(small).toEqual([]);
 });
 
-test("reduced motion: content is visible without animations", async ({ browser }) => {
+test("reduced motion: the press stays still and its video is not downloaded", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
-  await page.goto("/");
-  const hidden = await page.$$eval(".rv", els => els.filter(e => getComputedStyle(e).opacity !== "1").length);
-  expect(hidden).toBe(0);
-  const anim = await page.$eval(".marquee-track", e => getComputedStyle(e).animationName);
-  expect(anim).toBe("none");
+  const videos = [];
+  page.on("request", r => { if (/\.mp4/.test(r.url())) videos.push(r.url()); });
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(videos).toEqual([]);
+  await expect(page.locator("#heroPause")).toBeHidden();
+  await expect(page.locator(".escena img")).toBeVisible();
   await context.close();
 });
 
@@ -360,12 +272,12 @@ test("theme toggle is reachable on mobile", async ({ page }) => {
   await expect(page.locator("#burger")).toBeVisible();
 });
 
-test("Outfit font is self-hosted and no third-party font requests are made", async ({ page }) => {
+test("Archivo and Figtree fonts are self-hosted and no third-party font requests are made", async ({ page }) => {
   const external = [];
   page.on("request", r => { if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) external.push(r.url()); });
   await page.goto("/", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  const loaded = await page.evaluate(() => document.fonts.check('800 16px "Outfit"') && [...document.fonts].some(f => f.family.replace(/"/g, "") === "Outfit" && f.status === "loaded"));
+  const loaded = await page.evaluate(() => ["Archivo", "Figtree"].every(n => [...document.fonts].some(f => f.family.replace(/"/g, "") === n && f.status === "loaded")));
   expect(loaded).toBe(true);
   expect(external).toEqual([]);
 });
@@ -373,33 +285,25 @@ test("Outfit font is self-hosted and no third-party font requests are made", asy
 test("footer legal line uses the full width", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const lines = await page.$eval(".f-bottom p", p => Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)));
+  const lines = await page.$eval(".f-bottom", p => Math.round((p.getBoundingClientRect().height - parseFloat(getComputedStyle(p).paddingTop)) / parseFloat(getComputedStyle(p).lineHeight)));
   expect(lines).toBe(1);
 });
 
 test("Google Maps links and embedded map point to the store", async ({ page }) => {
   await page.goto("/");
   const hrefs = await page.$$eval('a[href*="maps.app.goo.gl"]', as => as.map(a => a.href));
-  expect(hrefs).toEqual(Array(3).fill("https://maps.app.goo.gl/oevsQRWjF39uYiZ79"));
+  expect(hrefs).toEqual(Array(2).fill("https://maps.app.goo.gl/oevsQRWjF39uYiZ79"));
   const map = page.locator(".mapa-embed iframe");
   await expect(map).toHaveAttribute("loading", "lazy");
   await expect(map).toHaveAttribute("title", /Imprenta María Auxiliadora/);
   expect(decodeURIComponent(await map.getAttribute("src"))).toContain("Imprenta+\"Maria+Auxiliadora\",+Prol.+28+de+Julio,+Lurigancho-Chosica+15468");
 });
 
-// Pick a service in the "all services" panel (which also pauses autoplay)
-async function pickService(page, title) {
-  await page.locator(".svc-open").click();
-  await page.locator(".svc-tabs").getByRole("button", { name: title, exact: true }).click();
-  await expect(page.locator(".svc-panel")).toBeHidden();
-}
-
-// Bring a service card to the centre of the carousel and open its gallery
+// Open the gallery of a service from the full list
 async function openService(page, id) {
-  const card = page.locator(`.svc-card[data-gal="${id}"]`);
-  const title = await card.getAttribute("data-title");
-  await pickService(page, title);
-  await expect(card).toHaveClass(/\bon\b/);
+  const more = page.locator("#verTodos");
+  if (await more.getAttribute("aria-expanded") === "false") await more.click();
+  const card = page.locator(`#servicios [data-gal="${id}"]`);
   await card.click();
   return card;
 }
@@ -410,20 +314,76 @@ test.describe("category galleries", () => {
     "placas-de-reconocimiento", "copas-personalizadas", "imagenes-de-santos", "sobres-y-folders", "agendas", "libros-contables",
     "cintas-de-embalaje-y-film", "escaneos", "tipeos", "creacion-de-paginas-web", "videos-promocionales", "diplomas"];
 
-  test("the service carousel has one gallery card per material folder, and no separate gallery section", async ({ page }) => {
+  test("a single products section: the 8 most requested on sight and the 28 services behind one button", async ({ page }) => {
     await page.goto("/");
-    const ids = await page.$$eval(".servicios .svc-track .svc-card", bs => bs.map(b => b.tagName + ":" + b.dataset.gal));
-    expect(ids).toEqual(CATS.map(c => "BUTTON:" + c));
-    await expect(page.locator("#trabajos")).toHaveCount(0);
-    await expect(page.locator('a[href="#trabajos"]')).toHaveCount(0);
-    // Every service now has its own gallery card: the plain list of services is gone
-    await expect(page.locator(".chips")).toHaveCount(0);
+    await expect(page.locator(".rejilla li")).toHaveCount(8);
+    const list = page.locator("#servicios"), more = page.locator("#verTodos");
+    await expect(list).toBeHidden();
+    await expect(more).toHaveText("Ver los 28 servicios");
+    await more.click();
+    await expect(list).toBeVisible();
+    await expect(more).toHaveAttribute("aria-expanded", "true");
+    expect(await page.$$eval("#servicios button", bs => bs.map(b => b.dataset.gal))).toEqual(CATS);
+    // The big cards only use galleries that exist
+    for (const ids of await page.$$eval(".rejilla button", bs => bs.map(b => b.dataset.gal))) for (const id of ids.split(" ")) expect(CATS).toContain(id);
+    await more.click();
+    await expect(list).toBeHidden();
+    for (const gone of [".promo", ".cuadro", ".svc-card", ".cards", ".opiniones"]) await expect(page.locator(gone)).toHaveCount(0);
+  });
+
+  test("tapping anywhere on a product opens its photos, not WhatsApp, with a quote button inside", async ({ page }) => {
+    for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      for (let i = 0; i < 8; i++) {
+        const li = page.locator(".rejilla li").nth(i);
+        const title = await li.locator("button").textContent();
+        await li.scrollIntoViewIfNeeded();
+        const box = await li.boundingBox();
+        await li.click({ position: { x: box.width / 2, y: 30 } });
+        await expect(page.locator("#galTitle")).toHaveText(title);
+        await expect(page.locator("#galWa")).toHaveAttribute("href", new RegExp(WA_NUMBER + ".*" + encodeURIComponent(title)));
+        await expect(page.locator("#galBody .gal-thumb").first()).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(li.locator("button")).toBeFocused();
+      }
+    }
+  });
+
+  test("a joint product shows both galleries: glasses and plaques", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Copas y placas" }).click();
+    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(12);
+    await page.locator("#galBody .gal-thumb").first().click();
+    await expect(page.locator("#galCaption")).toContainText("1 de 12");
+  });
+
+  test("the promotion posters and the 16 graduation frames live inside their product", async ({ page }) => {
+    const data = await (await page.request.get("/assets/galeria/galeria.json")).json();
+    const all = data.flatMap(c => c.items.map(i => ({ ...i, cat: c.id })));
+    expect(all.filter(i => i.group === "Promociones").length + ["cirios-velas-y-velones.webp"].length).toBeGreaterThanOrEqual(19);
+    // Posters with old calendars stay out
+    expect(all.filter(i => /almanaques-publicitarios|gran-campana/.test(i.src))).toEqual([]);
+    await page.goto("/");
+    await openService(page, "cuadros-de-promocion");
+    await expect(page.locator("#galBody")).toContainText("Graduación 2027");
+    await expect(page.locator("#galBody .gal-group h3")).toHaveText(["Graduación 2027", "Línea Elegancia y Brillante, 50.5 x 65.5 cm (10)", "Súper Biomadera 3D, 58.5 x 45.5 cm (4)", "Biomadera, 33 x 45 cm (2)", /Catálogo de cuadros/]);
+    await page.locator("#galBody .gal-thumb").first().click();
+    await expect(page.locator("#galCaption")).toContainText("Piedra Sinterizada Rosada");
+  });
+
+  test("old links to #servicios, #promociones and #cuadros open the full list", async ({ page }) => {
+    for (const h of ["servicios", "promociones", "cuadros"]) {
+      await page.goto("/paginas-web/");
+      await page.goto("/#" + h);
+      await expect(page.locator("#servicios")).toBeVisible();
+      await expect(page.locator("#servicios")).toBeInViewport();
+    }
   });
 
   test("the new services open their own photo galleries", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    for (const [id, n] of [["sellos", 7], ["serigrafia", 3], ["corte-y-anillado", 2], ["empastados", 1], ["tarjetas-y-volantes", 2], ["placas-de-reconocimiento", 6], ["sobres-y-folders", 4], ["diplomas", 11], ["copas-personalizadas", 3]]) {
+    for (const [id, n] of [["sellos", 8], ["serigrafia", 3], ["corte-y-anillado", 2], ["empastados", 1], ["tarjetas-y-volantes", 2], ["placas-de-reconocimiento", 9], ["sobres-y-folders", 4], ["diplomas", 14], ["copas-personalizadas", 3]]) {
       await openService(page, id);
       await expect(page.locator("#gal")).toBeVisible();
       await expect(page.locator("#gal img")).toHaveCount(n);
@@ -434,8 +394,6 @@ test.describe("category galleries", () => {
 
   test("the promo videos service plays its 3 sample videos, with sound, and can be asked for in the form", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    await expect(page.locator("#servicios li", { hasText: "Vídeos promocionales" })).toHaveCount(1);
     await openService(page, "videos-promocionales");
     await expect(page.locator("#gal")).toBeVisible();
     await expect(page.locator("#galBody .gal-thumb")).toHaveCount(3);
@@ -455,8 +413,8 @@ test.describe("category galleries", () => {
       const parts = [];
       if (p) parts.push(p + (p > 1 ? " fotos" : " foto"));
       if (v) parts.push(v + (v > 1 ? " vídeos" : " vídeo"));
-      if (!parts.length) continue; // PDF catalogs (pages) describe themselves differently
-      await expect(page.locator(`.svc-card[data-gal="${c.id}"] small`), c.id).toHaveText(parts.join(" · "));
+      if (c.items.some(i => i.type === "page")) continue; // PDF catalogs (pages) describe themselves differently
+      await expect(page.locator(`#servicios [data-gal="${c.id}"] small`), c.id).toHaveText(parts.join(" · "));
     }
   });
 
@@ -487,11 +445,13 @@ test.describe("category galleries", () => {
     await expect(page.locator("#galClose")).toBeFocused();
     await expect(page.locator("#galWa")).toHaveAttribute("href", /wa\.me\/51999759353\?text=.*Bolsas%20kraft/);
     const thumbs = page.locator("#galBody .gal-thumb");
-    await expect(thumbs).toHaveCount(5);
+    await expect(thumbs).toHaveCount(6);
     await expect(page.locator("#galBody .gal-play")).toHaveCount(1);
     await thumbs.first().click();
     await expect(page.locator("#galView")).toBeVisible();
     await expect(page.locator("#galMedia img")).toHaveAttribute("alt", "Bolsas kraft — foto 1");
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.locator("#galMedia img")).toHaveAttribute("alt", /^Bolsas de papel kraft/);
     await page.keyboard.press("ArrowLeft");
     await expect(page.locator("#galMedia video")).toHaveCount(1);
     await expect(page.locator("#galMedia video")).toHaveAttribute("poster", /video-01\.webp$/);
@@ -506,21 +466,18 @@ test.describe("category galleries", () => {
   test("catalog categories show one group per PDF", async ({ page }) => {
     await page.goto("/");
     await openService(page, "invitaciones");
-    await expect(page.locator("#galBody .gal-group h3")).toHaveCount(3);
-    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(128);
+    await expect(page.locator("#galBody .gal-group h3")).toHaveCount(4);
+    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(129);
     await page.locator("#galBody .gal-thumb").nth(41).click();
     await expect(page.locator("#galMedia img")).toHaveAttribute("alt", "Catálogo de matrimonio — página 1");
   });
 
-  test("gallery does not load anything until opened, beyond the carousel cover thumbnails", async ({ page }) => {
+  test("no gallery, video or service thumbnail is downloaded until it is asked for", async ({ page }) => {
     const requested = [];
-    page.on("request", r => { if (r.url().includes("/assets/galeria/")) requested.push(new URL(r.url()).pathname.slice(1)); });
+    page.on("request", r => { if (/galeria\.json|assets\/galeria\/.*(-mini\.webp|\.mp4)/.test(r.url())) requested.push(r.url()); });
     await page.goto("/", { waitUntil: "networkidle" });
-    const covers = await page.$$eval(".svc-card img", imgs => imgs.map(i => i.getAttribute("src")));
-    expect(covers).toHaveLength(28);
-    // Covers are light thumbnails, or catalog photos already shown elsewhere on the page
-    expect(covers.every(c => /-mini\.webp$/.test(c) || /^assets\/img\/cuadro-/.test(c))).toBe(true);
-    expect(requested.filter(u => !covers.includes(u))).toEqual([]);
+    await scrollAll(page);
+    expect(requested).toEqual([]);
   });
 
   for (const viewport of [{ width: 375, height: 800 }, { width: 1440, height: 900 }]) {
@@ -529,7 +486,7 @@ test.describe("category galleries", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/");
       await openService(page, "cajas-con-tu-logo");
-      await expect(page.locator("#galBody .gal-thumb")).toHaveCount(5);
+      await expect(page.locator("#galBody .gal-thumb")).toHaveCount(6);
       let results = await new AxeBuilder({ page }).include("#gal").analyze();
       let bad = results.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id);
       expect(bad).toEqual([]);
@@ -541,430 +498,16 @@ test.describe("category galleries", () => {
   }
 });
 
-for (const width of [1024, 1199, 1200, 1280, 1440]) {
+for (const width of [1024, 1099, 1100, 1239, 1240, 1440]) {
   test(`navigation bar fits inside the screen at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
-    const outside = await page.$$eval(".nav .wrap > *", (els, w) => els
+    const outside = await page.$$eval(".cab .wrap > *, .menu > *", (els, w) => els
       .filter(e => getComputedStyle(e).display !== "none")
       .filter(e => e.getBoundingClientRect().right > w).map(e => e.className), width);
     expect(outside).toEqual([]);
   });
 }
-
-test.describe("hero almanac campaign scenes", () => {
-  const ALMANAC_WA = "wa.me/51999759353?text=Hola%2C%20quiero%20cotizar%20almanaques%202027%20para%20mi%20negocio.";
-
-  test("seven scenes, only the first visible, still one h1", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("#inicio .scene")).toHaveCount(7);
-    await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator('#inicio .scene[data-scene="0"]')).toBeVisible();
-    for (const i of [1, 2, 3, 4, 5, 6]) {
-      const s = page.locator(`#inicio .scene[data-scene="${i}"]`);
-      await expect(s).toHaveAttribute("aria-hidden", "true");
-      await expect(s).toHaveAttribute("inert", "");
-    }
-  });
-
-  test("hero videos are muted, inline, not preloaded, and nothing is downloaded at load", async ({ page }) => {
-    const videoRequests = [];
-    page.on("request", r => { if (r.url().includes("/assets/video/") && r.url().endsWith(".mp4")) videoRequests.push(r.url()); });
-    await page.goto("/", { waitUntil: "networkidle" });
-    const vids = await page.$$eval("#inicio video", vs => vs.map(v => ({ muted: v.muted, inline: v.hasAttribute("playsinline"), preload: v.getAttribute("preload"), src: v.getAttribute("src"), poster: v.getAttribute("poster") })));
-    expect(vids).toHaveLength(3);
-    for (const v of vids) {
-      expect(v.muted).toBe(true);
-      expect(v.inline).toBe(true);
-      expect(v.preload).toBe("none");
-      expect(v.src).toBeNull();
-      expect(v.poster).toMatch(/\.webp$/);
-    }
-    expect(videoRequests).toEqual([]);
-  });
-
-  test("progress bars jump to a scene; the last one shows the big almanac CTA", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /Ver escena 4/ }).click();
-    const last = page.locator('#inicio .scene[data-scene="3"]');
-    await expect(last).toBeVisible();
-    await expect(last).not.toHaveAttribute("aria-hidden", "true");
-    const cta = last.getByRole("link", { name: /Cotizar almanaques por WhatsApp/ });
-    await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute("href", "https://" + ALMANAC_WA);
-    await expect(page.locator("#inicio")).toHaveAttribute("data-scene", "3");
-    await expect(page.locator('#inicio .scene[data-scene="0"]')).toHaveAttribute("aria-hidden", "true");
-  });
-
-  test("teaser in the first scene opens the campaign", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /Campaña Almanaques 2027/ }).click();
-    await expect(page.locator("#inicio")).toHaveAttribute("data-scene", "1");
-  });
-
-  test("scenes advance automatically and the pause button stops them", async ({ page }) => {
-    await page.clock.install();
-    await page.goto("/");
-    const hero = page.locator("#inicio");
-    await page.mouse.move(5, 5);
-    await page.clock.runFor(15100);
-    await expect(hero).toHaveAttribute("data-scene", "1");
-    await page.locator("#scenePause").click();
-    await expect(page.locator("#scenePause")).toHaveAttribute("aria-pressed", "true");
-    await page.mouse.move(5, 5);
-    await page.clock.runFor(20000);
-    await expect(hero).toHaveAttribute("data-scene", "1");
-    await page.locator("#scenePause").click();
-    await page.mouse.move(5, 5);
-    await page.locator("#scenePause").blur();
-    await page.clock.runFor(15100);
-    await expect(hero).toHaveAttribute("data-scene", "2");
-  });
-
-  test("advances on its own from the very first scene, even with the mouse over it or reduced motion", async ({ browser }) => {
-    for (const reducedMotion of ["no-preference", "reduce"]) {
-      const context = await browser.newContext({ reducedMotion, viewport: { width: 1440, height: 900 } });
-      const page = await context.newPage();
-      await page.clock.install();
-      await page.goto("/");
-      const hero = page.locator("#inicio");
-      await page.mouse.move(700, 500); // pointer resting on the hero
-      await page.clock.runFor(15100);
-      await expect(hero, reducedMotion).toHaveAttribute("data-scene", "1");
-      await expect(page.locator("#scenePause")).toHaveAttribute("aria-pressed", "false");
-      // Clicking a progress bar must not leave it stuck afterwards
-      await page.getByRole("button", { name: /Ver escena 3/ }).click();
-      await page.clock.runFor(15100);
-      await expect(hero, reducedMotion).toHaveAttribute("data-scene", "3");
-      await context.close();
-    }
-  });
-
-  test("subtle arrows move to the previous and next scene, wrapping around", async ({ page }) => {
-    for (const width of [375, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
-      const hero = page.locator("#inicio");
-      const next = page.getByRole("button", { name: "Escena siguiente" });
-      const prev = page.getByRole("button", { name: "Escena anterior" });
-      await expect(next).toBeVisible();
-      await expect(prev).toBeVisible();
-      await next.click();
-      await expect(hero).toHaveAttribute("data-scene", "1");
-      await prev.click();
-      await prev.click();
-      await expect(hero).toHaveAttribute("data-scene", "6");
-      const box = await next.boundingBox();
-      expect(box.width).toBeGreaterThanOrEqual(44);
-      expect(box.x + box.width).toBeLessThanOrEqual(width);
-    }
-  });
-
-  test("'Mira el catálogo' in the campaign scenes opens the 2027 catalog", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /Ver escena 2/ }).click();
-    const btn = page.locator('#inicio .scene[data-scene="1"] [data-catalogo]');
-    await expect(btn).toHaveText("Mira el catálogo");
-    await btn.click();
-    await expect(page.locator("#cat")).toBeVisible();
-    await expect(page.locator("#catCount")).toHaveText(/^Página 1 de 66$/);
-    await page.keyboard.press("Escape");
-    await expect(page.locator("#cat")).toBeHidden();
-    await expect(btn).toBeFocused();
-    // The almanac gallery is still one tap away from the services carousel
-    await expect(page.locator('.svc-card[data-gal="almanaques"] small')).toHaveText("1 foto · 3 vídeos");
-  });
-
-  test("after the campaign, scene 5 shows the web pages ad, scene 6 the opening hours ad and scene 7 the payment ad", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
-    const web = page.locator('#inicio .scene[data-scene="4"]');
-    await expect(web).toBeVisible();
-    await expect(web.locator(".cartel-zoom img")).toHaveAttribute("src", "assets/img/anuncio-paginas-web.webp");
-    await expect(web.locator(".cartel-zoom img")).toHaveAttribute("alt", /tu negocio ahora en internet/);
-    await expect(web.getByRole("link", { name: /Quiero mi página web/ })).toHaveAttribute("href", /wa\.me\/51999759353\?text=/);
-    // Tapping the ad opens it large in the viewer, without prev/next arrows; Escape returns to the ad
-    const zoom = web.locator(".cartel-zoom");
-    await zoom.click();
-    const lb = page.locator("#lb");
-    await expect(lb).toHaveClass(/open/);
-    await expect(lb).toHaveClass(/lb-wide/);
-    await expect(page.locator("#lbImg")).toHaveAttribute("src", /anuncio-paginas-web\.webp$/);
-    await expect(page.locator("#lbPrev")).toBeHidden();
-    await expect(page.locator("#lbWa")).toHaveAttribute("href", /wa\.me\/51999759353\?text=/);
-    await page.keyboard.press("Escape");
-    await expect(lb).not.toHaveClass(/open/);
-    await expect(zoom).toBeFocused();
-    await page.getByRole("button", { name: "Ver escena 6: Horario" }).click();
-    const hours = page.locator('#inicio .scene[data-scene="5"]');
-    await expect(hours).toBeVisible();
-    await expect(hours).toContainText("Estamos atendiendo");
-    await expect(hours).toContainText("8:00 a.m. a 8:00 p.m.");
-    await expect(hours.locator("img")).toHaveAttribute("src", "assets/img/anuncio-horario.webp");
-    await expect(hours.getByRole("link", { name: /Cómo llegar/ })).toHaveAttribute("href", "https://maps.app.goo.gl/oevsQRWjF39uYiZ79");
-    await page.getByRole("button", { name: "Ver escena 7: Pagos" }).click();
-    const pay = page.locator('#inicio .scene[data-scene="6"]');
-    await expect(pay).toBeVisible();
-    await expect(pay).toContainText("RUC 20554569847");
-    await expect(pay.locator(".accounts dd")).toHaveText(["191-2163491-0-43", "00219100216349104350", "0011-0345-0200665607"]);
-    await expect(pay.locator("img")).toHaveAttribute("src", "assets/img/anuncio-pagos.webp");
-    for (const img of ["anuncio-paginas-web.webp", "anuncio-horario.webp", "anuncio-pagos.webp"]) {
-      expect((await page.request.get("/assets/img/" + img)).status()).toBe(200);
-    }
-    // The last scene wraps around to the first one
-    await page.getByRole("button", { name: "Escena siguiente" }).click();
-    await expect(page.locator("#inicio")).toHaveAttribute("data-scene", "0");
-  });
-
-  test("on a phone, the enlarged web pages ad is double size, can be swiped sideways and passes axe", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 800 });
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
-    await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
-    await expect(page.locator(".cartel-hint")).toBeVisible();
-    await page.locator(".cartel-zoom").click();
-    const pic = page.locator("#lb .lb-pic");
-    await expect(page.locator("#lb .lb-hint")).toBeVisible();
-    const { scrollW, clientW, start } = await pic.evaluate(e => ({ scrollW: e.scrollWidth, clientW: e.clientWidth, start: e.scrollLeft }));
-    expect(scrollW).toBeGreaterThan(clientW * 1.8);
-    expect(start).toBe(0);
-    await expect(pic).toHaveAttribute("tabindex", "0");
-    const results = await new AxeBuilder({ page }).include("#lb").analyze();
-    expect(results.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
-    // Promotions keep the normal viewer: no swipe strip, no hint
-    await page.keyboard.press("Escape");
-    await page.locator(".promo").first().click();
-    await expect(page.locator("#lb .lb-hint")).toBeHidden();
-    await expect(pic).not.toHaveAttribute("tabindex", "0");
-  });
-
-  for (const scene of [1, 2, 3, 4, 5, 6]) {
-    test(`scene ${scene + 1} has no serious axe violations and no horizontal scroll on mobile`, async ({ page }) => {
-      await page.setViewportSize({ width: 375, height: 800 });
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/");
-      await page.getByRole("button", { name: new RegExp(`Ver escena ${scene + 1}`) }).click();
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
-      const results = await new AxeBuilder({ page }).include("#inicio").analyze();
-      expect(results.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
-    });
-  }
-});
-
-test.describe("hero video sound", () => {
-  test("videos start muted; the sound button and the hint turn sound on and off", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /Ver escena 2/ }).click();
-    const hint = page.locator('#inicio .scene[data-scene="1"] .sound-hint');
-    await expect(hint).toBeVisible();
-    const sound = page.locator("#sceneSound");
-    await expect(sound).toHaveAttribute("aria-pressed", "false");
-    await hint.click();
-    await expect(sound).toHaveAttribute("aria-pressed", "true");
-    await expect(sound).toHaveAttribute("aria-label", "Silenciar");
-    await expect(hint).toBeHidden();
-    const v1 = page.locator('#inicio .scene[data-scene="1"] video');
-    expect(await v1.evaluate(v => v.muted)).toBe(false);
-    await page.getByRole("button", { name: /Ver escena 3/ }).click();
-    expect(await page.locator('#inicio .scene[data-scene="2"] video').evaluate(v => v.muted)).toBe(false);
-    await sound.click();
-    await expect(sound).toHaveAttribute("aria-pressed", "false");
-    expect(await page.$$eval("#inicio video", vs => vs.every(v => v.muted))).toBe(true);
-  });
-
-  test("hero clips and gallery videos carry an audio track", async ({ page }) => {
-    await page.goto("/");
-    await openService(page, "almanaques");
-    await page.locator("#galBody .gal-thumb").nth(1).click();
-    const v = page.locator("#galMedia video");
-    await expect(v).toHaveAttribute("controls", "");
-    expect(await v.evaluate(el => el.muted)).toBe(false);
-  });
-});
-
-test.describe("service carousel", () => {
-  const active = page => page.locator(".svc-card.on");
-  const activeColor = page => page.$$eval(".svc-color", els => els.findIndex(e => e.classList.contains("on")));
-  const pill = (page, name) => page.locator(".svc-tabs").getByRole("button", { name, exact: true });
-  const PILLS = ["Almanaques", "Bolsas kraft", "Cajas con tu logo", "Cirios, velas y velones", "Llaveros y souvenirs", "Invitaciones", "Cuadros de promoción", "Diseño gráfico",
-    "Impresiones y copias", "Diagramación", "Sellos", "Serigrafía", "Enmicados", "Empastados", "Corte y anillado", "Tarjetas y volantes",
-    "Placas de reconocimiento", "Copas personalizadas", "Imágenes de santos", "Sobres y folders", "Agendas", "Libros contables",
-    "Cintas de embalaje y film", "Escaneos", "Tipeos", "Creación de páginas web", "Vídeos promocionales", "Diplomas"];
-
-  test("a single button opens every service as icons; picking one jumps to its card without opening the gallery", async ({ page }) => {
-    await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    const open = page.getByRole("button", { name: /todos los servicios/ });
-    await expect(open).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator(".svc-panel")).toBeHidden();
-    await open.click();
-    await expect(open).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator(".svc-tabs .svc-dot")).toHaveText(PILLS);
-    await expect(page.locator(".svc-tabs .svc-dot .svc-app svg")).toHaveCount(PILLS.length);
-    const order = await page.$$eval(".svc-card", els => els.map(e => e.dataset.title));
-    expect(order).toEqual(PILLS);
-    await pill(page, "Invitaciones").click();
-    await expect(page.locator(".svc-panel")).toBeHidden();
-    await expect(open).toHaveAttribute("aria-expanded", "false");
-    await expect(active(page)).toHaveAttribute("data-gal", "invitaciones");
-    await expect(active(page)).toBeFocused();
-    await expect(page.locator(".svc-dot", { hasText: "Invitaciones" })).toHaveAttribute("aria-current", "true");
-    await expect(page.locator(".svc-tabs [aria-current]")).toHaveCount(1);
-    await expect(page.locator("#gal")).toBeHidden();
-  });
-
-  test("on desktop every service icon fits inside the open board", async ({ page }) => {
-    await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    await page.locator(".svc-open").click();
-    await page.waitForFunction(() => document.querySelector(".svc-panel").getAnimations({ subtree: true }).length === 0);
-    const panel = await page.locator(".svc-panel").boundingBox();
-    const boxes = await page.locator(".svc-tabs > button").evaluateAll(els => els.map(e => e.getBoundingClientRect().toJSON()));
-    expect(boxes).toHaveLength(PILLS.length + 1);
-    for (const b of boxes) {
-      expect(b.top).toBeGreaterThanOrEqual(panel.y);
-      expect(b.bottom).toBeLessThanOrEqual(panel.y + panel.height);
-    }
-    await page.keyboard.press("Escape");
-    await expect(page.locator(".svc-stage")).toHaveAttribute("style", /^(?!.*min-height)/);
-  });
-
-  test("the services panel closes with its centre button, Escape or tabbing out, and focus returns to the launcher", async ({ page }) => {
-    await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    const open = page.locator(".svc-open");
-    await open.click();
-    await expect(pill(page, "Almanaques")).toBeFocused();
-    await page.getByRole("button", { name: "Cerrar la lista de servicios" }).click();
-    await expect(page.locator(".svc-panel")).toBeHidden();
-    await expect(open).toBeFocused();
-    await open.press("Enter");
-    await expect(page.locator(".svc-panel")).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await expect(active(page)).toHaveAttribute("data-gal", "almanaques");
-    await page.keyboard.press("Escape");
-    await expect(page.locator(".svc-panel")).toBeHidden();
-    await expect(open).toBeFocused();
-    await open.press("Enter");
-    await page.keyboard.press("Shift+Tab");
-    await expect(page.locator(".svc-panel")).toBeHidden();
-  });
-
-  test("on mobile the services panel shows four icons per row inside the stage, with the close button in the corner", async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    await page.locator(".svc-open").click();
-    await page.waitForFunction(() => document.querySelector(".svc-panel").getAnimations({ subtree: true }).length === 0);
-    const stage = await page.locator(".svc-stage").boundingBox();
-    const boxes = await page.locator(".svc-tabs > button").evaluateAll(els => els.map(e => e.getBoundingClientRect().toJSON()));
-    expect(boxes).toHaveLength(PILLS.length + 1);
-    for (const b of boxes) {
-      expect(b.left).toBeGreaterThanOrEqual(stage.x);
-      expect(b.right).toBeLessThanOrEqual(stage.x + stage.width);
-      expect(b.width).toBeGreaterThanOrEqual(44);
-      expect(b.height).toBeGreaterThanOrEqual(44);
-    }
-    const panel = await page.locator(".svc-panel").boundingBox();
-    for (const b of boxes) {
-      expect(b.top).toBeGreaterThanOrEqual(panel.y);
-      expect(b.bottom).toBeLessThanOrEqual(panel.y + panel.height);
-    }
-    expect(new Set(boxes.slice(0, PILLS.length).map(b => Math.round(b.top))).size).toBe(Math.ceil(PILLS.length / 4));
-    const close = boxes[PILLS.length];
-    expect(close.right).toBeGreaterThan(panel.x + panel.width - 60);
-    expect(close.top).toBeLessThan(panel.y + 60);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(MOBILE.width);
-  });
-
-  test("autoplay stops for good once the visitor picks a service", async ({ page }) => {
-    await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    await pickService(page, "Cajas con tu logo");
-    await page.mouse.move(1, 1);
-    await page.locator("body").evaluate(() => document.activeElement.blur());
-    await page.waitForTimeout(4500);
-    await expect(active(page)).toHaveAttribute("data-gal", "cajas-con-tu-logo");
-  });
-
-  test("arrows, keys and dots move the deck, the stage colour and the current dot", async ({ page }) => {
-    await page.goto("/");
-    const stage = page.locator(".svc-stage");
-    await stage.scrollIntoViewIfNeeded();
-    await expect(active(page)).toHaveAttribute("data-gal", "almanaques");
-    await expect(page.locator(".svc-card[inert]")).toHaveCount(PILLS.length - 3);
-    await page.getByRole("button", { name: "Servicio siguiente" }).click();
-    await expect(active(page)).toHaveAttribute("data-gal", "bolsas-kraft");
-    expect(await activeColor(page)).toBe(1);
-    await expect(page.locator(".svc-dot", { hasText: "Bolsas kraft" })).toHaveAttribute("aria-current", "true");
-    await page.keyboard.press("ArrowRight");
-    await expect(active(page)).toHaveAttribute("data-gal", "cajas-con-tu-logo");
-    await page.keyboard.press("ArrowLeft");
-    await expect(active(page)).toHaveAttribute("data-gal", "bolsas-kraft");
-    await pickService(page, "Cuadros de promoción");
-    await expect(active(page)).toHaveAttribute("data-gal", "cuadros-de-promocion");
-    expect(await activeColor(page)).toBe(6);
-    await page.getByRole("button", { name: "Servicio siguiente" }).click();
-    await expect(active(page)).toHaveAttribute("data-gal", "diseno-grafico");
-    await pickService(page, "Diplomas");
-    await expect(active(page)).toHaveAttribute("data-gal", "diplomas");
-    await page.getByRole("button", { name: "Servicio siguiente" }).click();
-    await expect(active(page)).toHaveAttribute("data-gal", "almanaques");
-    await page.getByRole("button", { name: "Servicio anterior" }).click();
-    await expect(active(page)).toHaveAttribute("data-gal", "diplomas");
-  });
-
-  test("plays on its own once visible", async ({ page }) => {
-    await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    await page.mouse.move(1, 1);
-    await expect(active(page)).toHaveAttribute("data-gal", "almanaques");
-    await expect(active(page)).toHaveAttribute("data-gal", "bolsas-kraft", { timeout: 6000 });
-  });
-
-  test("does not play on its own with reduced motion", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-    await page.mouse.move(1, 1);
-    await page.waitForTimeout(4500);
-    await expect(active(page)).toHaveAttribute("data-gal", "almanaques");
-  });
-
-  test("swipes on touch screens without opening a gallery", async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.goto("/");
-    const track = page.locator(".svc-track");
-    await track.scrollIntoViewIfNeeded();
-    const swipe = async (from, to) => {
-      await page.locator(".svc-card.on").dispatchEvent("pointerdown", { pointerType: "touch", clientX: from, bubbles: true });
-      await page.locator(".svc-card.on").dispatchEvent("pointerup", { pointerType: "touch", clientX: to, bubbles: true });
-      await page.locator(".svc-card.on").dispatchEvent("click", { bubbles: true });
-    };
-    await swipe(300, 120);
-    await expect(active(page)).toHaveAttribute("data-gal", "bolsas-kraft");
-    await expect(page.locator("#gal")).toBeHidden();
-    await swipe(80, 300);
-    await expect(active(page)).toHaveAttribute("data-gal", "almanaques");
-    await expect(page.locator("#gal")).toBeHidden();
-  });
-
-  for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
-    test(`has no serious axe violations at ${viewport.width}px`, async ({ page }) => {
-      await page.setViewportSize(viewport);
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/");
-      await scrollAll(page);
-      await page.locator(".svc-stage").scrollIntoViewIfNeeded();
-      const results = await new AxeBuilder({ page }).include(".svc-stage").analyze();
-      expect(results.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
-      await page.locator(".svc-open").click();
-      const open = await new AxeBuilder({ page }).include(".svc-stage").analyze();
-      expect(open.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
-    });
-  }
-});
 
 test.describe("calendar catalog 2027", () => {
   const DESKTOP = { width: 1440, height: 900 };
@@ -1105,12 +648,11 @@ test.describe("calendar catalog 2027", () => {
     expect(await page.evaluate(() => document.querySelector(".cat-leaf").getAnimations().length)).toBe(0);
   });
 
-  test("shared links open the right page; the cover in the last hero scene opens the catalog", async ({ page }) => {
+  test("shared links open the right page; the cover in the band opens the catalog", async ({ page }) => {
     await page.goto("/#catalogo-99");
     await expect(page.locator("#cat")).toBeVisible();
     await page.locator("#catClose").click();
     await page.goto("/");
-    await page.getByRole("button", { name: /Ver escena 4/ }).click();
     await page.getByRole("button", { name: "Ábreme: catálogo de calendarios 2027" }).first().click();
     await expect(page.locator("#cat")).toBeVisible();
     await expect(page.locator("#catClose")).toBeFocused();
@@ -1132,90 +674,6 @@ test.describe("calendar catalog 2027", () => {
   }
 });
 
-test.describe("catalog visibility", () => {
-  const strip = page => page.locator(".camp-strip-btn");
-  const float = page => page.locator("#catFloat");
-
-  for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
-    test(`the red campaign strip is the very first thing on the page at ${viewport.width}px and opens the catalog`, async ({ page }) => {
-      await page.setViewportSize(viewport);
-      await page.goto("/");
-      expect(await page.evaluate(() => document.body.firstElementChild.className)).toBe("camp-strip");
-      const box = await strip(page).boundingBox();
-      expect(box.y).toBe(0);
-      expect(box.height).toBeGreaterThanOrEqual(44);
-      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
-      await expect(strip(page)).toContainText("Catálogo de calendarios 2027");
-      await strip(page).click();
-      await expect(page.locator("#cat")).toBeVisible();
-      await expect(page.locator("#catCount")).toHaveText("Página 1 de 66");
-      await page.keyboard.press("Escape");
-      await expect(strip(page)).toBeFocused();
-    });
-
-    test(`the floating mini cover shows up, opens the catalog and stays clear of WhatsApp at ${viewport.width}px`, async ({ page }) => {
-      await page.setViewportSize(viewport);
-      await page.goto("/");
-      await expect(float(page)).toBeVisible();
-      const [f, wa] = await Promise.all([float(page).boundingBox(), page.locator("a.fab").boundingBox()]);
-      expect(f.x).toBeGreaterThanOrEqual(0);
-      expect(f.x + f.width).toBeLessThan(wa.x);
-      await page.getByRole("button", { name: "Catálogo 2027: ábrelo" }).click();
-      await expect(page.locator("#cat")).toBeVisible();
-      await page.keyboard.press("Escape");
-      await expect(page.getByRole("button", { name: "Catálogo 2027: ábrelo" })).toBeFocused();
-    });
-  }
-
-  test("the mini cover is bigger on desktop than on phones and its label stays on screen", async ({ page }) => {
-    const sizes = {};
-    for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
-      await page.setViewportSize(viewport);
-      await page.goto("/");
-      await expect(float(page)).toBeVisible();
-      await page.waitForTimeout(2000);
-      const img = await page.locator(".cat-float-open img").boundingBox();
-      const tag = await page.locator(".cat-float-tag").boundingBox();
-      sizes[viewport.width] = img.width;
-      expect(tag.y + tag.height).toBeLessThanOrEqual(viewport.height);
-    }
-    expect(sizes[1440]).toBeGreaterThanOrEqual(100);
-    expect(sizes[MOBILE.width]).toBeLessThan(75);
-  });
-
-  test("closing the mini cover hides it for the rest of the visit", async ({ page }) => {
-    await page.goto("/");
-    await expect(float(page)).toBeVisible();
-    await page.getByRole("button", { name: "Ocultar catálogo" }).click();
-    await expect(float(page)).toBeHidden();
-    await page.reload();
-    await expect(float(page)).toBeHidden();
-    // The strip is still there to reach the catalog
-    await expect(strip(page)).toBeVisible();
-  });
-
-  test("the mini cover steps aside while the mobile menu is open", async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.goto("/");
-    await expect(float(page)).toBeVisible();
-    await page.locator("#burger").click();
-    await expect(float(page)).toHaveCSS("pointer-events", "none");
-    await page.locator("#burger").click();
-    await expect(float(page)).not.toHaveCSS("pointer-events", "none");
-  });
-
-  for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
-    test(`strip and mini cover have no serious axe violations at ${viewport.width}px`, async ({ page }) => {
-      await page.setViewportSize(viewport);
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/");
-      await expect(float(page)).toBeVisible();
-      const results = await new AxeBuilder({ page }).include(".camp-strip").include("#catFloat").analyze();
-      expect(results.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
-    });
-  }
-});
-
 test.describe("catalog page-turn sound", () => {
   // Count the synthesised sounds by wrapping AudioBufferSourceNode.start before the page loads
   const countSounds = page => page.addInitScript(() => {
@@ -1228,7 +686,7 @@ test.describe("catalog page-turn sound", () => {
   test("turning a page plays a generated paper sound, with no audio file downloaded", async ({ page }) => {
     await countSounds(page);
     const audioFiles = [];
-    page.on("request", r => { if (r.resourceType() === "media" || /\.(mp3|ogg|wav|m4a)$/.test(r.url())) audioFiles.push(r.url()); });
+    page.on("request", r => { if ((r.resourceType() === "media" && !/portada-prensa/.test(r.url())) || /\.(mp3|ogg|wav|m4a)$/.test(r.url())) audioFiles.push(r.url()); });
     await page.goto("/#catalogo-1");
     await expect(page.locator("#cat")).toBeVisible();
     await expect(page.locator("#catSoundBtn")).toHaveAttribute("aria-pressed", "true");
@@ -1266,15 +724,67 @@ test.describe("catalog page-turn sound", () => {
   });
 });
 
+test.describe("the press on the front page", () => {
+  test("the headline, the press and its video work, and the button pauses it", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("h1")).toHaveText("Impreso con orgullo en Chosica");
+    const pause = page.locator("#heroPause"), video = page.locator(".escena video");
+    await expect(pause).toBeVisible({ timeout: 15000 });
+    await expect(video).toHaveAttribute("src", "assets/video/portada-prensa.mp4");
+    await pause.click();
+    await expect(pause).toHaveAttribute("aria-label", "Reanudar la animación");
+    expect(await video.evaluate(v => v.paused)).toBe(true);
+    await pause.click();
+    await expect.poll(() => video.evaluate(v => v.paused)).toBe(false);
+  });
+
+  test("phones get their own lighter picture and video", async ({ page }) => {
+    const got = [];
+    page.on("request", r => { if (/portada-prensa/.test(r.url())) got.push(r.url().split("/").pop()); });
+    await page.setViewportSize(MOBILE);
+    await page.goto("/");
+    await expect(page.locator("#heroPause")).toBeVisible({ timeout: 15000 });
+    expect([...new Set(got)].sort()).toEqual(["portada-prensa-movil.mp4", "portada-prensa-movil.webp"]);
+  });
+
+  for (const viewport of [MOBILE, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    test("the WhatsApp button is always at hand at " + viewport.width + "px", async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      await expect(page.locator(".hero a.btn")).toBeInViewport();
+      await expect(page.locator("#fab")).toBeHidden();
+      for (const id of ["productos", "tienda", "pedir", "contacto"]) {
+        await page.evaluate(i => document.getElementById(i).scrollIntoView({ behavior: "instant" }), id);
+        await expect(page.locator("#fab")).toBeVisible();
+        await expect(page.locator("#fab")).toBeInViewport({ ratio: 1 });
+      }
+    });
+  }
+
+  test("the bank accounts and the full lists of the shop open on demand", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByText("191-2163491-0-43")).toBeHidden();
+    await page.getByText("Cuentas para transferir").click();
+    for (const t of ["191-2163491-0-43", "00219100216349104350", "0011-0345-0200665607"]) await expect(page.getByText(t)).toBeVisible();
+    await page.getByText("Ver todo en bazar").click();
+    await expect(page.getByText("Rosarios, denarios y pulseras")).toBeVisible();
+  });
+
+  test("the page is much shorter than before", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    expect(await page.evaluate(() => document.body.scrollHeight)).toBeLessThan(11000);
+  });
+});
+
 test.describe("service photo viewer on phones", () => {
   test("swiping with a finger moves between photos without closing the viewer", async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await page.goto("/");
-    await page.locator(".svc-stage").scrollIntoViewIfNeeded();
     await openService(page, "sellos");
     await page.locator("#gal .gal-thumb").first().click();
     const caption = page.locator("#galCaption");
-    await expect(caption).toContainText("1 de 7");
+    await expect(caption).toContainText("1 de 8");
     const swipe = async (from, to) => {
       const view = page.locator("#galView");
       await view.dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, clientX: from, clientY: 400, bubbles: true });
@@ -1282,25 +792,18 @@ test.describe("service photo viewer on phones", () => {
       await view.dispatchEvent("click", { bubbles: true });
     };
     await swipe(300, 80);
-    await expect(caption).toContainText("2 de 7");
+    await expect(caption).toContainText("2 de 8");
     await expect(page.locator("#galView")).toBeVisible();
     await swipe(80, 300);
-    await expect(caption).toContainText("1 de 7");
+    await expect(caption).toContainText("1 de 8");
     await swipe(80, 300);
-    await expect(caption).toContainText("7 de 7");
+    await expect(caption).toContainText("8 de 8");
     // A small or mostly vertical move is not a swipe
     await page.locator("#galView").dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, clientX: 200, clientY: 200, bubbles: true });
     await page.locator("#galView").dispatchEvent("pointerup", { pointerType: "touch", isPrimary: true, clientX: 250, clientY: 500, bubbles: true });
-    await expect(caption).toContainText("7 de 7");
+    await expect(caption).toContainText("8 de 8");
   });
 
-  test("the Servicios label is bigger than the other section labels", async ({ page }) => {
-    await page.goto("/");
-    const sizes = await page.$$eval(".eyebrow", els => els.map(e => [e.textContent.trim(), parseFloat(getComputedStyle(e).fontSize)]));
-    const svc = sizes.find(([t]) => t === "Servicios")[1];
-    const others = sizes.filter(([t]) => t !== "Servicios").map(([, s]) => s);
-    expect(svc).toBeGreaterThan(Math.max(...others));
-  });
 });
 
 test.describe("brand palette", () => {
@@ -1322,7 +825,7 @@ test.describe("brand palette", () => {
         const colors = s => [...s.matchAll(/rgba?\(([^)]+)\)/g)].map(m => m[1].split(/[ ,\/]+/).filter(Boolean).map(Number));
         const out = [];
         for (const el of document.querySelectorAll("body *")) {
-          if (el.closest(".pagos-list, svg, img, video, iframe")) continue; // Yape/Tunki keep their own brand colours
+          if (el.closest("svg, img, video, iframe")) continue;
           for (const pseudo of [null, "::before", "::after"]) {
             const cs = getComputedStyle(el, pseudo);
             const props = [cs.color, cs.backgroundColor, cs.backgroundImage, cs.borderTopColor, cs.boxShadow];
@@ -1339,9 +842,9 @@ test.describe("brand palette", () => {
 });
 
 test.describe("web pages service and Google files", () => {
-  test("the site links to /paginas-web/ from the hero ad, services, products, footer and mobile menu", async ({ page }) => {
+  test("the site links to /paginas-web/ from the menu, its own band and the footer", async ({ page }) => {
     await page.goto("/");
-    for (const s of [".scene-cartel", ".sec-sub", ".card.c8", "footer", "#mobileMenu"]) await expect(page.locator(s + ' a[href="/paginas-web/"]'), s).toHaveCount(1);
+    for (const s of ["#menu", "#tu-negocio-en-internet", "footer"]) await expect(page.locator(s + ' a[href="/paginas-web/"]'), s).toHaveCount(1);
     await page.locator('footer a[href="/paginas-web/"]').click();
     await expect(page).toHaveURL(/\/paginas-web\/?$/);
     await expect(page.locator(".plan:not(.plan-ejemplo)")).toHaveCount(4);
@@ -1367,32 +870,8 @@ test.describe("web pages service and Google files", () => {
     // Other services keep their gallery without plans
     await page.goto("/");
     await openService(page, "sellos");
-    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(7);
+    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(8);
     await expect(page.locator(".gp-card")).toHaveCount(0);
-  });
-
-  test("the yellow strip of the hero ad leads to the plans, and on desktop the ad is shown big", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 850 });
-    await page.goto("/");
-    await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).evaluate(b => b.click());
-    await page.waitForTimeout(1000);
-    expect((await page.locator(".cartel-zoom").boundingBox()).width).toBeGreaterThanOrEqual(1030);
-    await expect(page.locator(".cartel-plans")).toBeHidden();
-    await page.locator(".cartel-spot").click();
-    await expect(page).toHaveURL(/\/paginas-web\/?#planes$/);
-  });
-
-  test("both hero ad buttons fit on a phone and on a desktop", async ({ page }) => {
-    for (const width of [375, 768, 1440]) {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto("/");
-      await page.getByRole("button", { name: "Ver escena 5: Páginas web" }).click();
-      const link = page.locator('.scene-cartel a[href="/paginas-web/"]');
-      await expect(link).toBeVisible();
-      await page.waitForTimeout(900);
-      // Nothing from the hero may sit on top of the button
-      expect(await link.evaluate(a => { a.scrollIntoView({ block: "center", behavior: "instant" }); const r = a.getBoundingClientRect(); return a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), String(width)).toBe(true);
-    }
   });
 
   test("the service pages load without errors or missing files", async ({ page }) => {
@@ -1437,8 +916,7 @@ test.describe("web pages catalog and campaign switch", () => {
 
   test("today's campaign is still the almanacs, and the web catalog stays out of their way", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".camp-strip")).toContainText("calendarios 2027");
-    await expect(page.locator("#inicio .scene")).toHaveCount(7);
+    await expect(page.locator("#catbandTitle")).toHaveText("Catálogo de calendarios 2027");
     await expect(page.locator('[data-catalogo="web"]')).toHaveCount(0);
     const files = [];
     page.on("request", q => { if (q.url().includes("/assets/catalogo-web/")) files.push(q.url()); });
@@ -1473,7 +951,7 @@ test.describe("web pages catalog and campaign switch", () => {
     await expect(page.locator("#cat")).toBeHidden();
     await expect(card).toBeFocused();
     // The almanac catalog is untouched afterwards
-    await page.locator(".camp-strip-btn").click();
+    await page.locator(".catband .btn-cat").click();
     await expect(page.locator("#catTitle")).toHaveText("Catálogo de calendarios 2027");
     await expect(count(page)).toHaveText("Página 1 de 66");
     await page.locator("#catIndexBtn").click();
@@ -1496,28 +974,22 @@ test.describe("web pages catalog and campaign switch", () => {
   });
 
   for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
-    test("with the web campaign, every main spot promotes the web catalog at " + viewport.width + "px", async ({ page }) => {
+    test("with the web campaign, the seasonal band promotes the web catalog at " + viewport.width + "px", async ({ page }) => {
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/?campana=web");
-      await expect(page.locator("#inicio .scene")).toHaveCount(5);
-      await expect(page.locator("#inicio .scene-dot")).toHaveCount(5);
       await expect(page.locator("#catbandTitle")).toHaveText("Catálogo de páginas web");
-      await page.getByRole("button", { name: "Ver escena 2: Páginas web" }).click();
-      await expect(page.locator(".scene-cartel")).toBeVisible();
-      await expect(page.locator(".scene-cartel")).toHaveAttribute("aria-label", /^2 de 5/);
-      await page.getByRole("button", { name: /Ver escena 3/ }).click();
-      await expect(page.locator('#inicio .scene[data-scene="3"]')).toBeVisible();
-      for (const s of [".camp-strip-btn", ".cat-float-open", ".catband-book"]) {
+      await expect(page.locator("footer")).toContainText("Catálogo de páginas web");
+      for (const s of [".catband .btn-cat", ".catband-book"]) {
         await page.locator(s).click();
         await expect(count(page)).toHaveText("Página 1 de 16");
         await page.keyboard.press("Escape");
         await expect(page.locator(s)).toBeFocused();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      for (const s of [".camp-strip", "#catFloat", ".catband"]) {
+      for (const s of [".catband"]) {
         await page.locator(s).scrollIntoViewIfNeeded();
         await page.waitForTimeout(700);
         const r = await new AxeBuilder({ page }).include(s).analyze();
@@ -1548,97 +1020,6 @@ test.describe("web pages catalog and campaign switch", () => {
   });
 });
 
-test.describe("ad: your business on the internet", () => {
-  const S = "#tu-negocio-en-internet";
-
-  test("sits between promotions and star products, with the price of /paginas-web/ and no address that could be someone else's", async ({ page }) => {
-    await page.goto("/");
-    expect(await page.$eval(S, e => [e.previousElementSibling.id, e.nextElementSibling.id])).toEqual(["promociones", "productos"]);
-    await expect(page.locator(S + " h2")).toHaveText("Tu negocio en internet");
-    await expect(page.locator(S + " .rubros-lead")).toContainText("pequeños negocios, MYPES y empresas");
-    await expect(page.locator(S + " .rubros-list li")).toHaveCount(9);
-    await expect(page.locator(S + ' a[href="/paginas-web/"]')).toHaveCount(1);
-    await expect(page.locator(S + " a.btn-wa")).toHaveAttribute("href", /wa.me.51999759353/);
-    // Every word in the address bar has a space: it cannot be typed as a real domain
-    for (const w of await page.locator("#rubrosUrl b").allTextContents()) expect(w).toContain(" ");
-    const price = (await page.locator(S + " .rubros-price b").textContent()).replace(/[^0-9]/g, "");
-    await page.goto("/paginas-web/");
-    expect((await page.locator(".from-price").textContent()).match(/[0-9]+/)[0]).toBe(price);
-    await expect(page.locator(".who-for li")).toHaveCount(9);
-  });
-
-  test("the address bar changes, the button pauses it, and it stays still with reduced motion", async ({ page }) => {
-    await page.goto("/");
-    const word = page.locator("#rubrosUrl b.on");
-    await expect(word).toHaveText("TU NEGOCIO AQUÍ");
-    await page.locator(S + " .browser").scrollIntoViewIfNeeded();
-    await expect(word).toHaveText("TU RESTAURANTE", { timeout: 6000 });
-    await expect(page.locator(S + " li.on")).toHaveText("Restaurantes");
-    await page.locator("#rubrosPause").click();
-    await expect(page.locator("#rubrosPause")).toHaveAttribute("aria-pressed", "true");
-    const now = await word.textContent();
-    await page.waitForTimeout(4200);
-    await expect(word).toHaveText(now);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.reload();
-    await page.locator(S + " .browser").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(4200);
-    await expect(word).toHaveText("TU NEGOCIO AQUÍ");
-    await expect(page.locator("#rubrosPause")).toBeHidden();
-  });
-
-  for (const width of [320, 375, 768, 1440]) for (const colorScheme of ["light", "dark"]) {
-    test("every word fits in the bar and axe passes at " + width + "px (" + colorScheme + ")", async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme });
-      await page.goto("/");
-      await page.locator(S).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(800);
-      const cut = await page.evaluate(() => { const bar = document.getElementById("rubrosUrl").getBoundingClientRect(); const f = document.querySelector("#rubrosUrl span:first-child").getBoundingClientRect(), l = document.querySelector("#rubrosUrl span:last-child").getBoundingClientRect(); return f.left < bar.left + 4 || l.right > bar.right - 4; });
-      expect(cut).toBe(false);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      await page.locator("#rubrosPause").click();
-      await page.waitForTimeout(500);
-      const res = await new AxeBuilder({ page }).include(S).analyze();
-      expect(res.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
-    });
-  }
-});
-
-test.describe("hero ad has no empty hole", () => {
-  for (const [width, height] of [[320, 700], [375, 800], [430, 930], [600, 900], [768, 1024], [936, 790], [980, 800], [1024, 768], [1366, 650], [1440, 850], [1920, 950]]) {
-    test("at " + width + "px nothing is left empty under the buttons, and the hero is only as tall as it needs to be", async ({ page }) => {
-      await page.setViewportSize({ width, height });
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/");
-      await page.evaluate(() => document.querySelector('.scene-dot[data-goto="4"]').click());
-      await page.waitForTimeout(500);
-      const m = await page.evaluate(() => {
-        const bottom = e => e.getBoundingClientRect().bottom, kids = s => Math.max(...[...s.children].map(bottom)) - Math.min(...[...s.children].map(e => e.getBoundingClientRect().top));
-        const all = [...document.querySelectorAll(".scene")];
-        return { gap: document.querySelector(".scene-ctl").getBoundingClientRect().top - bottom(document.querySelector(innerWidth > 980 ? ".cartel-actions" : ".cartel-plans")), hero: document.querySelector(".scenes").offsetHeight, first: kids(all[0]), ad: kids(all[4]), over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll(".cartel-plan")].filter(a => a.getClientRects().length && (a.offsetHeight < 44 || a.scrollWidth > a.clientWidth + 1)).length };
-      });
-      expect(m.gap).toBeLessThanOrEqual(110);
-      expect(m.gap).toBeGreaterThanOrEqual(10);
-      // Phones and tablets: not taller than the first scene. Desktop: the big ad may be the tallest one
-      expect(m.hero).toBeLessThanOrEqual(width > 980 ? Math.max(m.first, m.ad) + 12 : m.first + 12);
-      expect(m.over).toBeLessThanOrEqual(0);
-      expect(m.small).toBe(0);
-      const r = await new AxeBuilder({ page }).include(".scene-cartel").analyze();
-      expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
-    });
-  }
-
-  test("the ad shows no prices; on phones its four examples open pages that exist", async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.goto("/");
-    expect(await page.locator(".scene-cartel").textContent()).not.toMatch(/S\/|[0-9],[0-9]{3}/);
-    const links = await page.$$eval(".cartel-plan", as => as.map(a => a.getAttribute("href")));
-    expect(links).toEqual(["/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/#plan-premium", "/paginas-web/mini-web-2/"]);
-    for (const l of links) expect((await page.request.get(l)).ok(), l).toBe(true);
-  });
-});
-
 test.describe("ad blockers must not hide our own content", () => {
   for (const path of ["/", "/?campana=web", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/"]) {
     test("no class, id or file name on " + path + " looks like advertising", async ({ page }) => {
@@ -1648,18 +1029,6 @@ test.describe("ad blockers must not hide our own content", () => {
     });
   }
 
-  test("with the blockers' rules on, the three posters of the hero are still visible", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
-    // Generic rules taken from EasyList and AdGuard that used to hide them
-    await page.addStyleTag({ content: ".ad-card,.ad-wrap,.ad-hint,.ad-spot,.ad-banner,.ad-box,.ads{display:none!important}" });
-    for (const [i, img] of [[4, "anuncio-paginas-web"], [5, "anuncio-horario"], [6, "anuncio-pagos"]]) {
-      await page.evaluate(n => document.querySelector('.scene-dot[data-goto="' + n + '"]').click(), i);
-      const el = page.locator('#inicio img[src*="' + img + '"]');
-      await expect(el).toBeVisible();
-      expect((await el.boundingBox()).height).toBeGreaterThan(150);
-    }
-  });
 });
 
 test.describe("prices on request", () => {

@@ -21,8 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/img/fachada.webp" fetchpriority="high">
-<link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/portada-prensa.webp" media="(min-width:1001px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/portada-prensa-movil.webp" media="(max-width:1000px)" fetchpriority="high">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {
@@ -72,435 +74,73 @@
 </script>
 </head>
 <body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
 
-<!-- ===== FRANJA CAMPAÑA 2027 ===== -->
-<div class="camp-strip">
-  <button class="camp-strip-btn" type="button" data-catalogo aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span><b>Nuevo:</b> Catálogo de calendarios 2027</span><span class="camp-strip-go"><span class="camp-strip-more">Míralo aquí</span> <span aria-hidden="true">→</span></span></button>
-</div>
-
-<!-- ===== TOPBAR ===== -->
-<header class="topbar">
-  <div class="wrap">
-    <span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Av. 28 de Julio 422 — al frente de Luz del Sur, Chosica</span>
-    <span><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> <b>999 759 353</b></span>
-    <span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Lun a Sáb · 8 a.m. – 8 p.m.</span>
-    <span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg> Imprenta autorizada por SUNAT</span>
-    <span class="social"><b class="social-label">Síguenos</b>
+<!-- ===== CABECERA ===== -->
+<header class="cab" id="nav"><div class="wrap">
+  <a class="marca" href="#inicio"><img src="assets/img/logo.webp" alt="" width="384" height="384"><span><b>María Auxiliadora</b><small>Imprenta, librería y bazar</small></span></a>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false">
+      <svg class="ico-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  <button class="abre-menu" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="m-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="m-cerrar" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#productos">Productos</a>
+    <a href="#tienda">La tienda</a>
+    <a href="#pedir">Cómo pedir</a>
+    <a href="/paginas-web/">Páginas web</a>
+    <a href="#contacto">Contacto</a>
+    <span class="social">
       <a class="social-link" href="https://www.facebook.com/imprentamariaauxiliadora/" target="_blank" rel="noopener" aria-label="Facebook de la imprenta (se abre en otra pestaña)" title="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9c0-.55.45-1 1-1z"/></svg></a>
       <a class="social-link" href="https://www.instagram.com/imprentamariaauxiliadora/" target="_blank" rel="noopener" aria-label="Instagram de la imprenta (se abre en otra pestaña)" title="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
       <a class="social-link" href="https://www.tiktok.com/@imprentamariaaux.peru" target="_blank" rel="noopener" aria-label="TikTok de la imprenta (se abre en otra pestaña)" title="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.79a5.7 5.7 0 0 0-.77-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg></a>
     </span>
-  </div>
-</header>
+    <a class="cta-cab" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Cotizar</a>
+  </nav>
+</div></header>
 
-<!-- ===== NAV ===== -->
-<nav class="nav" id="nav">
-  <div class="wrap">
-    <a href="#inicio" class="brand">
-      <img src="assets/img/logo.webp" alt="Logo Imprenta María Auxiliadora" width="92" height="92">
-      <span class="brand-txt">
-        <span class="b1">María Auxiliadora</span>
-        <span class="b2">Imprenta · Librería · Bazar</span>
-      </span>
-    </a>
-    <div class="menu">
-      <a href="#servicios">Servicios</a>
-      <a href="#promociones">Promociones</a>
-      <a href="#productos">Productos</a>
-      <a href="#cuadros">Cuadros</a>
-      <a href="#contacto">Contacto</a>
-    </div>
-    <a class="btn btn-wa btn-sm nav-cta" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Cotizar</a>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false">
-      <svg class="ico-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="ico-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+<main id="contenido">
+<!-- ===== PORTADA ===== -->
+<section class="hero" id="inicio">
+  <div class="escena">
+    <picture><source media="(max-width:1000px)" srcset="assets/img/portada-prensa-movil.webp" width="1000" height="1900"><img src="assets/img/portada-prensa.webp" alt="Una máquina de imprenta saca una hoja amarilla que dice: más de 50 años imprimiendo en Chosica" width="2400" height="1240" fetchpriority="high"></picture>
+    <video muted loop playsinline preload="none" data-pc="assets/video/portada-prensa.mp4" data-movil="assets/video/portada-prensa-movil.mp4" aria-hidden="true" tabindex="-1"></video>
   </div>
-<div class="mobile-menu" id="mobileMenu">
-  <ul>
-    <li><a href="#servicios">Servicios</a></li>
-    <li><a href="#promociones">Promociones</a></li>
-    <li><a href="#productos">Productos</a></li>
-    <li><a href="#cuadros">Cuadros de promoción</a></li>
-    <li><a href="/paginas-web/">Páginas web</a></li>
-    <li><a href="#pedir">Cómo pedir</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+  <button class="pausa" id="heroPause" type="button" aria-pressed="false" aria-label="Pausar la animación" hidden><svg class="pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+  <div class="wrap hero-txt">
+    <h1>Impreso con <em>orgullo</em> en Chosica</h1>
+    <p class="lead">Cajas y bolsas con tu logo, invitaciones, sellos y copias. Desde una sola fotocopia hasta el millar.</p>
+    <p class="acciones"><a class="btn" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Pedir cotización</a><a class="enlace" href="#productos">Ver productos</a></p>
+  </div>
+</section>
+
+<!-- ===== PIDE TU PRECIO ===== -->
+<section class="vale wrap" aria-labelledby="cot">
+  <form class="cotizador" id="cotiza">
+    <div class="cot-tit"><h2 id="cot">Pide tu precio ahora</h2><p>10&nbsp;% de descuento por pedir desde la web</p></div>
+    <label for="f-servicio">¿Qué quieres imprimir?<select id="f-servicio" name="producto"><option>Cajas con tu logo</option><option>Invitaciones</option><option>Bolsas kraft</option><option>Sellos</option><option>Tarjetas y volantes</option><option>Impresiones y copias</option><option>Anillados, empastados o enmicados</option><option>Copas y placas</option><option>Almanaques 2027</option><option>Cuadros de promoción o diplomas</option><option>Boletas, comandas o tickets</option><option>Serigrafía</option><option>Recuerdos y souvenirs</option><option>Imágenes de santos, cirios o velones</option><option>Útiles de librería o bazar</option><option>Página web para mi negocio</option><option>Vídeo promocional</option><option>Otra cosa</option></select></label>
+    <label for="f-cant">¿Cuántos?<input id="f-cant" name="cantidad" type="text" placeholder="Ej. 100" autocomplete="off"></label>
+    <button class="btn" type="submit"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Enviar por WhatsApp</button>
+  </form>
+  <ul class="ventajas">
+    <li><b>Delivery gratis</b><span>En Chosica, según el pedido</span></li>
+    <li><b>Muestra antes de imprimir</b><span>Apruebas el diseño y recién imprimimos</span></li>
+    <li><b>Al por mayor y menor</b><span>Precio de mayorista en pedidos grandes</span></li>
   </ul>
-  <div style="padding:0 20px 22px">
-    <a class="btn btn-wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Cotizar por WhatsApp</a>
-  </div>
-</div>
-</nav>
-
-<main>
-<!-- ===== HERO ===== -->
-<section class="hero" id="inicio" data-scene="0">
-  <div class="hero-camp" aria-hidden="true"></div>
-  <div class="wrap hero-grid" role="region" aria-roledescription="carrusel" aria-label="Portada">
-    <div class="hero-visual-bg" aria-hidden="true">
-      <div class="blob blob-a"></div>
-    </div>
-    <div class="scenes">
-      <div class="scene is-on" data-scene="0" role="group" aria-roledescription="escena" aria-label="1 de 7: Imprenta, librería y bazar">
-        <div class="scene-txt">
-          <span class="eyebrow hero-badge">★ 10% de descuento pidiendo por la web</span>
-          <h1>Todo para tu <span class="grad-txt">negocio</span>,<span class="l2"><span class="grad-txt">oficina</span> y <span class="grad-txt">colegio</span></span></h1>
-          <div class="hero-kicker">
-            <span class="k1">Imprenta</span>
-            <span class="k2">Librería</span>
-            <span class="k3">Bazar</span>
-          </div>
-          <p class="lead">Impresiones, invitaciones, cajas y bolsas con tu logo, sellos, diplomas, almanaques, recuerdos personalizados y hasta tu página web. Al por mayor y menor, en el corazón de Chosica.</p>
-          <div class="hero-actions">
-            <a class="btn btn-wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Pedir cotización</a>
-            <a class="btn btn-line" href="#promociones">Ver promociones</a>
-          </div>
-          <div class="hero-trust">
-            <span class="tr-moto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.2" cy="17" r="3.2"/><circle cx="18.8" cy="17" r="3.2"/><path d="M5.2 17h4.3l4-6.2h3.4l1.9 6.2"/><path d="M12.6 6.4h3l1.6 4.4"/><path d="M9.5 10.8h4"/></svg> Delivery gratis en Chosica</span>
-            <span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg> Al x mayor y menor</span>
-            <span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg> Yape · Plin · BCP · BBVA</span>
-          </div>
-          <button class="teaser st" type="button" data-goto="1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span><b>Nuevo:</b> Campaña Almanaques 2027</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-        <div class="scene-vis">
-          <div class="hero-photo">
-            <img src="assets/img/fachada.webp" alt="Fachada de la Imprenta María Auxiliadora en Av. 28 de Julio 422, Chosica" width="1500" height="999">
-          </div>
-          <div class="float-card fc-1">
-            <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8v9.5a1.5 1.5 0 0 1-.9 1.4l-7.4 3a1.8 1.8 0 0 1-1.4 0l-7.4-3A1.5 1.5 0 0 1 3 17.5V8"/><path d="m2.5 7.2 9-3.6a1.5 1.5 0 0 1 1.1 0l9 3.6-9.2 3.7a1.2 1.2 0 0 1-.9 0z"/><path d="M12 11v10"/></svg></span>
-            <span>Tu logo desde 20 soles<small>en cajas y bolsas</small></span>
-          </div>
-          <div class="float-card fc-2">
-            <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span>
-            <span>Copias A4 / A3<small>color y blanco y negro</small></span>
-          </div>
-        </div>
-      </div>
-      <div class="scene" data-scene="1" role="group" aria-roledescription="escena" aria-label="2 de 7: Campaña Almanaques 2027" aria-hidden="true" inert>
-        <div class="scene-txt">
-          <span class="eyebrow camp-badge st"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg> Campaña Almanaques 2027</span>
-          <p class="hero-title st">Tu negocio en la pared de tus clientes <span class="grad-txt">todo el año</span></p>
-          <p class="lead st">Almanaques publicitarios con tu logo, tu foto y tus datos. Al por mayor y menor, en el corazón de Chosica.</p>
-          <div class="hero-actions st">
-            <a class="btn btn-wa" href="https://wa.me/51999759353?text=Hola%2C%20quiero%20cotizar%20almanaques%202027%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Cotizar almanaques</a>
-            <button class="btn btn-cat" type="button" data-catalogo aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Mira el catálogo</button>
-          </div>
-        </div>
-        <div class="scene-vis">
-          <button class="sound-hint" type="button" data-sound>🔊 Toca para escuchar</button>
-          <div class="phone">
-            <video class="phone-video" muted playsinline preload="none" poster="assets/video/hero-almanaques-1.webp" data-src="assets/video/hero-almanaques-1.mp4" width="480" height="854" aria-label="Vídeo de la campaña de almanaques 1 de 3"></video>
-          </div>
-        </div>
-      </div>
-      <div class="scene" data-scene="2" role="group" aria-roledescription="escena" aria-label="3 de 7: Almanaques con tu logo" aria-hidden="true" inert>
-        <div class="scene-txt">
-          <span class="eyebrow camp-badge st"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg> Con tu logo y tu publicidad</span>
-          <p class="hero-title st">Almanaques que <span class="grad-txt">venden por ti</span></p>
-          <p class="lead st">Varios modelos y tamaños, con las fotos y la publicidad que elijas. Te enviamos una muestra digital antes de imprimir.</p>
-          <div class="hero-actions st">
-            <a class="btn btn-wa" href="https://wa.me/51999759353?text=Hola%2C%20quiero%20cotizar%20almanaques%202027%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Cotizar almanaques</a>
-            <button class="btn btn-cat" type="button" data-catalogo aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Mira el catálogo</button>
-          </div>
-        </div>
-        <div class="scene-vis">
-          <div class="phone">
-            <video class="phone-video" muted playsinline preload="none" poster="assets/video/hero-almanaques-2.webp" data-src="assets/video/hero-almanaques-2.mp4" width="480" height="854" aria-label="Vídeo de la campaña de almanaques 2 de 3"></video>
-          </div>
-          <span class="ftag ft-1">Con tu logo</span>
-          <span class="ftag ft-2">Varios modelos</span>
-          <span class="ftag ft-3">Delivery gratis en Chosica</span>
-        </div>
-      </div>
-      <div class="scene" data-scene="3" role="group" aria-roledescription="escena" aria-label="4 de 7: Pide tus almanaques 2027" aria-hidden="true" inert>
-        <div class="scene-txt">
-          <span class="eyebrow camp-badge camp-hot st"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg> ¡Campaña 2027!</span>
-          <p class="hero-title st">¡Pide ya tus <span class="grad-txt">almanaques 2027</span>!</p>
-          <p class="lead st">Separa tu pedido con tiempo y regala a tus clientes un almanaque con tu marca en Navidad y Año Nuevo.</p>
-          <div class="hero-actions st">
-            <a class="btn btn-wa btn-big" href="https://wa.me/51999759353?text=Hola%2C%20quiero%20cotizar%20almanaques%202027%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Cotizar almanaques por WhatsApp</a>
-            <button class="btn btn-cat" type="button" data-catalogo aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Mira el catálogo</button>
-          </div>
-        </div>
-        <div class="scene-vis">
-          <button class="cat-peek" type="button" data-catalogo aria-haspopup="dialog" aria-label="Ábreme: catálogo de calendarios 2027"><img src="assets/img/catalogo-almanaques-2027.webp" alt="" width="460" height="536" loading="lazy" decoding="async"><span class="cat-peek-tag" aria-hidden="true">Ábreme</span></button>
-          <div class="phone">
-            <video class="phone-video" muted playsinline preload="none" poster="assets/video/hero-almanaques-3.webp" data-src="assets/video/hero-almanaques-3.mp4" width="480" height="854" aria-label="Vídeo de la campaña de almanaques 3 de 3"></video>
-          </div>
-          <span class="ftag ft-4 ft-year">2027</span>
-        </div>
-      </div>
-      <div class="scene scene-cartel" data-scene="4" role="group" aria-roledescription="escena" aria-label="5 de 7: Páginas web para tu negocio" aria-hidden="true" inert>
-        <div class="scene-vis">
-          <div class="cartel-wrap">
-            <button class="cartel-zoom" type="button" data-wide data-title="Páginas web para tu negocio" data-desc="Catálogo, botón de WhatsApp, Google Maps y lista para Google. Como esta web que estás viendo." aria-haspopup="dialog"><span class="sr-only">Ver en grande. </span><img src="assets/img/anuncio-paginas-web.webp" alt="Anuncio: María Auxiliadora, tu negocio ahora en internet. Qué incluye tu página: tu catálogo completo, botón de WhatsApp, se ve perfecta en el celular, tu dirección y horario con enlace a Google Maps, lista para Google y la actualizamos. Ideal para bodegas, restaurantes, salones de belleza, ferreterías, talleres, boticas, colegios, academias, profesionales y emprendedores. WhatsApp 999 759 353" width="1600" height="1001" loading="lazy" decoding="async"></button>
-            <a class="cartel-spot" href="/paginas-web/#planes"><span class="sr-only">¿Quieres ver un ejemplo? Ver planes y ejemplos de páginas web</span></a>
-          </div>
-          <p class="cartel-hint">Toca la imagen para verla en grande</p>
-          <div class="cartel-actions">
-            <a class="btn btn-wa btn-big" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Quiero mi página web</a>
-            <a class="btn btn-amarillo btn-big" href="/paginas-web/">Ver planes y ejemplos</a>
-          </div>
-          <ul class="cartel-plans" aria-label="Ejemplos de páginas web">
-            <li><a class="cartel-plan" href="/paginas-web/emprendedor/"><span class="cartel-plan-img"><img src="/paginas-web/assets/img/portafolio/emprendedor-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span><span class="cartel-plan-txt"><b>Emprendedor</b> <span class="cartel-plan-go">Ver ejemplo</span></span></a></li>
-            <li><a class="cartel-plan" href="/paginas-web/negocio/"><span class="cartel-plan-img"><img src="/paginas-web/assets/img/portafolio/negocio-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span><span class="cartel-plan-txt"><b>Negocio</b> <span class="cartel-plan-go">Ver ejemplo</span></span></a></li>
-            <li><a class="cartel-plan" href="/paginas-web/#plan-premium"><span class="cartel-plan-img"><img src="/paginas-web/assets/img/portafolio/premium-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span><span class="cartel-plan-txt"><b>Premium</b> <span class="cartel-plan-go">Ver ejemplo</span></span></a></li>
-            <li><a class="cartel-plan" href="/paginas-web/mini-web-2/"><span class="cartel-plan-img"><img src="/paginas-web/assets/img/portafolio/mini-web-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span><span class="cartel-plan-txt"><b>Mini web</b> <span class="cartel-plan-go">Ver ejemplo</span></span></a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="scene" data-scene="5" role="group" aria-roledescription="escena" aria-label="6 de 7: Horario de atención" aria-hidden="true" inert>
-        <div class="scene-txt">
-          <span class="eyebrow info-badge st"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Horario de atención</span>
-          <p class="hero-title st">Estamos <span class="grad-txt">atendiendo</span></p>
-          <p class="lead st">Lunes a sábado de <b>8:00 a.m. a 8:00 p.m.</b> en Av. 28 de Julio 422, al frente de Luz del Sur, Chosica.</p>
-          <div class="hero-actions st">
-            <a class="btn btn-wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Escríbenos</a>
-            <a class="btn btn-line" href="https://maps.app.goo.gl/oevsQRWjF39uYiZ79" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Cómo llegar</a>
-          </div>
-        </div>
-        <div class="scene-vis">
-          <div class="cartel-card cartel-horario"><img src="assets/img/anuncio-horario.webp" alt="Anuncio: Librería, Bazar e Imprenta María Auxiliadora, estamos atendiendo. Horario de atención de lunes a sábado de 8:00 a.m. a 8:00 p.m. Av. 28 de Julio 422, Lurigancho-Chosica, Lima. WhatsApp 999 759 353. Pagos con Yape y Plin. Correo mayorgrafsac@gmail.com" width="1000" height="1000" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-      <div class="scene" data-scene="6" role="group" aria-roledescription="escena" aria-label="7 de 7: Pagos y datos de la empresa" aria-hidden="true" inert>
-        <div class="scene-txt">
-          <span class="eyebrow info-badge st"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg> Pagos y datos de la empresa</span>
-          <p class="hero-title st">Paga como <span class="grad-txt">prefieras</span></p>
-          <p class="lead st">Yape, Plin o transferencia al BCP o al BBVA. Somos <b>MAYOR GRAF S.A.C.</b>, RUC 20554569847.</p>
-          <dl class="accounts st">
-            <div><dt>Cta. Cte. BCP</dt><dd>191-2163491-0-43</dd></div>
-            <div><dt>CCI</dt><dd>00219100216349104350</dd></div>
-            <div><dt>Cta. Cte. BBVA</dt><dd>0011-0345-0200665607</dd></div>
-          </dl>
-          <div class="hero-actions st">
-            <a class="btn btn-wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Escríbenos</a>
-          </div>
-        </div>
-        <div class="scene-vis">
-          <div class="cartel-card cartel-pagos"><img src="assets/img/anuncio-pagos.webp" alt="Datos de pago de MAYOR GRAF S.A.C., RUC 20554569847: BBVA, BCP, Plin y Yape. Cuenta corriente BCP 191-2163491-0-43, CCI 00219100216349104350, cuenta corriente BBVA 0011-0345-0200665607. WhatsApp 999 759 353, correo mayorgrafsac@gmail.com, Av. 28 de Julio 422, Lurigancho-Chosica, Lima" width="1100" height="672" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-    </div>
-    <div class="scene-ctl">
-      <button class="scene-arrow scene-prev" id="scenePrev" type="button" aria-label="Escena anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
-      <button class="scene-sound" id="sceneSound" type="button" aria-label="Activar sonido" aria-pressed="false"><svg class="ico-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
-      <button class="scene-pause" id="scenePause" type="button" aria-label="Pausar portada" aria-pressed="false"><svg class="ico-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ico-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
-      <button class="scene-dot is-on" type="button" data-goto="0" aria-label="Ver escena 1: Imprenta" aria-current="true"><span class="bar"><span class="fill"></span></span></button>
-      <button class="scene-dot" type="button" data-goto="1" aria-label="Ver escena 2: Almanaques 2027"><span class="bar"><span class="fill"></span></span></button>
-      <button class="scene-dot" type="button" data-goto="2" aria-label="Ver escena 3: Con tu logo"><span class="bar"><span class="fill"></span></span></button>
-      <button class="scene-dot" type="button" data-goto="3" aria-label="Ver escena 4: Pide ya"><span class="bar"><span class="fill"></span></span></button>
-      <button class="scene-dot" type="button" data-goto="4" aria-label="Ver escena 5: Páginas web"><span class="bar"><span class="fill"></span></span></button>
-      <button class="scene-dot" type="button" data-goto="5" aria-label="Ver escena 6: Horario"><span class="bar"><span class="fill"></span></span></button>
-      <button class="scene-dot" type="button" data-goto="6" aria-label="Ver escena 7: Pagos"><span class="bar"><span class="fill"></span></span></button>
-      <button class="scene-arrow scene-next" id="sceneNext" type="button" aria-label="Escena siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
-    </div>
-  </div>
 </section>
 
-<!-- ===== MARQUEE ===== -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Impresiones A4 y A3</span><span>Tarjetas e invitaciones</span><span>Cajas con tu logo</span><span>Bolsas kraft</span><span>Sellos</span><span>Serigrafía</span><span>Empastados</span><span>Anillados</span><span>Enmicados</span><span>Almanaques</span><span>Diplomas 3D</span><span>Recuerdos personalizados</span><span>Útiles escolares y de oficina</span><span>Imágenes de santos</span><span>Cirios y velones</span><span>Copas grabadas</span><span>Placas de reconocimiento</span><span>Páginas web</span><span>Delivery gratis</span>
-    <span>Impresiones A4 y A3</span><span>Tarjetas e invitaciones</span><span>Cajas con tu logo</span><span>Bolsas kraft</span><span>Sellos</span><span>Serigrafía</span><span>Empastados</span><span>Anillados</span><span>Enmicados</span><span>Almanaques</span><span>Diplomas 3D</span><span>Recuerdos personalizados</span><span>Útiles escolares y de oficina</span><span>Imágenes de santos</span><span>Cirios y velones</span><span>Copas grabadas</span><span>Placas de reconocimiento</span><span>Páginas web</span><span>Delivery gratis</span>
-  </div>
-</div>
-
-<!-- ===== PILARES ===== -->
-<section id="servicios">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow" style="background:#E7ECFF;color:var(--azul)">Qué hacemos</span>
-      <h2 class="sec-title">Tres negocios en <span class="grad-txt">una sola tienda</span></h2>
-      <p class="sec-sub">Desde una fotocopia hasta el millar de cajas con tu marca. Si lo necesitas impreso, escrito o para tu escritorio, aquí lo encuentras.</p>
-      <p class="sec-sub" style="margin-top:10px"><strong style="color:var(--azul)">Nuevo:</strong> también creamos páginas web para negocios y marca personal. <a class="web-link" href="/paginas-web/">Ver planes y ejemplos</a></p>
-    </div>
-    <div class="pilares">
-      <article class="pilar p-imprenta rv">
-        <span class="p-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span>
-        <h3>Imprenta</h3>
-        <p>Impresión y diseño para tu empresa, evento o colegio.</p>
-        <ul>
-          <li><span>Impresiones y copias A4 / A3, color y B/N</span></li>
-          <li><span><b>Tarjetas para todo tipo de invitación</b><br>Bautizos, matrimonios, 15 años, baby shower y mucho más</span></li>
-          <li><span>Tarjetas de presentación y volantes</span></li>
-          <li><span>Cajas y bolsas kraft con tu logo</span></li>
-          <li><span><b>Libros, agendas y folders</b><br>Todos personalizados</span></li>
-          <li><span>Boletas, comandas y tickets</span></li>
-          <li><span>Propaganda en general</span></li>
-          <li><span>Sellos, serigrafía y diseño gráfico</span></li>
-          <li><span>Empastados, enmicados y anillados</span></li>
-          <li><span><b>Creación de páginas web</b><br>Para negocios o marca personal</span></li>
-          <li><span><b>Vídeos promocionales</b><br>Para tu negocio, tu promoción o tu evento</span></li>
-        </ul>
-      </article>
-      <article class="pilar p-libreria rv">
-        <span class="p-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4.5A2.5 2.5 0 0 1 5.5 2H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5.5A2.5 2.5 0 0 0 3 21.5z"/><path d="M8 7h7"/></svg></span>
-        <h3>Librería</h3>
-        <p>Todo lo que piden en el colegio y en la oficina.</p>
-        <ul>
-          <li><span>Útiles escolares</span></li>
-          <li><span>Útiles de escritorio y oficina</span></li>
-          <li><span>Cuadernos, papelería y cartulinas</span></li>
-          <li><span>Sobres y folders</span></li>
-          <li><span>Agendas</span></li>
-          <li><span>Libros contables</span></li>
-          <li><span>Cintas de embalaje y film</span></li>
-          <li><span>Bolsas de organza y de plástico de todos los tamaños</span></li>
-          <li><span>Tintas, toners y accesorios</span></li>
-          <li><span>Tipeos, escaneos y búsqueda de información</span></li>
-          <li><span>Atención al por mayor para tu negocio</span></li>
-        </ul>
-      </article>
-      <article class="pilar p-bazar rv">
-        <span class="p-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12"/><path d="M12 9S9.5 4 7 5.5 9.5 9 12 9m0 0s2.5-5 5-3.5S14.5 9 12 9"/></svg></span>
-        <h3>Bazar</h3>
-        <p>Regalos, recuerdos y detalles personalizados.</p>
-        <ul>
-          <li><span><b>Recuerdos personalizados</b><br>Bautizos, matrimonios, 15 años, baby shower</span></li>
-          <li><span>Cuadros para difuntos, para matrimonios y cuadros personalizados</span></li>
-          <li><span>Rosarios, denarios y pulseras</span></li>
-          <li><span>Diplomas y llaveros de graduación</span></li>
-          <li><span>Almanaques con tu publicidad</span></li>
-          <li><span>Imágenes de santos, velas, velones y cirios</span></li>
-          <li><span><b>Recordatorios personalizados</b><br>En vidrio, bronce y acrílico: placas, trofeos y copas grabadas</span></li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CHIPS SERVICIOS ===== -->
-<section class="servicios">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow eyebrow-lg"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Servicios</span>
-      <h2 class="sec-title">Todo lo que hacemos</h2>
-      <p class="sec-sub">Trabajos rápidos mientras esperas y pedidos grandes con precio de mayorista. Elige un servicio y toca su tarjeta para ver fotos y vídeos de trabajos reales.</p>
-    </div>
-    <div class="svc-stage rv" role="region" aria-roledescription="carrusel" aria-label="Servicios con fotos de trabajos reales">
-      <div class="svc-bg" aria-hidden="true">
-        <span class="svc-color on" style="--c:var(--azul)"></span>
-        <span class="svc-color" style="--c:var(--rojo-osc)"></span>
-        <span class="svc-color" style="--c:var(--verde)"></span>
-        <span class="svc-color" style="--c:var(--naranja)"></span>
-        <span class="svc-color" style="--c:var(--azul-osc)"></span>
-        <span class="svc-color" style="--c:var(--amarillo-osc)"></span>
-        <span class="svc-color" style="--c:var(--rojo)"></span>
-        <span class="svc-color" style="--c:var(--rojo-osc)"></span>
-        <span class="svc-color" style="--c:var(--verde)"></span>
-        <span class="svc-color" style="--c:var(--naranja)"></span>
-        <span class="svc-color" style="--c:var(--azul-osc)"></span>
-        <span class="svc-color" style="--c:var(--amarillo-osc)"></span>
-        <span class="svc-color" style="--c:var(--rojo)"></span>
-        <span class="svc-color" style="--c:var(--azul)"></span>
-        <span class="svc-color" style="--c:var(--rojo-osc)"></span>
-        <span class="svc-color" style="--c:var(--azul-cla)"></span>
-        <span class="svc-color" style="--c:var(--rojo)"></span>
-        <span class="svc-color" style="--c:var(--rojo-osc)"></span>
-        <span class="svc-color" style="--c:var(--azul-osc)"></span>
-        <span class="svc-color" style="--c:var(--verde)"></span>
-        <span class="svc-color" style="--c:var(--naranja)"></span>
-        <span class="svc-color" style="--c:var(--azul)"></span>
-        <span class="svc-color" style="--c:var(--amarillo-osc)"></span>
-        <span class="svc-color" style="--c:var(--azul-cla)"></span>
-        <span class="svc-color" style="--c:var(--verde)"></span>
-        <span class="svc-color" style="--c:var(--azul-osc)"></span>
-        <span class="svc-color" style="--c:var(--rojo)"></span>
-        <span class="svc-color" style="--c:var(--naranja)"></span>
-        <span class="svc-cloud c1"></span><span class="svc-cloud c2"></span><span class="svc-cloud c3"></span>
-      </div>
-      <button class="svc-open" type="button" aria-expanded="false" aria-controls="svcPanel"><span class="svc-open-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span>Toca aquí y mira <b>todos los servicios</b></span></button>
-      <div class="svc-panel" id="svcPanel" hidden>
-        <div class="svc-tabs" role="group" aria-label="Elige un servicio">
-          <button class="svc-dot" type="button" style="--c:var(--azul)" aria-current="true"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="svc-name">Almanaques</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--rojo-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 7h12l1.4 13.1a1 1 0 0 1-1 1.1H5.6a1 1 0 0 1-1-1.1z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span><span class="svc-name">Bolsas kraft</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--verde)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8v9.5a1.5 1.5 0 0 1-.9 1.4l-7.4 3a1.8 1.8 0 0 1-1.4 0l-7.4-3A1.5 1.5 0 0 1 3 17.5V8"/><path d="m2.5 7.2 9-3.6a1.5 1.5 0 0 1 1.1 0l9 3.6-9.2 3.7a1.2 1.2 0 0 1-.9 0z"/><path d="M12 11v10"/></svg></span><span class="svc-name">Cajas con tu logo</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--naranja)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2s2.5 2.4 2.5 4a2.5 2.5 0 0 1-5 0C9.5 4.4 12 2 12 2"/><rect x="8" y="10" width="8" height="11" rx="1.5"/><path d="M12 8v2"/></svg></span><span class="svc-name">Cirios, velas y velones</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="13" r="4"/><path d="M11 11 20 2l2 2-2 2 1.5 1.5L19 10l-1.5-1.5"/></svg></span><span class="svc-name">Llaveros y souvenirs</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--amarillo-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m2 7 10 6 10-6"/></svg></span><span class="svc-name">Invitaciones</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--rojo)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><span class="svc-name">Cuadros de promoción</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul-cla)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19 7-7 3 3-7 7z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span class="svc-name">Diseño gráfico</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--verde)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><span class="svc-name">Impresiones y copias</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--naranja)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></svg></span><span class="svc-name">Diagramación</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6a3 3 0 0 1 3 3c0 2.2-2 3-2 5h-8c0-2-2-2.8-2-5a3 3 0 0 1 3-3"/><rect x="3" y="14" width="18" height="4" rx="1.5"/><path d="M5 21h14"/></svg></span><span class="svc-name">Sellos</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--amarillo-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 5.5 6 10l2-.8V21h8V9.2l2 .8 2-4.5L16 3a4 4 0 0 1-8 0"/></svg></span><span class="svc-name">Serigrafía</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--rojo)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></svg></span><span class="svc-name">Enmicados</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/></svg></span><span class="svc-name">Empastados</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--rojo-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span class="svc-name">Corte y anillado</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul-cla)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h5"/></svg></span><span class="svc-name">Tarjetas y volantes</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--rojo)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 3h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 4.5H5a2.5 2.5 0 0 0 2.5 4M16.5 4.5H19a2.5 2.5 0 0 1-2.5 4"/><path d="M12 13v4M8.5 21h7l-.8-4h-5.4z"/></svg></span><span class="svc-name">Placas de reconocimiento</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--rojo-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10l-.7 6.2A4.4 4.4 0 0 1 12 13a4.4 4.4 0 0 1-4.3-3.8z"/><path d="M12 13v6M8.5 19h7"/></svg></span><span class="svc-name">Copas personalizadas</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v6M9.5 4.5h5"/><path d="M12 8c-2.2 0-3.8 1.8-3.8 4 0 1.5.6 2.6 1.3 3.4L8 22h8l-1.5-6.6c.7-.8 1.3-1.9 1.3-3.4 0-2.2-1.6-4-3.8-4"/></svg></span><span class="svc-name">Imágenes de santos</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--verde)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg></span><span class="svc-name">Sobres y folders</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--naranja)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 8h16M9 3v3M15 3v3M8 13h8M8 17h5"/></svg></span><span class="svc-name">Agendas</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 19.5z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><span class="svc-name">Libros contables</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--amarillo-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="10" r="5.5"/><circle cx="12" cy="10" r="1.8"/><path d="M6.8 13.5 3.5 21h17l-3.3-7.5"/></svg></span><span class="svc-name">Cintas de embalaje y film</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul-cla)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg></span><span class="svc-name">Escaneos</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--verde)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 3.5a2.1 2.1 0 0 1 3 3L8 18.5 3.5 20 5 15.5z"/><path d="m15 5.5 3 3"/></svg></span><span class="svc-name">Tipeos</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--azul-osc)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M2.5 8.5h19M9 21h6M12 18v3"/><circle cx="5.5" cy="6.2" r=".6" fill="currentColor"/><circle cx="7.6" cy="6.2" r=".6" fill="currentColor"/></svg></span><span class="svc-name">Creación de páginas web</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--rojo)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="14" height="14" rx="2.5"/><path d="m16 10 6-3.5v11L16 14"/><path d="M7.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span><span class="svc-name">Vídeos promocionales</span></button>
-          <button class="svc-dot" type="button" style="--c:var(--naranja)"><span class="svc-app"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-4.5L22 9l-10 4.5z"/><path d="M6 11v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5"/><path d="M22 9v6"/></svg></span><span class="svc-name">Diplomas</span></button>
-          <button class="svc-close" type="button" aria-label="Cerrar la lista de servicios"><span class="svc-app"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button>
-        </div>
-      </div>
-      <div class="svc-track">
-        <button class="svc-card" type="button" data-gal="almanaques" data-title="Almanaques" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Almanaques</b><small>1 foto · 3 vídeos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/almanaques/foto-01-mini.webp" alt="Almanaques con publicidad impresos en la tienda" width="360" height="419" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="bolsas-kraft" data-title="Bolsas kraft" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Bolsas kraft</b><small>4 fotos · 1 vídeo</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/bolsas-kraft/foto-01-mini.webp" alt="Bolsas kraft personalizadas" width="360" height="264" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="cajas-con-tu-logo" data-title="Cajas con tu logo" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Cajas con tu logo</b><small>4 fotos · 1 vídeo</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/cajas-con-tu-logo/foto-01-mini.webp" alt="Cajas impresas con logo" width="360" height="345" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="cirios-velas-y-velones" data-title="Cirios, velas y velones" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Cirios, velas y velones</b><small>1 foto · 2 vídeos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/cirios-velas-y-velones/video-01-mini.webp" alt="Cirios y velones decorados" width="360" height="646" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="llaveros-y-souvenirs" data-title="Llaveros y souvenirs" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Llaveros y souvenirs</b><small>2 vídeos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/llaveros-y-souvenirs/video-01-mini.webp" alt="Llaveros y souvenirs personalizados" width="360" height="646" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="invitaciones" data-title="Invitaciones" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Invitaciones</b><small>3 catálogos · 128 páginas</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/invitaciones/cumpleanos-01-mini.webp" alt="Página del catálogo de invitaciones de cumpleaños" width="360" height="509" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="cuadros-de-promocion" data-title="Cuadros de promoción" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Cuadros de promoción</b><small>1 catálogo · 18 páginas</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/cuadros-de-promocion/cuadros-inicial-01-mini.webp" alt="Página del catálogo de cuadros de promoción" width="360" height="509" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="diseno-grafico" data-title="Diseño gráfico" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Diseño gráfico</b><small>5 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/diseno-grafico/foto-01-mini.webp" alt="Volante publicitario diseñado para un salón de belleza" width="360" height="508" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="impresiones-y-copias" data-title="Impresiones y copias" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Impresiones y copias</b><small>1 foto</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/impresiones-y-copias/foto-01-mini.webp" alt="Impresiones a todo color de documentos y volantes" width="360" height="254" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="diagramacion" data-title="Diagramación" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Diagramación</b><small>1 foto</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/diagramacion/foto-01-mini.webp" alt="Volante diagramado para una cevichería con fotos de los platos" width="360" height="576" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="sellos" data-title="Sellos" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Sellos</b><small>7 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/sellos/foto-01-mini.webp" alt="Sellos automáticos de colores en el mostrador de la imprenta" width="360" height="202" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="serigrafia" data-title="Serigrafía" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Serigrafía</b><small>3 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/serigrafia/foto-02-mini.webp" alt="Caja kraft con logo impreso en serigrafía" width="360" height="360" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="enmicados" data-title="Enmicados" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Enmicados</b><small>1 foto</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/enmicados/foto-01-mini.webp" alt="Enmicadora plastificando una lámina" width="360" height="238" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="empastados" data-title="Empastados" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Empastados</b><small>1 foto</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/empastados/foto-01-mini.webp" alt="Empastado de tapa dura azul con letras doradas" width="360" height="480" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="corte-y-anillado" data-title="Corte y anillado" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Corte y anillado</b><small>2 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/corte-y-anillado/foto-02-mini.webp" alt="Documentos anillados con espiral y tapas de colores" width="360" height="360" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="tarjetas-y-volantes" data-title="Tarjetas y volantes" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Tarjetas y volantes</b><small>2 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/tarjetas-y-volantes/foto-01-mini.webp" alt="Volante turístico «Vive Cumbe, la ruta de los deseos»" width="360" height="458" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="placas-de-reconocimiento" data-title="Placas de reconocimiento" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Placas de reconocimiento</b><small>6 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/placas-de-reconocimiento/foto-01-mini.webp" alt="Placa de acrílico con base azul en su estuche rojo" width="360" height="480" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="copas-personalizadas" data-title="Copas personalizadas" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Copas personalizadas</b><small>3 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/copas-personalizadas/foto-01-mini.webp" alt="Copas de aniversario con nombres en letras doradas y lazos rosados" width="360" height="508" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="imagenes-de-santos" data-title="Imágenes de santos" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Imágenes de santos</b><small>1 foto · 1 vídeo</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/imagenes-de-santos/video-01-mini.webp" alt="Imágenes de santos — vídeo 1" width="360" height="640" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="sobres-y-folders" data-title="Sobres y folders" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Sobres y folders</b><small>4 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/sobres-y-folders/foto-01-mini.webp" alt="Folders colgantes de colores en un archivador" width="360" height="270" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="agendas" data-title="Agendas" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Agendas</b><small>3 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/agendas/foto-01-mini.webp" alt="Persona escribiendo en una agenda anillada" width="360" height="240" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="libros-contables" data-title="Libros contables" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Libros contables</b><small>2 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/libros-contables/foto-01-mini.webp" alt="Contabilidad con calculadora y laptop sobre el escritorio" width="360" height="240" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="cintas-de-embalaje-y-film" data-title="Cintas de embalaje y film" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Cintas de embalaje y film</b><small>2 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/cintas-de-embalaje-y-film/foto-01-mini.webp" alt="Caja blanca sellada con cinta de embalaje" width="360" height="240" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="escaneos" data-title="Escaneos" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Escaneos</b><small>2 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/escaneos/foto-01-mini.webp" alt="Persona colocando un documento en el escáner" width="360" height="262" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="tipeos" data-title="Tipeos" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Tipeos</b><small>2 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/tipeos/foto-01-mini.webp" alt="Manos tipeando un documento en una laptop" width="360" height="240" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="creacion-de-paginas-web" data-title="Creación de páginas web" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Creación de páginas web</b><small>2 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/creacion-de-paginas-web/foto-01-mini.webp" alt="Página web de la imprenta vista en una computadora" width="360" height="226" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="videos-promocionales" data-title="Vídeos promocionales" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Vídeos promocionales</b><small>3 vídeos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/galeria/videos-promocionales/video-02-mini.webp" alt="Vídeo promocional de la imprenta: un libro que se abre con sus productos" width="360" height="640" loading="lazy" decoding="async"></span></span></button>
-        <button class="svc-card" type="button" data-gal="diplomas" data-title="Diplomas" aria-haspopup="dialog"><span class="svc-card-in"><span class="svc-head"><span class="svc-txt"><b>Diplomas</b><small>11 fotos</small></span><span class="svc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="svc-img"><img src="assets/img/cuadro-mi-dulce-princesa-super-biomadera-3d.webp" alt="Cuadro de promoción «Mi Dulce Princesa», línea Súper Biomadera 3D" width="560" height="560" loading="lazy" decoding="async"></span></span></button>
-      </div>
-      <div class="svc-ctrl">
-        <button class="svc-arrow svc-prev" type="button" aria-label="Servicio anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="svc-arrow svc-next" type="button" aria-label="Servicio siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CATÁLOGO 2027 ===== -->
+<!-- ===== FRANJA DE TEMPORADA (changes with data-campana, see the templates below) ===== -->
 <section class="catband" id="calendarios-2027" aria-labelledby="catbandTitle">
   <div class="wrap catband-in">
-    <div class="catband-txt rv">
-      <span class="eyebrow catband-badge">Nuevo · Campaña 2027</span>
-      <h2 class="sec-title" id="catbandTitle">Catálogo de calendarios <span class="catband-year">2027</span></h2>
-      <p class="catband-lead">Hojéalo como si lo tuvieras en la mano: elige el modelo, la foto y el tamaño, y nosotros le ponemos tu logo y tu publicidad.</p>
-      <ul class="catband-facts">
-        <li><b>66</b><span>páginas</span></li>
-        <li><b>10</b><span>tipos de calendario</span></li>
-        <li><b>Tu logo</b><span>y tus datos</span></li>
-      </ul>
+    <div class="catband-txt">
+      <h2 id="catbandTitle">Catálogo de calendarios <span class="catband-year">2027</span></h2>
+      <p class="catband-lead">Elige el modelo, la foto y el tamaño. Nosotros le ponemos tu logo y tu publicidad.</p>
       <div class="catband-actions">
-        <button class="btn btn-cat btn-big" type="button" data-catalogo aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Mira el catálogo</button>
-        <a class="catband-link" href="https://wa.me/51999759353?text=Hola%2C%20quiero%20cotizar%20almanaques%202027%20para%20mi%20negocio." target="_blank" rel="noopener">o cotiza por WhatsApp →</a>
+        <button class="btn btn-cat" type="button" data-catalogo aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Mira el catálogo</button>
+        <a class="enlace" href="https://wa.me/51999759353?text=Hola%2C%20quiero%20cotizar%20almanaques%202027%20para%20mi%20negocio." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
       </div>
     </div>
-    <button class="catband-book rv" type="button" data-catalogo aria-haspopup="dialog" aria-label="Ábreme: catálogo de calendarios 2027">
+    <button class="catband-book" type="button" data-catalogo aria-haspopup="dialog" aria-label="Ábreme: catálogo de calendarios 2027">
       <span class="cb-page cb-p1"><img src="assets/catalogo/pagina-14-mini.webp" alt="" width="220" height="256" loading="lazy" decoding="async"></span>
       <span class="cb-page cb-p2"><img src="assets/catalogo/pagina-41-mini.webp" alt="" width="220" height="256" loading="lazy" decoding="async"></span>
       <span class="cb-cover"><img src="assets/img/catalogo-almanaques-2027.webp" alt="" width="460" height="536" loading="lazy" decoding="async"></span>
@@ -509,421 +149,139 @@
   </div>
 </section>
 
-<!-- ===== PROMOCIONES ===== -->
-<section class="promos" id="promociones">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow" style="background:#E0F8F0;color:#03724F">Catálogo</span>
-      <h2 class="sec-title">Nuestras <span class="grad-txt">promociones</span></h2>
-      <p class="sec-sub">Toca cualquier imagen para verla en grande y pedirla directo por WhatsApp.</p>
-    </div>
-    <div class="filtros rv">
-      <button class="filtro active" data-f="todos">Todos</button>
-      <button class="filtro" data-f="imprenta">Imprenta</button>
-      <button class="filtro" data-f="personalizados">Personalizados</button>
-      <button class="filtro" data-f="recuerdos">Recuerdos</button>
-      <button class="filtro" data-f="vidrio">Vidrio y acrílico</button>
-      <button class="filtro" data-f="bazar">Bazar</button>
-    </div>
-    <div class="galeria rv" id="galeria">
-      <article class="promo" data-cat="imprenta" data-title="Todo Cajas" data-desc="Cajas de envío, pizza, torta y delivery. Tu logo desde 20 soles, al por mayor y menor." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/todo-cajas.webp" alt="Todo Cajas — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-imprenta">imprenta</span><h3>Todo Cajas</h3><p>Cajas de envío, pizza, torta y delivery. Tu logo desde 20 soles, al por mayor y menor.</p></div></article>
-      <article class="promo" data-cat="imprenta" data-title="Bolsas de papel kraft" data-desc="Con asa, tipo sobre o de fondo cuadrado — impresas con el logo de tu negocio." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/bolsas-de-papel-kraft.webp" alt="Bolsas de papel kraft — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-imprenta">imprenta</span><h3>Bolsas de papel kraft</h3><p>Con asa, tipo sobre o de fondo cuadrado — impresas con el logo de tu negocio.</p></div></article>
-      <article class="promo" data-cat="imprenta" data-title="Tarjetas e invitaciones" data-desc="Bautizos, matrimonios, 15 años y baby shower. Delivery gratis y 10% de descuento por aquí." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/tarjetas-e-invitaciones.webp" alt="Tarjetas e invitaciones — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-imprenta">imprenta</span><h3>Tarjetas e invitaciones</h3><p>Bautizos, matrimonios, 15 años y baby shower. Delivery gratis y 10% de descuento por aquí.</p></div></article>
-      <article class="promo" data-cat="imprenta" data-title="Impresiones y copias" data-desc="A color y blanco y negro, A4 y A3. También tipeos, escaneos y búsqueda de información." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/impresiones-y-copias.webp" alt="Impresiones y copias — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-imprenta">imprenta</span><h3>Impresiones y copias</h3><p>A color y blanco y negro, A4 y A3. También tipeos, escaneos y búsqueda de información.</p></div></article>
-      <article class="promo" data-cat="imprenta" data-title="Sellos — nuevos modelos" data-desc="Sellos automáticos, de bolsillo y de madera. Delivery gratis en Chosica." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/sellos-nuevos-modelos.webp" alt="Sellos — nuevos modelos — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-imprenta">imprenta</span><h3>Sellos — nuevos modelos</h3><p>Sellos automáticos, de bolsillo y de madera. Delivery gratis en Chosica.</p></div></article>
-      <article class="promo" data-cat="personalizados" data-title="Diplomas 3D personalizados" data-desc="Inicial, primaria y secundaria. Con la foto y el diseño que elija tu promoción." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/diplomas-3d-personalizados.webp" alt="Diplomas 3D personalizados — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-personalizados">personalizados</span><h3>Diplomas 3D personalizados</h3><p>Inicial, primaria y secundaria. Con la foto y el diseño que elija tu promoción.</p></div></article>
-      <article class="promo" data-cat="personalizados" data-title="Diplomas escolares" data-desc="Modelos para todos los niveles, con las fotos de toda la promoción." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/diplomas-escolares.webp" alt="Diplomas escolares — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-personalizados">personalizados</span><h3>Diplomas escolares</h3><p>Modelos para todos los niveles, con las fotos de toda la promoción.</p></div></article>
-      <article class="promo" data-cat="personalizados" data-title="Combo diplomas + llaveros" data-desc="Súper combo de graduación: diplomas y llaveros personalizados a un precio especial." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/combo-diplomas-llaveros.webp" alt="Combo diplomas + llaveros — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-personalizados">personalizados</span><h3>Combo diplomas + llaveros</h3><p>Súper combo de graduación: diplomas y llaveros personalizados a un precio especial.</p></div></article>
-      <article class="promo" data-cat="personalizados" data-title="Almanaques publicitarios" data-desc="Calendarios de pared con el nombre, el logo y la publicidad de tu negocio." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/almanaques-publicitarios.webp" alt="Almanaques publicitarios — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-personalizados">personalizados</span><h3>Almanaques publicitarios</h3><p>Calendarios de pared con el nombre, el logo y la publicidad de tu negocio.</p></div></article>
-      <article class="promo" data-cat="personalizados" data-title="Gran campaña de almanaques" data-desc="Súper precios por campaña. Varios modelos y tamaños para escoger." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/gran-campana-de-almanaques.webp" alt="Gran campaña de almanaques — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-personalizados">personalizados</span><h3>Gran campaña de almanaques</h3><p>Súper precios por campaña. Varios modelos y tamaños para escoger.</p></div></article>
-      <article class="promo" data-cat="recuerdos" data-title="Cuadros personalizados" data-desc="Cuadros para difuntos, para matrimonios y personalizados con foto y dedicatoria." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/cuadros-personalizados.webp" alt="Cuadros personalizados — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-recuerdos">recuerdos</span><h3>Cuadros personalizados</h3><p>Cuadros para difuntos, para matrimonios y personalizados con foto y dedicatoria.</p></div></article>
-      <article class="promo" data-cat="recuerdos" data-title="Recuerdos y souvenirs" data-desc="Para bautizos, matrimonios, 15 años, baby shower y todo evento." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/recuerdos-y-souvenirs.webp" alt="Recuerdos y souvenirs — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-recuerdos">recuerdos</span><h3>Recuerdos y souvenirs</h3><p>Para bautizos, matrimonios, 15 años, baby shower y todo evento.</p></div></article>
-      <article class="promo" data-cat="recuerdos" data-title="Velas personalizadas" data-desc="Velas decoradas para fiestas patronales, misas y celebraciones." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/velas-personalizadas.webp" alt="Velas personalizadas — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-recuerdos">recuerdos</span><h3>Velas personalizadas</h3><p>Velas decoradas para fiestas patronales, misas y celebraciones.</p></div></article>
-      <article class="promo" data-cat="bazar" data-title="Imágenes de santos" data-desc="Imágenes religiosas de distintos tamaños para tu casa, tu negocio o de regalo." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/imagenes-de-santos.webp" alt="Imágenes de santos — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-bazar">bazar</span><h3>Imágenes de santos</h3><p>Imágenes religiosas de distintos tamaños para tu casa, tu negocio o de regalo.</p></div></article>
-      <article class="promo" data-cat="bazar" data-title="Cirios, velas y velones" data-desc="Gran variedad de cirios, velones y velas decoradas. También rosarios y denarios." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/cirios-velas-y-velones.webp" alt="Cirios, velas y velones — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-bazar">bazar</span><h3>Cirios, velas y velones</h3><p>Gran variedad de cirios, velones y velas decoradas. También rosarios y denarios.</p></div></article>
-      <article class="promo" data-cat="bazar" data-title="Rosarios, denarios y pulseras" data-desc="Pulseras, rosarios y denarios — ideales para detalles y recuerdos." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/rosarios-denarios-y-pulseras.webp" alt="Rosarios, denarios y pulseras — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-bazar">bazar</span><h3>Rosarios, denarios y pulseras</h3><p>Pulseras, rosarios y denarios — ideales para detalles y recuerdos.</p></div></article>
-      <article class="promo" data-cat="vidrio" data-title="Copas personalizadas" data-desc="Copas grabadas con los nombres de los novios. Para matrimonios y aniversarios." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/copas-personalizadas.webp" alt="Copas personalizadas — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-vidrio">vidrio</span><h3>Copas personalizadas</h3><p>Copas grabadas con los nombres de los novios. Para matrimonios y aniversarios.</p></div></article>
-      <article class="promo" data-cat="vidrio" data-title="Copas de regalo" data-desc="Grabadas con el nombre y la dedicatoria que quieras. Día de la Madre, cumpleaños y detalles." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/copas-de-regalo.webp" alt="Copas de regalo — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-vidrio">vidrio</span><h3>Copas de regalo</h3><p>Grabadas con el nombre y la dedicatoria que quieras. Día de la Madre, cumpleaños y detalles.</p></div></article>
-      <article class="promo" data-cat="vidrio" data-title="Placas de reconocimiento" data-desc="Para ascensos, jubilaciones y aniversarios. En vidrio, bronce y acrílico." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/placas-de-reconocimiento.webp" alt="Placas de reconocimiento — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-vidrio">vidrio</span><h3>Placas de reconocimiento</h3><p>Para ascensos, jubilaciones y aniversarios. En vidrio, bronce y acrílico.</p></div></article>
-      <article class="promo" data-cat="vidrio" data-title="Placas para instituciones" data-desc="Colegios, empresas e instituciones. Con el escudo o logo grabado." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/placas-para-instituciones.webp" alt="Placas para instituciones — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-vidrio">vidrio</span><h3>Placas para instituciones</h3><p>Colegios, empresas e instituciones. Con el escudo o logo grabado.</p></div></article>
-      <article class="promo" data-cat="vidrio" data-title="Recordatorios en vidrio" data-desc="Varios modelos y tamaños. Grabamos el texto, la fecha y el logo que necesites." role="button" tabindex="0"><div class="promo-img"><img src="assets/img/recordatorios-en-vidrio.webp" alt="Recordatorios en vidrio — Imprenta María Auxiliadora" loading="lazy" decoding="async" width="560" height="996"><span class="promo-zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div><div class="promo-body"><span class="promo-tag t-vidrio">vidrio</span><h3>Recordatorios en vidrio</h3><p>Varios modelos y tamaños. Grabamos el texto, la fecha y el logo que necesites.</p></div></article>
-    </div>
-    <div class="promos-more" id="promosMoreWrap" hidden>
-      <button class="btn btn-line" type="button" id="promosMore" aria-controls="galeria" aria-expanded="false">Ver las 21 promociones</button>
-    </div>
+<!-- ===== PRODUCTOS ===== -->
+<section class="productos" id="productos"><div class="wrap">
+  <div class="tit"><h2>¿Qué necesitas imprimir?</h2><p>Toca un producto y mira fotos de trabajos reales.</p></div>
+  <ul class="rejilla">
+    <li><img src="assets/galeria/serigrafia/foto-02.webp" alt="Caja kraft con logo impreso en serigrafía" width="554" height="554" loading="lazy" decoding="async"><div class="txt"><h3><button type="button" data-gal="cajas-con-tu-logo" data-title="Cajas con tu logo" aria-haspopup="dialog">Cajas con tu logo</button></h3><p>Para envíos, pizzas, tortas y delivery. Tu logo desde 20 soles.</p></div></li>
+    <li><img src="assets/galeria/invitaciones/cumpleanos-08.webp" alt="Invitación de cumpleaños del catálogo" width="1100" height="1556" loading="lazy" decoding="async"><div class="txt"><h3><button type="button" data-gal="invitaciones" data-title="Invitaciones" aria-haspopup="dialog">Invitaciones</button></h3><p>Bautizos, matrimonios, 15 años y baby shower.</p></div></li>
+    <li><img src="assets/galeria/bolsas-kraft/foto-01.webp" alt="Bolsas kraft personalizadas" width="639" height="468" loading="lazy" decoding="async"><div class="txt"><h3><button type="button" data-gal="bolsas-kraft" data-title="Bolsas kraft" aria-haspopup="dialog">Bolsas kraft</button></h3><p>Con asa, tipo sobre o de fondo cuadrado.</p></div></li>
+    <li><img src="assets/galeria/sellos/foto-06.webp" alt="Sellos automáticos redondos" width="1000" height="996" loading="lazy" decoding="async"><div class="txt"><h3><button type="button" data-gal="sellos" data-title="Sellos" aria-haspopup="dialog">Sellos</button></h3><p>Automáticos, de bolsillo y de madera.</p></div></li>
+    <li><img src="assets/galeria/tarjetas-y-volantes/foto-02.webp" alt="Taco de tarjetas de presentación a todo color" width="1000" height="750" loading="lazy" decoding="async"><div class="txt"><h3><button type="button" data-gal="tarjetas-y-volantes" data-title="Tarjetas y volantes" aria-haspopup="dialog">Tarjetas y volantes</button></h3><p>De presentación, publicidad y eventos.</p></div></li>
+    <li><img src="assets/galeria/impresiones-y-copias/foto-01.webp" alt="Impresiones a todo color de documentos y volantes" width="700" height="496" loading="lazy" decoding="async"><div class="txt"><h3><button type="button" data-gal="impresiones-y-copias" data-title="Impresiones y copias" aria-haspopup="dialog">Impresiones y copias</button></h3><p>A4 y A3, a color y en blanco y negro.</p></div></li>
+    <li><img src="assets/galeria/corte-y-anillado/foto-02.webp" alt="Documentos anillados con espiral y tapas de colores" width="771" height="772" loading="lazy" decoding="async"><div class="txt"><h3><button type="button" data-gal="corte-y-anillado empastados" data-title="Anillados y empastados" aria-haspopup="dialog">Anillados y empastados</button></h3><p>Para tesis, manuales y trabajos.</p></div></li>
+    <li><img src="assets/galeria/copas-personalizadas/foto-01.webp" alt="Copas de aniversario con nombres en letras doradas" width="738" height="1040" loading="lazy" decoding="async"><div class="txt"><h3><button type="button" data-gal="copas-personalizadas placas-de-reconocimiento" data-title="Copas y placas" aria-haspopup="dialog">Copas y placas</button></h3><p>Grabadas en vidrio, bronce y acrílico.</p></div></li>
+  </ul>
+  <p class="ver-todos"><button class="btn btn-azul" id="verTodos" type="button" aria-expanded="false" aria-controls="servicios">Ver los 28 servicios</button></p>
+  <div class="todos" id="servicios" hidden>
+    <h3 id="todosTit" tabindex="-1">Todos los servicios</h3>
+    <ul class="lista">
+      <li><button type="button" data-gal="almanaques" data-title="Almanaques" aria-haspopup="dialog"><img src="assets/galeria/almanaques/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Almanaques</b><small>1 foto · 3 vídeos</small></span></button></li>
+      <li><button type="button" data-gal="bolsas-kraft" data-title="Bolsas kraft" aria-haspopup="dialog"><img src="assets/galeria/bolsas-kraft/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Bolsas kraft</b><small>5 fotos · 1 vídeo</small></span></button></li>
+      <li><button type="button" data-gal="cajas-con-tu-logo" data-title="Cajas con tu logo" aria-haspopup="dialog"><img src="assets/galeria/cajas-con-tu-logo/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Cajas con tu logo</b><small>5 fotos · 1 vídeo</small></span></button></li>
+      <li><button type="button" data-gal="cirios-velas-y-velones" data-title="Cirios, velas y velones" aria-haspopup="dialog"><img src="assets/galeria/cirios-velas-y-velones/video-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Cirios, velas y velones</b><small>2 fotos · 2 vídeos</small></span></button></li>
+      <li><button type="button" data-gal="llaveros-y-souvenirs" data-title="Llaveros y souvenirs" aria-haspopup="dialog"><img src="assets/galeria/llaveros-y-souvenirs/video-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Llaveros y souvenirs</b><small>2 fotos · 2 vídeos</small></span></button></li>
+      <li><button type="button" data-gal="invitaciones" data-title="Invitaciones" aria-haspopup="dialog"><img src="assets/galeria/invitaciones/cumpleanos-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Invitaciones</b><small>3 catálogos · 128 páginas</small></span></button></li>
+      <li><button type="button" data-gal="cuadros-de-promocion" data-title="Cuadros de promoción" aria-haspopup="dialog"><img src="assets/galeria/cuadros-de-promocion/cuadros-inicial-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Cuadros de promoción</b><em>Graduación 2027</em><small>16 modelos · 1 catálogo</small></span></button></li>
+      <li><button type="button" data-gal="diseno-grafico" data-title="Diseño gráfico" aria-haspopup="dialog"><img src="assets/galeria/diseno-grafico/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Diseño gráfico</b><small>5 fotos</small></span></button></li>
+      <li><button type="button" data-gal="impresiones-y-copias" data-title="Impresiones y copias" aria-haspopup="dialog"><img src="assets/galeria/impresiones-y-copias/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Impresiones y copias</b><small>2 fotos</small></span></button></li>
+      <li><button type="button" data-gal="diagramacion" data-title="Diagramación" aria-haspopup="dialog"><img src="assets/galeria/diagramacion/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Diagramación</b><small>1 foto</small></span></button></li>
+      <li><button type="button" data-gal="sellos" data-title="Sellos" aria-haspopup="dialog"><img src="assets/galeria/sellos/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Sellos</b><small>8 fotos</small></span></button></li>
+      <li><button type="button" data-gal="serigrafia" data-title="Serigrafía" aria-haspopup="dialog"><img src="assets/galeria/serigrafia/foto-02-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Serigrafía</b><small>3 fotos</small></span></button></li>
+      <li><button type="button" data-gal="enmicados" data-title="Enmicados" aria-haspopup="dialog"><img src="assets/galeria/enmicados/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Enmicados</b><small>1 foto</small></span></button></li>
+      <li><button type="button" data-gal="empastados" data-title="Empastados" aria-haspopup="dialog"><img src="assets/galeria/empastados/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Empastados</b><small>1 foto</small></span></button></li>
+      <li><button type="button" data-gal="corte-y-anillado" data-title="Corte y anillado" aria-haspopup="dialog"><img src="assets/galeria/corte-y-anillado/foto-02-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Corte y anillado</b><small>2 fotos</small></span></button></li>
+      <li><button type="button" data-gal="tarjetas-y-volantes" data-title="Tarjetas y volantes" aria-haspopup="dialog"><img src="assets/galeria/tarjetas-y-volantes/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Tarjetas y volantes</b><small>2 fotos</small></span></button></li>
+      <li><button type="button" data-gal="placas-de-reconocimiento" data-title="Placas de reconocimiento" aria-haspopup="dialog"><img src="assets/galeria/placas-de-reconocimiento/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Placas de reconocimiento</b><small>9 fotos</small></span></button></li>
+      <li><button type="button" data-gal="copas-personalizadas" data-title="Copas personalizadas" aria-haspopup="dialog"><img src="assets/galeria/copas-personalizadas/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Copas personalizadas</b><small>3 fotos</small></span></button></li>
+      <li><button type="button" data-gal="imagenes-de-santos" data-title="Imágenes de santos" aria-haspopup="dialog"><img src="assets/galeria/imagenes-de-santos/video-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Imágenes de santos</b><small>2 fotos · 1 vídeo</small></span></button></li>
+      <li><button type="button" data-gal="sobres-y-folders" data-title="Sobres y folders" aria-haspopup="dialog"><img src="assets/galeria/sobres-y-folders/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Sobres y folders</b><small>4 fotos</small></span></button></li>
+      <li><button type="button" data-gal="agendas" data-title="Agendas" aria-haspopup="dialog"><img src="assets/galeria/agendas/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Agendas</b><small>3 fotos</small></span></button></li>
+      <li><button type="button" data-gal="libros-contables" data-title="Libros contables" aria-haspopup="dialog"><img src="assets/galeria/libros-contables/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Libros contables</b><small>2 fotos</small></span></button></li>
+      <li><button type="button" data-gal="cintas-de-embalaje-y-film" data-title="Cintas de embalaje y film" aria-haspopup="dialog"><img src="assets/galeria/cintas-de-embalaje-y-film/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Cintas de embalaje y film</b><small>2 fotos</small></span></button></li>
+      <li><button type="button" data-gal="escaneos" data-title="Escaneos" aria-haspopup="dialog"><img src="assets/galeria/escaneos/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Escaneos</b><small>2 fotos</small></span></button></li>
+      <li><button type="button" data-gal="tipeos" data-title="Tipeos" aria-haspopup="dialog"><img src="assets/galeria/tipeos/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Tipeos</b><small>2 fotos</small></span></button></li>
+      <li><button type="button" data-gal="creacion-de-paginas-web" data-title="Creación de páginas web" aria-haspopup="dialog"><img src="assets/galeria/creacion-de-paginas-web/foto-01-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Creación de páginas web</b><small>2 fotos</small></span></button></li>
+      <li><button type="button" data-gal="videos-promocionales" data-title="Vídeos promocionales" aria-haspopup="dialog"><img src="assets/galeria/videos-promocionales/video-02-mini.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Vídeos promocionales</b><small>3 vídeos</small></span></button></li>
+      <li><button type="button" data-gal="diplomas" data-title="Diplomas" aria-haspopup="dialog"><img src="assets/img/cuadro-mi-dulce-princesa-super-biomadera-3d.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><span><b>Diplomas</b><small>14 fotos</small></span></button></li>
+    </ul>
   </div>
-</section>
+</div></section>
 
-<!-- ===== TU NEGOCIO EN INTERNET ===== -->
-<section class="rubros" id="tu-negocio-en-internet" aria-labelledby="rubrosTitle">
-  <div class="wrap rubros-in">
-    <div class="rubros-txt rv">
-      <h2 class="rubros-title" id="rubrosTitle">Tu negocio en internet</h2>
-      <p class="rubros-lead">Creamos páginas web para <b>pequeños negocios, MYPES y empresas.</b></p>
-      <p class="rubros-price">Desde <b>S/&nbsp;247</b>, con tu .com incluido el primer año</p>
-      <div class="rubros-actions">
-        <a class="btn btn-azul btn-big" href="/paginas-web/">Ver planes y ejemplos</a>
-        <a class="btn btn-wa btn-big" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Quiero mi página web</a>
-      </div>
-    </div>
-    <div class="rubros-vis rv">
-      <div class="browser">
-        <div class="browser-bar">
-          <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <p class="browser-url" id="rubrosUrl" aria-hidden="true"><span>www.</span><b class="on">TU NEGOCIO AQUÍ</b><b>TU RESTAURANTE</b><b>TU BODEGA</b><b>TU BAZAR</b><b>TU LIBRERÍA</b><b>TU TIENDA DE ROPA</b><b>TU MUEBLERÍA</b><b>TU ACADEMIA</b><b>TUS VENTAS</b><span>.com</span></p>
-          <button class="browser-pause" id="rubrosPause" type="button" aria-pressed="false" aria-label="Pausar el texto que cambia"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path class="i-pause" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
-        </div>
-        <ul class="rubros-list" aria-label="Negocios para los que creamos páginas web">
-          <li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 1-3 3.5-3 6.5 0 2 1 3 3 3zm0 0v18"/></svg><span>Restaurantes</span></li>
-          <li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5V20h16V9.5M3 5h18l-1 4.5a2.6 2.6 0 0 1-5.2 0 2.6 2.6 0 0 1-5.6 0 2.6 2.6 0 0 1-5.2 0zM9.5 20v-5.5h5V20"/></svg><span>Bodegas</span></li>
-          <li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5C8 7.5 7 3.5 9.5 3.5c1.7 0 2.5 2 2.5 4 0-2 .8-4 2.5-4 2.5 0 1.500 4-2.500 4"/></svg><span>Bazares</span></li>
-          <li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5c3-1.200 6-1 9 1 3-2 6-2.200 9-1v14c-3-1.200-6-1-9 1-3-2-6-2.200-9-1zM12 6v14"/></svg><span>Librerías</span></li>
-          <li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3 3.500 6 5 11l2.500-1v11h9V10l2.500 1 1.500-5L15 3c-.5 1.700-1.600 2.500-3 2.500S9.500 4.700 9 3z"/></svg><span>Tiendas de ropa</span></li>
-          <li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 11a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v7H3zM6 18v2M18 18v2"/></svg><span>Mueblerías</span></li>
-          <li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 4 10 5-10 5L2 9zM6 11.500V16c3.500 2.700 8.500 2.700 12 0v-4.500M22 9v6"/></svg><span>Academias y formación</span></li>
-          <li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h2.500l2.200 11h10.500L20.500 8H6.500"/><circle cx="9" cy="19" r="1.600"/><circle cx="16.500" cy="19" r="1.600"/></svg><span>Ventas</span></li>
-          <li class="rubros-more"><span>y muchos más</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ===== TU LOGO ===== -->
+<section class="logo"><div>
+  <img src="assets/img/volantes.webp" alt="Pila de volantes recién impresos que dicen: tu logo aquí" width="1400" height="1100" loading="lazy" decoding="async">
+  <div class="logo-txt"><h2>Pon tu logo en todo lo que entregas</h2><p>Volantes, tarjetas, sellos, cajas y bolsas. En cajas y bolsas, tu logo desde 20 soles.</p><a class="btn" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20cotizar%20impresos%20con%20mi%20logo." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Cotizar con mi logo</a></div>
+</div></section>
 
-<!-- ===== DESTACADOS ===== -->
-<section class="destacados" id="productos">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow" style="background:#FFF3CC;color:#7A4E00">Lo más pedido</span>
-      <h2 class="sec-title">Productos estrella</h2>
-      <p class="sec-sub">Personalizamos con tu marca, tu foto o el nombre de tu evento.</p>
-    </div>
-    <div class="cards">
-      <article class="card c1 rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8v9.5a1.5 1.5 0 0 1-.9 1.4l-7.4 3a1.8 1.8 0 0 1-1.4 0l-7.4-3A1.5 1.5 0 0 1 3 17.5V8"/><path d="m2.5 7.2 9-3.6a1.5 1.5 0 0 1 1.1 0l9 3.6-9.2 3.7a1.2 1.2 0 0 1-.9 0z"/><path d="M12 11v10"/></svg></span>
-        <h3>Cajas personalizadas</h3>
-        <p>De envío, pizza, torta y delivery. Al por mayor y menor.</p>
-        <span class="precio">Tu logo desde 20 soles</span>
-      </article>
-      <article class="card c2 rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 7h12l1.4 13.1a1 1 0 0 1-1 1.1H5.6a1 1 0 0 1-1-1.1z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span>
-        <h3>Bolsas de papel kraft</h3>
-        <p>Con asa, tipo sobre o de fondo cuadrado, impresas con tu logo.</p>
-        <span class="precio">Consulta por millar</span>
-      </article>
-      <article class="card c3 rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h5"/></svg></span>
-        <h3>Tarjetas e invitaciones</h3>
-        <p>Para todo tipo de invitación: bautizos, matrimonios, 15 años y baby shower. También tarjetas de presentación.</p>
-        <span class="precio"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.2" cy="17" r="3.2"/><circle cx="18.8" cy="17" r="3.2"/><path d="M5.2 17h4.3l4-6.2h3.4l1.9 6.2"/><path d="M12.6 6.4h3l1.6 4.4"/><path d="M9.5 10.8h4"/></svg> Delivery gratis</span>
-      </article>
-      <article class="card c4 rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-4.5L22 9l-10 4.5z"/><path d="M6 11v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5"/><path d="M22 9v6"/></svg></span>
-        <h3>Diplomas 3D y graduación</h3>
-        <p>Inicial, primaria y secundaria. Combo con llaveros y souvenirs.</p>
-        <span class="precio">Combo promoción</span>
-      </article>
-      <article class="card c5 rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-        <h3>Almanaques publicitarios</h3>
-        <p>Con la publicidad de tu negocio. Campaña con súper precios.</p>
-        <span class="precio">Precio de campaña</span>
-      </article>
-      <article class="card c6 rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6a3 3 0 0 1 3 3c0 2.2-2 3-2 5h-8c0-2-2-2.8-2-5a3 3 0 0 1 3-3"/><rect x="3" y="14" width="18" height="4" rx="1.5"/><path d="M5 21h14"/></svg></span>
-        <h3>Sellos y serigrafía</h3>
-        <p>Sellos automáticos, de madera y estampado en polos y tazas.</p>
-        <span class="precio">Entrega rápida</span>
-      </article>
-      <article class="card c7 rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12"/><path d="M12 9S9.5 4 7 5.5 9.5 9 12 9m0 0s2.5-5 5-3.5S14.5 9 12 9"/></svg></span>
-        <h3>Recuerdos personalizados</h3>
-        <p>Bautizos, matrimonios, 15 años y baby shower. También cuadros para difuntos y matrimonios.</p>
-        <span class="precio">A tu medida</span>
-      </article>
-      <article class="card c8 rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M2.5 8.5h19M9 21h6M12 18v3"/><circle cx="5.5" cy="6.2" r=".6" fill="currentColor"/><circle cx="7.6" cy="6.2" r=".6" fill="currentColor"/></svg></span>
-        <h3>Páginas web</h3>
-        <p>Creación de páginas web para negocios o marca personal. Con tu catálogo, tus datos y botón de WhatsApp. <a class="web-link" href="/paginas-web/">Ver planes y precios</a></p>
-        <span class="precio">Servicio nuevo</span>
-      </article>
-      <article class="card c9 card-wide rv">
-        <span class="c-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 3h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 4.5H5a2.5 2.5 0 0 0 2.5 4M16.5 4.5H19a2.5 2.5 0 0 1-2.5 4"/><path d="M12 13v4M8.5 21h7l-.8-4h-5.4z"/></svg></span>
-        <div class="cw-txt">
-          <h3>Recordatorios personalizados en vidrio, bronce y acrílico</h3>
-          <p>Placas de reconocimiento, trofeos y copas grabadas para ascensos, jubilaciones, aniversarios, matrimonios y premiaciones. Grabamos el texto, la fecha, el escudo o el logo que necesites.</p>
-          <span class="precio">Varios modelos y tamaños</span>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CUADROS DE PROMOCIÓN ===== -->
-<section class="cuadros" id="cuadros">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow" style="background:#FDE7EA;color:#B3122B">Graduación 2026</span>
-      <h2 class="sec-title">Cuadros de <span class="grad-txt">promoción</span></h2>
-      <p class="sec-sub">Personalizados con la foto de tu hijo, el nombre, el aula y la foto de toda la promoción. Modelos exclusivos para <strong>nivel inicial</strong>.</p>
-    </div>
-
-    <div class="cuadros-info rv">
-      <div class="ci"><span class="ci-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m3.5 17 5-4.5 4 3.5 3-2.5 5 4"/></svg></span><div><b>Porta foto 3D</b><span>Con las fotos que tú elijas</span></div></div>
-      <div class="ci"><span class="ci-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5-2-6.5L3.5 11 10 9z"/><path d="M18.5 3.5v3M17 5h3"/></svg></span><div><b>Acabado 360°</b><span>Ultra brillo y cristal líquido</span></div></div>
-      <div class="ci"><span class="ci-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-4.5L22 9l-10 4.5z"/><path d="M6 11v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5"/><path d="M22 9v6"/></svg></span><div><b>Borla blanca real</b><span>Y charms personalizados</span></div></div>
-      <div class="ci"><span class="ci-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4.5A2.5 2.5 0 0 1 5.5 2H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5.5A2.5 2.5 0 0 0 3 21.5z"/><path d="M8 7h7"/></svg></span><div><b>Lámina educativa</b><span>De regalo con cada cuadro</span></div></div>
-    </div>
-
-    <div class="linea rv"><b>Línea Elegancia y Brillante</b><span>50.5 x 65.5 cm</span></div>
-    <div class="cgrid rv">
-      <article class="cuadro" role="button" tabindex="0" data-title="Piedra Sinterizada Rosada" data-desc="Línea Elegancia · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-piedra-sinterizada-rosada-elegancia.webp" alt="Cuadro de promoción Piedra Sinterizada Rosada — Elegancia" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Piedra Sinterizada Rosada</h3><p>Elegancia · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Piedra Sinterizada Azul" data-desc="Línea Elegancia · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-piedra-sinterizada-azul-elegancia.webp" alt="Cuadro de promoción Piedra Sinterizada Azul — Elegancia" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Piedra Sinterizada Azul</h3><p>Elegancia · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Mi Princesa KPOP" data-desc="Línea Brillante · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-mi-princesa-kpop-brillante.webp" alt="Cuadro de promoción Mi Princesa KPOP — Brillante" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Mi Princesa KPOP</h3><p>Brillante · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Mi Príncipe Roblox" data-desc="Línea Brillante · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-mi-principe-roblox-brillante.webp" alt="Cuadro de promoción Mi Príncipe Roblox — Brillante" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Mi Príncipe Roblox</h3><p>Brillante · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Bella Princesa" data-desc="Línea Brillante · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-bella-princesa-brillante.webp" alt="Cuadro de promoción Bella Princesa — Brillante" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Bella Princesa</h3><p>Brillante · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Héroe Galaxy" data-desc="Línea Brillante · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-heroe-galaxy-brillante.webp" alt="Cuadro de promoción Héroe Galaxy — Brillante" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Héroe Galaxy</h3><p>Brillante · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Lila Princesa" data-desc="Línea Brillante · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-lila-princesa-brillante.webp" alt="Cuadro de promoción Lila Princesa — Brillante" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Lila Princesa</h3><p>Brillante · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Azul Príncipe" data-desc="Línea Brillante · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-azul-principe-brillante.webp" alt="Cuadro de promoción Azul Príncipe — Brillante" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Azul Príncipe</h3><p>Brillante · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Rosado Perlado" data-desc="Línea Brillante · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-rosado-perlado-brillante.webp" alt="Cuadro de promoción Rosado Perlado — Brillante" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Rosado Perlado</h3><p>Brillante · 50.5 x 65.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Azul Acero" data-desc="Línea Brillante · 50.5 x 65.5 cm"><span class="ci-img"><img src="assets/img/cuadro-azul-acero-brillante.webp" alt="Cuadro de promoción Azul Acero — Brillante" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Azul Acero</h3><p>Brillante · 50.5 x 65.5 cm</p></span></article>
-    </div>
-
-    <div class="linea rv"><b>Súper Biomadera 3D</b><span>58.5 x 45.5 cm</span></div>
-    <div class="cgrid rv">
-      <article class="cuadro" role="button" tabindex="0" data-title="Mi Princesa KPOP" data-desc="Línea Súper Biomadera 3D · 58.5 x 45.5 cm"><span class="ci-img"><img src="assets/img/cuadro-mi-princesa-kpop-super-biomadera-3d.webp" alt="Cuadro de promoción Mi Princesa KPOP — Súper Biomadera 3D" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Mi Princesa KPOP</h3><p>Súper Biomadera 3D · 58.5 x 45.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Mi Príncipe Roblox" data-desc="Línea Súper Biomadera 3D · 58.5 x 45.5 cm"><span class="ci-img"><img src="assets/img/cuadro-mi-principe-roblox-super-biomadera-3d.webp" alt="Cuadro de promoción Mi Príncipe Roblox — Súper Biomadera 3D" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Mi Príncipe Roblox</h3><p>Súper Biomadera 3D · 58.5 x 45.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Mi Dulce Princesa" data-desc="Línea Súper Biomadera 3D · 58.5 x 45.5 cm"><span class="ci-img"><img src="assets/img/cuadro-mi-dulce-princesa-super-biomadera-3d.webp" alt="Cuadro de promoción Mi Dulce Princesa — Súper Biomadera 3D" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Mi Dulce Princesa</h3><p>Súper Biomadera 3D · 58.5 x 45.5 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Héroe Galaxy" data-desc="Línea Súper Biomadera 3D · 58.5 x 45.5 cm"><span class="ci-img"><img src="assets/img/cuadro-heroe-galaxy-super-biomadera-3d.webp" alt="Cuadro de promoción Héroe Galaxy — Súper Biomadera 3D" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Héroe Galaxy</h3><p>Súper Biomadera 3D · 58.5 x 45.5 cm</p></span></article>
-    </div>
-
-    <div class="linea rv"><b>Biomadera</b><span>33 x 45 cm</span></div>
-    <div class="cgrid rv">
-      <article class="cuadro" role="button" tabindex="0" data-title="Mi Princesa KPOP" data-desc="Línea Biomadera · 33 x 45 cm"><span class="ci-img"><img src="assets/img/cuadro-mi-princesa-kpop-biomadera.webp" alt="Cuadro de promoción Mi Princesa KPOP — Biomadera" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Mi Princesa KPOP</h3><p>Biomadera · 33 x 45 cm</p></span></article>
-      <article class="cuadro" role="button" tabindex="0" data-title="Mi Príncipe Roblox" data-desc="Línea Biomadera · 33 x 45 cm"><span class="ci-img"><img src="assets/img/cuadro-mi-principe-roblox-biomadera.webp" alt="Cuadro de promoción Mi Príncipe Roblox — Biomadera" loading="lazy" decoding="async" width="560" height="560"></span><span class="cb"><h3>Mi Príncipe Roblox</h3><p>Biomadera · 33 x 45 cm</p></span></article>
-    </div>
-
-    <div class="center rv" style="margin-top:38px">
-      <a class="btn btn-wa" href="https://wa.me/51999759353?text=Hola%2C%20quiero%20cotizar%20los%20cuadros%20de%20promoci%C3%B3n%20para%20nivel%20inicial.%20%C2%BFMe%20pueden%20enviar%20modelos%20y%20precios%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Pedir cotización para mi promoción</a>
-      <p class="sec-sub center" style="margin-top:14px;font-size:.94rem">Atendemos pedidos de colegios y aulas completas. Consulta precios por cantidad.</p>
-    </div>
-  </div>
-</section>
+<!-- ===== LA TIENDA ===== -->
+<section class="tienda" id="tienda"><div class="wrap">
+  <h2>Tres negocios en una sola tienda</h2>
+  <img class="foto" src="assets/img/fachada.webp" alt="Fachada azul y amarilla de la imprenta en Av. 28 de Julio 422, Chosica" width="1500" height="999" loading="lazy" decoding="async">
+  <ul class="negocios">
+    <li><h3>Imprenta</h3><p>Impresión y diseño para tu empresa, evento o colegio.</p><details><summary>Ver todo en imprenta</summary><ul><li>Impresiones y copias A4 y A3, a color y en blanco y negro</li><li>Tarjetas para todo tipo de invitación</li><li>Tarjetas de presentación y volantes</li><li>Cajas y bolsas kraft con tu logo</li><li>Libros, agendas y folders personalizados</li><li>Boletas, comandas y tickets</li><li>Propaganda en general</li><li>Sellos, serigrafía y diseño gráfico</li><li>Empastados, enmicados y anillados</li><li>Páginas web para negocios o marca personal</li><li>Vídeos promocionales</li></ul></details></li>
+    <li><h3>Librería</h3><p>Todo lo que piden en el colegio y en la oficina.</p><details><summary>Ver todo en librería</summary><ul><li>Útiles escolares, de escritorio y de oficina</li><li>Cuadernos, papelería y cartulinas</li><li>Sobres, folders y agendas</li><li>Libros contables</li><li>Cintas de embalaje y film</li><li>Bolsas de organza y de plástico de todos los tamaños</li><li>Tintas, tóners y accesorios</li><li>Tipeos, escaneos y búsqueda de información</li><li>Atención al por mayor para tu negocio</li></ul></details></li>
+    <li><h3>Bazar</h3><p>Regalos, recuerdos y detalles personalizados.</p><details><summary>Ver todo en bazar</summary><ul><li>Recuerdos para bautizos, matrimonios, 15 años y baby shower</li><li>Cuadros para difuntos, para matrimonios y personalizados</li><li>Rosarios, denarios y pulseras</li><li>Diplomas y llaveros de graduación</li><li>Almanaques con tu publicidad</li><li>Imágenes de santos, velas, velones y cirios</li><li>Placas, trofeos y copas grabadas en vidrio, bronce y acrílico</li></ul></details></li>
+  </ul>
+</div></section>
 
 <!-- ===== PASOS ===== -->
-<section class="pasos-sec" id="pedir">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow" style="background:rgba(255,255,255,.18);color:#fff">Fácil y rápido</span>
-      <h2 class="sec-title">Pedir es en 3 pasos</h2>
-      <p class="sec-sub">Sin complicaciones. Nos escribes, cotizamos y te lo entregamos.</p>
-    </div>
-    <div class="pasos">
-      <article class="paso rv">
-        <span class="num">1</span>
-        <h3>Escríbenos</h3>
-        <p>Mándanos tu diseño o cuéntanos tu idea por WhatsApp, o pásate por la tienda en Av. 28 de Julio 422.</p>
-      </article>
-      <article class="paso rv">
-        <span class="num">2</span>
-        <h3>Cotizamos y aprobamos</h3>
-        <p>Te damos el precio y te enviamos una muestra digital. Recién cuando la apruebas, mandamos a imprimir.</p>
-      </article>
-      <article class="paso rv">
-        <span class="num">3</span>
-        <h3>Recoge o te lo llevamos</h3>
-        <p>Pagas con Yape, Plin, transferencia o efectivo. <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.2" cy="17" r="3.2"/><circle cx="18.8" cy="17" r="3.2"/><path d="M5.2 17h4.3l4-6.2h3.4l1.9 6.2"/><path d="M12.6 6.4h3l1.6 4.4"/><path d="M9.5 10.8h4"/></svg> Delivery gratis en Chosica según el pedido.</p>
-      </article>
-    </div>
-    <div class="center rv">
-      <a class="btn btn-amarillo" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Empezar mi pedido ahora</a>
-    </div>
-  </div>
-</section>
+<section class="pasos" id="pedir"><div class="wrap">
+  <h2>Pedir es fácil</h2>
+  <ol class="continuo">
+    <li><h3>Escríbenos</h3><p>Mándanos tu diseño o cuéntanos tu idea por WhatsApp, o pásate por la tienda en Av. 28 de Julio 422.</p></li>
+    <li><h3>Aprueba la muestra</h3><p>Te damos el precio y una muestra digital. Imprimimos cuando nos dices que sí.</p></li>
+    <li><h3>Recoge o te lo llevamos</h3><p>Pagas con Yape, Plin, transferencia o efectivo. Delivery gratis en Chosica según el pedido.</p></li>
+  </ol>
+</div></section>
+
+<!-- ===== TU NEGOCIO EN INTERNET ===== -->
+<section class="web" id="tu-negocio-en-internet"><div class="wrap">
+  <div><h2>Tu negocio en internet</h2><p>Creamos páginas web para restaurantes, bodegas, tiendas, academias y todo tipo de negocio. Desde <b>S/&nbsp;247</b>, con tu .com incluido el primer año.</p>
+  <p class="acciones"><a class="btn" href="/paginas-web/">Ver planes y ejemplos</a><a class="enlace" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero mi página web</a></p></div>
+  <a class="web-foto" href="/paginas-web/ejemplos/restaurante/"><img src="/paginas-web/assets/img/portafolio/restaurante-pc.webp" alt="Ver el ejemplo de página web para un restaurante" width="1000" height="625" loading="lazy" decoding="async"></a>
+</div></section>
 
 <!-- ===== CONTACTO ===== -->
 <section class="contacto" id="contacto">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow" style="background:#FFF1DE;color:#9A4700">Contacto</span>
-      <h2 class="sec-title">Visítanos o <span class="grad-txt">escríbenos</span></h2>
-      <p class="sec-sub">Estamos en pleno centro de Chosica, en la Avenida principal 28 de Julio.</p>
-    </div>
-    <div class="cont-grid">
-      <div class="rv">
-        <div class="info-card">
-          <h3>Datos de contacto</h3>
-          <ul class="info-list">
-            <li>
-              <span class="i-ico i1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
-              <div><b>Dirección</b><p>Av. 28 de Julio 422, Chosica — Lima, Perú</p>
-                <em class="ref">Al frente de Luz del Sur, a una cuadra del parque central</em></div>
-            </li>
-            <li>
-              <span class="i-ico i2"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg></span>
-              <div><b>WhatsApp</b>
-                <a href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">999 759 353</a>
-              </div>
-            </li>
-            <li>
-              <span class="i-ico i3"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
-              <div><b>Otro celular</b>
-                <a href="tel:+51992262028">992 262 028</a>
-              </div>
-            </li>
-            <li>
-              <span class="i-ico i4"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg></span>
-              <div><b>Correo</b><a href="mailto:mayorgrafsac@gmail.com">mayorgrafsac@gmail.com</a></div>
-            </li>
-            <li>
-              <span class="i-ico i5"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-              <div><b>Horario de atención</b><p>Lunes a sábado · 8:00 a.m. – 8:00 p.m.</p>
-                <em class="ref">Domingos cerrado</em></div>
-            </li>
-          </ul>
-          <div class="pagos">
-            <b>Formas de pago</b>
-            <div class="pagos-list">
-              <span class="pago pg-yape">Yape</span>
-              <span class="pago pg-plin">Plin</span>
-              <span class="pago pg-bcp">BCP</span>
-              <span class="pago pg-bbva">BBVA</span>
-              <span class="pago pg-tunki">Tunki</span>
-              <span class="pago pg-efectivo">Efectivo</span>
-            </div>
-          </div>
-        </div>
-        <div class="mapa-embed">
-          <iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sImprenta+%22Maria+Auxiliadora%22,+Prol.+28+de+Julio,+Lurigancho-Chosica+15468,+Per%C3%BA!6i17!3m1!1ses!5m1!1ses" title="Mapa de Google con la ubicación de la Imprenta María Auxiliadora en Chosica" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <div class="mapa">
-          <span class="m-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <div>
-            <h3>Av. 28 de Julio 422</h3>
-            <p>Al frente de Luz del Sur, a una cuadra del parque central</p>
-          </div>
-          <a class="btn btn-ghost btn-sm" href="https://maps.app.goo.gl/oevsQRWjF39uYiZ79" target="_blank" rel="noopener">Abrir en Google Maps</a>
-        </div>
-      </div>
-
-      <div class="form-card rv">
-        <h3>Cotiza tu pedido</h3>
-        <p>Llena los datos y se abrirá WhatsApp con tu mensaje ya listo para enviar.</p>
-        <form id="cotiza">
-          <div class="field">
-            <label for="f-nombre">Tu nombre</label>
-            <input id="f-nombre" name="nombre" type="text" placeholder="Ej. Juan Pérez" required>
-          </div>
-          <div class="field">
-            <label for="f-servicio">¿Qué necesitas?</label>
-            <select id="f-servicio" name="servicio">
-              <option>Impresiones y copias</option>
-              <option>Invitaciones (bautizo, matrimonio, 15 años, baby shower)</option>
-              <option>Tarjetas de presentación</option>
-              <option>Página web para mi negocio o marca</option>
-              <option>Vídeo promocional (negocio, promoción o evento)</option>
-              <option>Cajas personalizadas</option>
-              <option>Bolsas de papel kraft</option>
-              <option>Diplomas y graduación</option>
-              <option>Cuadros de promoción (graduación)</option>
-              <option>Boletas, comandas o tickets</option>
-              <option>Almanaques publicitarios</option>
-              <option>Sellos / serigrafía</option>
-              <option>Empastados / anillados / enmicados</option>
-              <option>Recuerdos y souvenirs</option>
-              <option>Cuadros personalizados</option>
-              <option>Recordatorios en vidrio, bronce o acrílico</option>
-              <option>Copas o vasos grabados</option>
-              <option>Imágenes de santos, cirios o velones</option>
-              <option>Útiles de librería o bazar</option>
-              <option>Otro (lo explico abajo)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-cant">Cantidad aproximada</label>
-            <input id="f-cant" name="cantidad" type="text" placeholder="Ej. 100 cajas, 1 millar de bolsas...">
-          </div>
-          <div class="field">
-            <label for="f-msg">Detalles del pedido</label>
-            <textarea id="f-msg" name="mensaje" placeholder="Cuéntanos medidas, colores, si tienes el logo listo, para cuándo lo necesitas..."></textarea>
-          </div>
-          <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Enviar por WhatsApp</button>
-          <p class="form-nota">No se guarda ningún dato: el mensaje se abre en tu propio WhatsApp.</p>
-        </form>
-      </div>
-    </div>
+  <img src="assets/img/rodillos.webp" alt="" width="2400" height="900" loading="lazy" decoding="async">
+  <div class="wrap"><h2>Visítanos o escríbenos</h2>
+    <dl class="datos">
+      <div><dt>Dirección</dt><dd>Av. 28 de Julio 422, Chosica<br>Al frente de Luz del Sur, a una cuadra del parque central</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a sábado, 8 a.m. a 8 p.m.<br>Domingos cerrado</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">999 759 353</a></dd></div>
+      <div><dt>Otro celular</dt><dd><a href="tel:+51992262028">992 262 028</a></dd></div>
+      <div><dt>Correo</dt><dd><a href="mailto:mayorgrafsac@gmail.com">mayorgrafsac@gmail.com</a></dd></div>
+      <div><dt>Pagos</dt><dd>Yape, Plin, BCP, BBVA, Tunki y efectivo</dd></div>
+    </dl>
+    <details class="cuentas"><summary>Cuentas para transferir</summary>
+      <dl>
+        <div><dt>Titular</dt><dd>MAYOR GRAF S.A.C.</dd></div>
+        <div><dt>Cta. Cte. BCP</dt><dd>191-2163491-0-43</dd></div>
+        <div><dt>CCI</dt><dd>00219100216349104350</dd></div>
+        <div><dt>Cta. Cte. BBVA</dt><dd>0011-0345-0200665607</dd></div>
+      </dl>
+    </details>
+    <p class="acciones"><a class="btn" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Escribir por WhatsApp</a><a class="enlace" href="https://maps.app.goo.gl/oevsQRWjF39uYiZ79" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://maps.app.goo.gl/oevsQRWjF39uYiZ79" target="_blank" rel="noopener">Ver opiniones en Google</a></p>
   </div>
 </section>
+<div class="mapa-embed">
+  <iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sImprenta+%22Maria+Auxiliadora%22,+Prol.+28+de+Julio,+Lurigancho-Chosica+15468,+Per%C3%BA!6i17!3m1!1ses!5m1!1ses" title="Mapa de Google con la ubicación de la Imprenta María Auxiliadora en Chosica" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div>
 </main>
 
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <div class="f-brand">
-          <img src="assets/img/logo.webp" alt="" width="56" height="56" loading="lazy">
-          <span>
-            <span class="b1" style="display:block">Imprenta "María Auxiliadora"</span>
-            <span class="b2">Imprenta · Librería · Bazar</span>
-          </span>
-        </div>
-        <p>Más de 50 años imprimiendo, surtiendo y personalizando en Chosica. Atendemos al por mayor y menor con la calidad de siempre.</p>
-      </div>
-      <div>
-        <h2>Secciones</h2>
-        <ul>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#promociones">Promociones</a></li>
-          <li><a href="#productos">Productos</a></li>
-          <li><a href="#cuadros">Cuadros de promoción</a></li>
-          <li><a href="/paginas-web/">Páginas web</a></li>
-          <li><a href="#pedir">Cómo pedir</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contáctanos</h2>
-        <ul>
-          <li><a href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">WhatsApp 999 759 353</a></li>
-          <li><a href="tel:+51992262028">992 262 028</a></li>
-          <li><a href="mailto:mayorgrafsac@gmail.com">mayorgrafsac@gmail.com</a></li>
-          <li><a href="https://www.facebook.com/imprentamariaauxiliadora/" target="_blank" rel="noopener">Facebook Imprenta María Auxiliadora</a></li>
-          <li><a href="https://www.instagram.com/imprentamariaauxiliadora/" target="_blank" rel="noopener">Instagram @imprentamariaauxiliadora</a></li>
-          <li><a href="https://www.tiktok.com/@imprentamariaaux.peru" target="_blank" rel="noopener">TikTok @imprentamariaaux.peru</a></li>
-          <li><a href="https://maps.app.goo.gl/oevsQRWjF39uYiZ79" target="_blank" rel="noopener">Av. 28 de Julio 422, Chosica</a></li>
-          <li>Lunes a sábado · 8 a.m. – 8 p.m.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="f-bottom">
-      <p><b>MAYOR GRAF S.A.C.</b> — RUC 20554569847 · Imprenta autorizada por SUNAT</p>
-      <p style="margin-top:6px">© <span id="year">2026</span> Imprenta "María Auxiliadora". Todos los derechos reservados.</p>
-    </div>
-  </div>
-</footer>
+<!-- ===== PIE ===== -->
+<footer class="pie"><div class="wrap">
+  <p class="pie-lema">Más de 50 años imprimiendo, surtiendo y personalizando en Chosica.</p>
+  <ul class="pie-nav">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#calendarios-2027" data-pie-campana>Calendarios 2027</a></li>
+    <li><a href="/paginas-web/">Páginas web</a></li>
+    <li><a href="#pedir">Cómo pedir</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <ul class="redes">
+    <li><a href="https://www.facebook.com/imprentamariaauxiliadora/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://www.instagram.com/imprentamariaauxiliadora/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@imprentamariaaux.peru" target="_blank" rel="noopener">TikTok</a></li>
+  </ul>
+  <p class="f-bottom"><b>MAYOR GRAF S.A.C.</b> RUC 20554569847. Imprenta autorizada por SUNAT. © <span id="year">2026</span> Imprenta María Auxiliadora.</p>
+</div></footer>
 
-<!-- ===== FAB ===== -->
-<div class="cat-float" id="catFloat" hidden>
-  <button class="cat-float-open" type="button" data-catalogo aria-haspopup="dialog" aria-label="Catálogo 2027: ábrelo"><img src="assets/catalogo/pagina-01-mini.webp" alt="" width="220" height="256" decoding="async"><span class="cat-float-tag" aria-hidden="true">Catálogo 2027</span></button>
-  <button class="cat-float-x" id="catFloatX" type="button" aria-label="Ocultar catálogo"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-</div>
-<a class="fab" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg></a>
+<!-- ===== WHATSAPP SIEMPRE A MANO ===== -->
+<a class="fab" id="fab" href="https://wa.me/51999759353?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> <span>Cotizar</span></a>
 
-<!-- ===== LIGHTBOX ===== -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vista ampliada de la promoción">
-  <button class="lb-close" id="lbClose" aria-label="Cerrar">&times;</button>
-  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
-  <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
-  <div class="lb-inner">
-    <div class="lb-pic"><img id="lbImg" alt=""></div>
-    <p class="lb-hint">Desliza a los lados para ver todo el anuncio</p>
-    <h3 id="lbTitle"></h3>
-    <p id="lbDesc"></p>
-    <a class="btn btn-wa" id="lbWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg> Pedir esto por WhatsApp</a>
-  </div>
-</div>
-
-<!-- ===== GALERÍA DE CATEGORÍA ===== -->
+<!-- ===== GALERÍA ===== -->
 <!-- Plans shown first inside the "Creación de páginas web" gallery (prices must match paginas-web/index.html; a test checks it) -->
 <template id="galPlanes">
   <div class="gal-group gal-planes">
@@ -940,17 +298,24 @@
     </div>
   </div>
 </template>
-
-<!-- "web" campaign: what replaces the almanac pieces when data-campana="web" (see js/main.js) -->
-<template data-camp-for=".camp-strip"><button class="camp-strip-btn" type="button" data-catalogo="web" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span><b>Nuevo:</b> Catálogo de páginas web</span><span class="camp-strip-go"><span class="camp-strip-more">Míralo aquí</span> <span aria-hidden="true">→</span></span></button></template>
-<template data-camp-for="#catFloat"><button class="cat-float-open" type="button" data-catalogo="web" aria-haspopup="dialog" aria-label="Catálogo web: ábrelo"><img src="assets/catalogo-web/pagina-01-mini.webp" alt="" width="220" height="256" decoding="async"><span class="cat-float-tag" aria-hidden="true">Catálogo web</span></button>
-  <button class="cat-float-x" id="catFloatX" type="button" aria-label="Ocultar catálogo"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></template>
-<template data-camp-for=".teaser"><span>Nuevo: tu negocio en internet</span> <span aria-hidden="true">→</span></template>
+<!-- What every graduation frame includes, shown before the 16 models -->
+<template id="galCuadros">
+  <div class="gal-group gal-cuadros">
+    <h3>Graduación 2027</h3>
+    <p>Con la foto de tu hijo, el nombre, el aula y la foto de toda la promoción. Modelos exclusivos para nivel inicial. Atendemos pedidos de colegios y aulas completas.</p>
+    <ul>
+      <li><b>Porta foto 3D</b> con las fotos que tú elijas</li>
+      <li><b>Acabado 360°</b> con ultra brillo y cristal líquido</li>
+      <li><b>Borla blanca real</b> y charms personalizados</li>
+      <li><b>Lámina educativa</b> de regalo con cada cuadro</li>
+    </ul>
+  </div>
+</template>
+<!-- "web" campaign: what replaces the calendars band when data-campana="web" (see js/main.js) -->
 <template data-camp-for=".catband">
   <div class="wrap catband-in">
-    <div class="catband-txt rv">
-      <span class="eyebrow catband-badge">Nuevo servicio</span>
-      <h2 class="sec-title" id="catbandTitle">Catálogo de <span class="catband-year">páginas web</span></h2>
+    <div class="catband-txt">
+      <h2 id="catbandTitle">Catálogo de <span class="catband-year">páginas web</span></h2>
       <p class="catband-lead">Hojéalo como si lo tuvieras en la mano: mira cada plan y elige el que va con tu negocio.</p>
       <ul class="catband-facts">
         <li><b>4</b><span>planes</span></li>
@@ -958,11 +323,11 @@
         <li><b>1 año</b><span>incluido</span></li>
       </ul>
       <div class="catband-actions">
-        <button class="btn btn-cat btn-big" type="button" data-catalogo="web" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Mira el catálogo</button>
+        <button class="btn btn-cat" type="button" data-catalogo="web" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Mira el catálogo</button>
         <a class="catband-link" href="/paginas-web/">o ve los planes y ejemplos →</a>
       </div>
     </div>
-    <button class="catband-book rv" type="button" data-catalogo="web" aria-haspopup="dialog" aria-label="Ábreme: catálogo de páginas web">
+    <button class="catband-book" type="button" data-catalogo="web" aria-haspopup="dialog" aria-label="Ábreme: catálogo de páginas web">
       <span class="cb-page cb-p1"><img src="assets/catalogo-web/pagina-03-mini.webp" alt="" width="220" height="256" loading="lazy" decoding="async"></span>
       <span class="cb-page cb-p2"><img src="assets/catalogo-web/pagina-11-mini.webp" alt="" width="220" height="256" loading="lazy" decoding="async"></span>
       <span class="cb-cover"><img src="assets/catalogo-web/portada.webp" alt="" width="460" height="537" loading="lazy" decoding="async"></span>
@@ -970,6 +335,7 @@
     </button>
   </div>
 </template>
+<template data-camp-for="[data-pie-campana]">Catálogo de páginas web</template>
 
 <div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="galTitle" hidden>
   <div class="gal-panel">
