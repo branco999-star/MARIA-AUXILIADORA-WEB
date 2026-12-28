@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   var WA = 'https://wa.me/51999759353?text=';
+  // The web discount is for printing only: these galleries, and the form options marked data-dscto
+  var DSCTO = ['cajas-con-tu-logo', 'invitaciones', 'bolsas-kraft', 'sellos', 'tarjetas-y-volantes', 'impresiones-y-copias', 'corte-y-anillado', 'empastados', 'enmicados', 'almanaques', 'calendarios-imantados', 'serigrafia', 'diagramacion'];
 
   /* Año */
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -135,6 +137,7 @@
       galTitle = document.getElementById('galTitle'),
       galBody = document.getElementById('galBody'),
       galWa = document.getElementById('galWa'),
+      gvWa = document.getElementById('gvWa'),
       galView = document.getElementById('galView'),
       galMedia = document.getElementById('galMedia'),
       galCaption = document.getElementById('galCaption'),
@@ -156,7 +159,7 @@
   function renderGaleria(cat){
     galBody.textContent = '';
     // Some services show a <template> of the page before the photos: the web plans, or what a graduation frame includes
-    var intro = { 'creacion-de-paginas-web': 'galPlanes', 'cuadros-de-promocion': 'galCuadros' }[cat.id];
+    var intro = { 'creacion-de-paginas-web': 'galPlanes', 'cuadros-de-promocion': 'galCuadros' }[cat.id.split(' ')[0]];
     if (intro) galBody.appendChild(document.getElementById(intro).content.cloneNode(true));
     var groups = [];
     cat.items.forEach(function(it, i){
@@ -180,10 +183,13 @@
       galBody.appendChild(sec);
     });
   }
+  function galDscto(id){
+    return id.split(' ').every(function(x){ return DSCTO.indexOf(x) >= 0; }) ? ' con el 10 % de descuento por pedir desde la web.' : '.';
+  }
   function openGaleria(id, opener){
     galOpener = opener;
     galTitle.textContent = opener.dataset.title;
-    galWa.href = WA + encodeURIComponent('Hola, vi en la página web la galería de "' + galTitle.textContent + '" y quisiera cotizar.');
+    galWa.href = WA + encodeURIComponent('Hola, vi en la página web la galería de "' + galTitle.textContent + '" y quisiera cotizar' + galDscto(id));
     galBody.textContent = 'Cargando…';
     gal.hidden = false;
     openLayer(closeGaleria);
@@ -193,7 +199,9 @@
       // "a b" opens both galleries as one
       var ids = id.split(' ');
       var found = ids.map(function(x){ return data.filter(function(c){ return c.id === x; })[0]; }).filter(Boolean);
-      galCat = { id: id, items: found.reduce(function(all, c){ return all.concat(c.items); }, []) };
+      // Joint galleries may share photos: each one is shown once
+      var items = found.reduce(function(all, c){ return all.concat(c.items); }, []);
+      galCat = { id: id, items: items.filter(function(it, i){ return items.findIndex(function(x){ return x.src === it.src; }) === i; }) };
       renderGaleria(galCat);
     }).catch(function(){ galBody.textContent = 'No se pudo cargar la galería. Inténtalo de nuevo.'; });
   }
@@ -213,6 +221,8 @@
       : el('img', { src: it.src, alt: it.alt, width: it.w, height: it.h });
     galMedia.appendChild(m);
     galCaption.textContent = it.alt + ' · ' + (galIdx + 1) + ' de ' + items.length;
+    // The message says which photo it is, so the shop can find it in the same gallery
+    gvWa.href = WA + encodeURIComponent('Hola, vi en la página web "' + it.alt + '" (' + galTitle.textContent + ', ' + (it.type === 'video' ? 'vídeo' : 'foto') + ' ' + (galIdx + 1) + ' de ' + items.length + ') y quisiera cotizar algo así' + galDscto(galCat.id));
     // After a swipe the new photo slides in from the side the finger moved away from
     if (dir && !reduceMotion && m.animate){
       m.animate([{ transform: 'translateX(' + (dir * 60) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'ease-out' });
@@ -687,6 +697,7 @@
   document.getElementById('cotiza').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, n = f.cantidad.value.trim();
-    window.open(WA + encodeURIComponent('Hola, vi su página web y quiero cotizar: ' + f.producto.value + (n ? '. Cantidad: ' + n : '') + '. Quisiera el 10 % de descuento por pedir desde la web.'), '_blank', 'noopener');
+    window.open(WA + encodeURIComponent('Hola, vi su página web y quiero cotizar: ' + f.producto.value + (n ? '. Cantidad: ' + n : '') +
+      (f.producto.selectedOptions[0].hasAttribute('data-dscto') ? '. Quisiera el 10 % de descuento por pedir desde la web.' : '.')), '_blank', 'noopener');
   });
 })();

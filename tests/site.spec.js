@@ -150,7 +150,7 @@ test("footer states more than 50 years in business", async ({ page }) => {
 test("quote form opens WhatsApp with the filled-in message, with or without an amount", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("form")).toHaveCount(1);
-  await expect(page.locator(".cotizador")).toContainText(/10\s% de descuento/);
+  await expect(page.locator(".cotizador")).toContainText(/10\s% de descuento en productos de imprenta/);
   await page.evaluate(() => { window.__opened = []; window.open = u => { window.__opened.push(u); return null; }; });
   // Nothing is chosen beforehand, and without a product nothing is sent
   await expect(page.locator("#f-servicio")).toHaveValue("");
@@ -188,7 +188,7 @@ test("images have alt, size attributes, WebP and lazy loading below the fold", a
   const imgs = await page.$$eval("header img, main img, footer img", els => els.map(i => ({
     src: i.getAttribute("src"), alt: i.getAttribute("alt"), w: i.getAttribute("width"), h: i.getAttribute("height"), lazy: i.getAttribute("loading"),
   })));
-  expect(imgs.length).toBe(47);
+  expect(imgs.length).toBe(50);
   for (const i of imgs) {
     expect(i.alt, i.src).not.toBeNull();
     expect(i.w && i.h, i.src).toBeTruthy();
@@ -198,14 +198,17 @@ test("images have alt, size attributes, WebP and lazy loading below the fold", a
   expect(eager).toEqual(["assets/img/logo.webp", "assets/img/portada-prensa.webp"]);
 });
 
-test("initial page weight is under 1.5 MB", async ({ page }) => {
+test("initial page weight is under 1.5 MB, not counting videos", async ({ page }) => {
   let bytes = 0;
   page.on("response", async r => {
+    // The press video starts after the page has loaded and has its own limit below
+    if (/\.mp4$/.test(r.url())) return;
     try { bytes += (await r.body()).length; } catch { /* redirects have no body */ }
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/", { waitUntil: "networkidle" });
   expect(bytes).toBeLessThan(1.5 * 1024 * 1024);
+  for (const [file, mb] of [["portada-prensa.mp4", 1.1], ["portada-prensa-movil.mp4", 0.6]]) expect((await (await page.request.get("/assets/video/" + file)).body()).length, file).toBeLessThan(mb * 1024 * 1024);
 });
 
 test("touch targets are at least 44x44 px on mobile", async ({ page }) => {
@@ -318,9 +321,9 @@ test.describe("category galleries", () => {
     "placas-de-reconocimiento", "copas-personalizadas", "imagenes-de-santos", "sobres-y-folders", "agendas", "libros-contables",
     "cintas-de-embalaje-y-film", "escaneos", "tipeos", "creacion-de-paginas-web", "videos-promocionales", "diplomas"];
 
-  test("a single products section: the 8 most requested on sight and the 31 services behind one button", async ({ page }) => {
+  test("a single products section: the 11 most requested on sight and the 31 services behind one button", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".rejilla li")).toHaveCount(8);
+    await expect(page.locator(".rejilla li")).toHaveCount(11);
     const list = page.locator("#servicios"), more = page.locator("#verTodos");
     await expect(list).toBeHidden();
     await expect(more).toHaveText("Ver los 31 servicios");
@@ -346,7 +349,7 @@ test.describe("category galleries", () => {
     for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
       await page.setViewportSize(viewport);
       await page.goto("/");
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 11; i++) {
         const li = page.locator(".rejilla li").nth(i);
         const title = await li.locator("button").textContent();
         await li.scrollIntoViewIfNeeded();
@@ -735,10 +738,119 @@ test.describe("catalog page-turn sound", () => {
   });
 });
 
+test.describe("what sells, in plain sight", () => {
+  test("the front page shows the discount, what the shop is for and why to trust it, clear of the press", async ({ page }) => {
+    for (const viewport of [{ width: 360, height: 740 }, MOBILE, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      const hero = page.locator(".hero");
+      await expect(hero.locator(".dscto")).toHaveText(/^10\s% de descuento en imprenta por la web$/);
+      await expect(hero.locator(".dscto")).toBeInViewport({ ratio: 1 });
+      await expect(hero.locator(".lead")).toContainText("Imprenta, librería y bazar en Chosica");
+      await expect(hero.locator(".confianza li")).toHaveText(["Delivery gratis en Chosica", "Yape y Plin", "Autorizada por SUNAT"]);
+      await expect(hero.locator(".confianza")).toBeInViewport({ ratio: 1 });
+      expect(decodeURIComponent(await hero.locator("a.btn").getAttribute("href"))).toContain("10 % de descuento en productos de imprenta");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test("mugs, flyers and promo videos show their price", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".rejilla .precio")).toHaveText([/^Desde S\/\s4\.80$/, /^1,000 volantes de 1\/4 de hoja: S\/\s100$/, /^Desde S\/\s60$/]);
+  });
+
+  test("graduation has its own card: frames and diplomas together, without repeated photos", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Cuadros y diplomas de graduación" }).click();
+    await expect(page.locator("#galBody")).toContainText("Graduación 2027");
+    const data = await (await page.request.get("/assets/galeria/galeria.json")).json();
+    const unique = new Set(data.filter(c => ["cuadros-de-promocion", "diplomas"].includes(c.id)).flatMap(c => c.items.map(i => i.src)));
+    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(unique.size);
+  });
+
+  test("the web discount is asked for in printing only, never for web pages, videos, mugs or gifts", async ({ page }) => {
+    await page.goto("/");
+    // Galleries
+    const wa = async title => {
+      await page.locator(`.rejilla [data-title="${title}"]`).click();
+      const text = decodeURIComponent(await page.locator("#galWa").getAttribute("href"));
+      await page.keyboard.press("Escape");
+      await expect(page.locator("#gal")).toBeHidden();
+      return text;
+    };
+    for (const t of ["Cajas con tu logo", "Invitaciones", "Tarjetas y volantes", "Anillados y empastados"]) expect(await wa(t), t).toContain("10 %");
+    for (const t of ["Tazas personalizadas", "Copas y placas", "Vídeos promocionales", "Cuadros y diplomas de graduación"]) expect(await wa(t), t).toMatch(/quisiera cotizar\.$/);
+    // Form
+    await page.evaluate(() => { window.asked = []; window.open = u => { window.asked.push(decodeURIComponent(u)); return null; }; });
+    for (const o of ["Página web para mi negocio", "Vídeo promocional", "Útiles de librería o bazar", "Otra cosa", "Sellos"]) {
+      await page.locator("#f-servicio").selectOption(o);
+      await page.locator(".cotizador button[type=submit]").click();
+    }
+    const asked = await page.evaluate(() => window.asked);
+    expect(asked.map(x => x.includes("10 %"))).toEqual([false, false, false, false, true]);
+  });
+
+  test("a big WhatsApp button is always in sight in the gallery, and asks for the photo being viewed", async ({ page }) => {
+    for (const viewport of [{ width: 360, height: 640 }, MOBILE, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(viewport);
+      for (const [title, photos] of [["Bolsas kraft", 6], ["Invitaciones", 0], ["Tazas personalizadas", 2]]) {
+        await page.goto("/");
+        await page.locator(`.rejilla [data-title="${title}"]`).click();
+        const all = page.locator("#galWa");
+        await expect(all).toHaveText("Pedir por WhatsApp");
+        await expect(page.locator("#galBody .gal-thumb").first()).toBeVisible();
+        await expect(all).toBeInViewport({ ratio: 1 });
+        await page.locator("#galBody .gal-thumb").last().scrollIntoViewIfNeeded();
+        await expect(all).toBeInViewport({ ratio: 1 });
+        await page.locator("#galBody .gal-thumb").first().click();
+        const one = page.locator("#gvWa");
+        await expect(one).toHaveText("Pedir esto por WhatsApp");
+        await page.waitForFunction(() => document.querySelector("#galMedia img")?.complete);
+        // Every photo leaves room for the button, whatever its shape
+        for (let i = 0; i < Math.min(photos || 3, 6); i++) {
+          await expect(one).toBeInViewport({ ratio: 1 });
+          const [href, caption] = [decodeURIComponent(await one.getAttribute("href")), await page.locator("#galCaption").textContent()];
+          expect(href).toContain("wa.me/" + WA_NUMBER);
+          expect(href).toContain('"' + caption.split(" · ")[0] + '"');
+          expect(href).toContain(" " + caption.split(" · ").pop() + ")");
+          await page.keyboard.press("ArrowRight");
+        }
+      }
+    }
+  });
+
+  test("asking from a gallery mentions the web discount", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Sellos", exact: true }).first().click();
+    expect(decodeURIComponent(await page.locator("#galWa").getAttribute("href"))).toContain('la galería de "Sellos" y quisiera cotizar con el 10 % de descuento por pedir desde la web.');
+  });
+
+  test("visits are counted on the published site only", async ({ page }) => {
+    const asked = [];
+    page.on("request", r => { if (/_vercel\/insights/.test(r.url())) asked.push(r.url()); });
+    for (const path of ["/", "/paginas-web/"]) {
+      await page.goto(path, { waitUntil: "load" });
+      await expect(page.locator('script[src$="js/visitas.js"]')).toHaveCount(1);
+    }
+    expect(asked).toEqual([]);
+    // Same page served under the real address, without leaving this computer
+    await page.route("https://www.imprentamariaauxiliadora.com/**", async route => {
+      const path = new URL(route.request().url()).pathname;
+      if (path.startsWith("/_vercel/")) return route.fulfill({ contentType: "text/javascript", body: "" });
+      // Only what this check needs: loading everything would leave downloads half done when it ends
+      if (path !== "/" && path !== "/js/visitas.js") return route.abort();
+      const r = await page.request.get("http://localhost:3000" + path);
+      return route.fulfill({ contentType: r.headers()["content-type"], body: await r.body() });
+    });
+    await page.goto("https://www.imprentamariaauxiliadora.com/");
+    await expect.poll(() => asked).toEqual(["https://www.imprentamariaauxiliadora.com/_vercel/insights/script.js"]);
+  });
+});
+
 test.describe("the press on the front page", () => {
   test("the headline, the press and its video work, and the button pauses it", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("h1")).toHaveText("Impreso con orgullo en Chosica");
+    await expect(page.locator("h1")).toHaveText("Todo para tu negocio, oficina y colegio");
     const pause = page.locator("#heroPause"), video = page.locator(".escena video");
     await expect(pause).toBeVisible({ timeout: 15000 });
     await expect(video).toHaveAttribute("src", "assets/video/portada-prensa.mp4");
@@ -795,7 +907,7 @@ test.describe("easy to use on a phone", () => {
     await page.goto("/");
     expect(await page.$$eval("main > section", ss => ss.map(s => s.id || s.classList[0]))).toEqual(
       ["inicio", "productos", "vale", "calendarios-2027", "logo", "tienda", "pedir", "tu-negocio-en-internet", "contacto"]);
-    await expect(page.locator(".rejilla .ver")).toHaveText(Array(8).fill("Ver fotos"));
+    await expect(page.locator(".rejilla .ver")).toHaveText([...Array(9).fill("Ver fotos"), "Ver vídeos", "Ver fotos"]);
     const link = page.locator(".hero").getByRole("link", { name: "Ver productos" });
     await expect(link).toBeInViewport();
     await link.click();
@@ -1130,10 +1242,11 @@ test.describe("ad blockers must not hide our own content", () => {
 
 test.describe("prices on request", () => {
   for (const path of ["/", "/?campana=web", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/", "/assets/catalogo-web/datos.json"]) {
-    test("only the web plans from S/ 247, the promotion totals and the mugs from S/ 4.80 are public on " + path, async ({ page }) => {
+    test("only the approved prices are public on " + path, async ({ page }) => {
       await page.goto(path);
       const found = await page.evaluate(() => (document.documentElement.outerHTML.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").match(/S\/ ?[0-9]+(?:,[0-9]{3})*(?:\.[0-9]{2})?/g) || []).map(x => x.replace(/[^0-9,.]/g, "")));
-      expect([...new Set(found)].filter(x => !["247", "337", "1,037", "1,647", "4.80"].includes(x))).toEqual([]);
+      // Web plans from 247, promotion totals, mugs from 4.80, 1,000 flyers for 100 and promo videos from 60
+      expect([...new Set(found)].filter(x => !["247", "337", "1,037", "1,647", "4.80", "100", "60"].includes(x))).toEqual([]);
     });
   }
 
