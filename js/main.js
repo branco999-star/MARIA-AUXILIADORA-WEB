@@ -289,7 +289,7 @@
           ['Negocio', 8, 'Negocio'], ['Premium', 10, 'Premium'], ['Más ejemplos', 12], ['Promoción web + impresos', 14, 'Promoción'], ['Cómo trabajamos', 15], ['Contacto', 16]
         ],
         // Example site shown on each page, and what the green button asks for
-        demos: { 5: ['Kuyay', 'restaurante'], 7: ['Buril', 'grabados'], 9: ['Confeti', 'regalos'], 11: ['Volpizza', 'pizzeria'], 12: ['Nébula', 'peluqueria'], 13: ['Bodas', 'bodas'] },
+        demos: { 5: ['Kuyay', 'restaurante'], 7: ['Buril', 'grabados'], 9: ['Confeti', 'regalos'], 11: ['nuestra web', ''], 12: ['Nébula', 'peluqueria'], 13: ['Bodas', 'bodas'] },
         ask: { 'Mini web': 'la Mini web', 'Emprendedor': 'el plan Emprendedor', 'Negocio': 'el plan Negocio', 'Premium': 'el plan Premium', 'Promoción web + impresos': 'la promoción web + impresos' }
       }
     };
@@ -374,7 +374,7 @@
       demos.textContent = '';
       p.forEach(function(n){
         var d = n && CAT.demos[n];
-        if (d) demos.appendChild(el('a', { 'class': 'btn', href: '/paginas-web/ejemplos/' + d[1] + '/' }, 'Abrir ' + d[0]));
+        if (d) demos.appendChild(el('a', { 'class': 'btn', href: d[1] ? '/paginas-web/ejemplos/' + d[1] + '/' : '/' }, 'Abrir ' + d[0]));
       });
       var on = null;
       Array.prototype.forEach.call(catJumps.children, function(b){

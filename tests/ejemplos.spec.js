@@ -65,7 +65,8 @@ for (const { slug, title } of DEMOS) {
     });
   });
 
-  test(`the plans page shows the ${slug} card with captures and a link to the demo`, async ({ page }) => {
+  // The pizzeria has no card until its site is finished
+  if (slug !== "pizzeria") test(`the plans page shows the ${slug} card with captures and a link to the demo`, async ({ page }) => {
     await page.goto("/paginas-web/");
     const card = page.locator(`#ejemplo-${slug}`);
     await card.locator("img").scrollIntoViewIfNeeded();

@@ -5,6 +5,10 @@
 [data-theme="dark"] .h-pl :focus-visible{box-shadow:0 0 0 3px var(--marino)}
 .cab-p .wrap{display:flex;align-items:center;gap:22px;min-height:76px}
 .cab-p .marca img{width:52px}
+.rayitas,.solo-cel{display:none!important}
+.rayitas{place-items:center;width:48px;height:48px;flex:none;margin-right:-6px;border-radius:8px;color:#fff}
+.rayitas:hover{background:rgba(255,255,255,.16)}.rayitas:active{transform:scale(.96)}
+.rayitas .m-cerrar,.rayitas[aria-expanded=true] .m-abrir{display:none}.rayitas[aria-expanded=true] .m-cerrar{display:block}
 .cab-p nav{margin-left:auto}.cab-p nav a{display:inline-flex;align-items:center;min-height:44px}[data-promo][hidden]{display:none!important}.cab-p nav a:active,.libro:active{opacity:.75}
 .cab-p nav{display:flex;gap:26px;font-weight:600}
 .cab-p nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--amarillo);text-decoration-thickness:2px}
@@ -51,6 +55,7 @@
 .ej-foto{position:relative;display:block;border-radius:10px;overflow:hidden;background:var(--mesa);box-shadow:var(--sombra)}
 .ej-foto img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .ej:nth-child(-n+2) .ej-foto img{height:430px;aspect-ratio:auto}
+#ejemplo-peluqueria .ej-foto img{object-position:0 0}
 /* Trims the white strip under the video in the capture */
 #ejemplo-bodas .ej-foto img{scale:1.07;transform-origin:50% 0}
 .ej-foto:hover img{transform:scale(1.03)}
@@ -146,10 +151,14 @@
 .libro img{width:42px;border-radius:3px;transform:rotate(-5deg);box-shadow:0 5px 12px rgba(0,0,0,.35)}
 
 .www{padding:10px 18px;border-radius:99px;background:#fff;color:#4E5874;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px rgba(90,62,0,.2)}.www b{color:var(--azul)}
-.pl .libro{color:var(--tinta)}
+.pl .libro{color:var(--tinta);margin-top:16px}
 @media (max-width:1240px){.calle{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-inline:30px}.calle::after{display:none}.h-pl{border-bottom:26px solid #C9CFDD}.tiendita{flex:0 0 168px;scroll-snap-align:center;margin-bottom:0}}
 @media (max-width:900px){
-  .cab-p nav{display:none}.cab-p .wrap{min-height:68px}.cab-p .marca img{width:46px}
+  .rayitas{display:grid!important}
+  .cab-p .menu-p{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;max-height:calc(100dvh - 68px);overflow:auto;padding:8px 20px 18px;background:var(--carta);color:var(--tinta);box-shadow:0 24px 40px rgba(3,10,50,.35)}
+  .cab-p .menu-p.abierto{display:flex}
+  .cab-p .menu-p a{display:flex!important;min-height:54px;font-size:1.12rem;border-bottom:1px solid var(--linea)}.cab-p .menu-p a:last-child{border:0}.cab-p .menu-p a[hidden]{display:none!important}
+  .cab-p .wrap{min-height:68px;gap:8px}.cab-p .marca img{width:46px}
   .sec{padding-block:64px}.sec-tit{margin-bottom:26px}
   .h-top{grid-template-columns:1fr;padding-block:26px 30px}
   .h-pl h1{font-size:clamp(3.3rem,17.4vw,7rem)}

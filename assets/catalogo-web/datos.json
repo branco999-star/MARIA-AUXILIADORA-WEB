@@ -70,11 +70,6 @@
  ],
  "examples": [
   {
-   "id": "pizzeria",
-   "name": "Volpizza",
-   "desc": "Pizzería. La pizza se prepara en 3D mientras bajas por la página, y el cliente arma su pedido."
-  },
-  {
    "id": "bodas",
    "name": "María Auxiliadora Bodas",
    "desc": "Bodas y eventos. Portada en vídeo, catálogo con precios y una etiqueta que los novios prueban con sus nombres."
@@ -98,6 +93,11 @@
    "id": "restaurante",
    "name": "Kuyay",
    "desc": "Restaurante. El menú del día con la foto de cada plato, las bebidas y la reserva por WhatsApp."
+  },
+  {
+   "id": "premium",
+   "name": "Nuestra web",
+   "desc": "Imprenta y librería. Portada animada, galerías con fotos y vídeos, y catálogo tipo libro."
   },
   {
    "id": "imprenta",

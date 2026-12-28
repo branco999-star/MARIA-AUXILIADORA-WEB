@@ -40,13 +40,16 @@
 <header class="cab-p">
   <div class="wrap">
     <a class="marca back" href="/"><img src="/assets/img/logo.webp" alt="" width="60" height="60"><span><b>María Auxiliadora</b><small><span aria-hidden="true">←</span> Volver al inicio</small></span></a>
-    <nav aria-label="Secciones">
+    <nav class="menu-p" id="menu" aria-label="Secciones">
       <a href="#ejemplos">Ejemplos</a>
       <a href="#planes">Planes</a>
       <a class="nav-hot" data-promo href="#paquetes">Promoción</a>
       <a href="#preguntas">Preguntas</a>
+      <a class="solo-cel" href="/#catalogo-web">Catálogo</a>
+      <a class="solo-cel" href="/">Volver al inicio</a>
     </nav>
     <a class="btn btn-verde btn-sm" aria-label="Escríbenos por WhatsApp" href="https://wa.me/51999759353?text=Hola%2C%20vi%20los%20planes%20de%20p%C3%A1ginas%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg> <span>WhatsApp</span></a>
+    <button class="rayitas" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="m-abrir" d="M4 6.5h16M4 12h16M4 17.500h16"/><path class="m-cerrar" d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </header>
 
@@ -62,13 +65,12 @@
       </div>
     </div>
     <div class="calle" tabindex="0" role="group" aria-label="Ejemplos de páginas web">
-      <a class="tiendita" style="--i:0;--a:#C4161C;--b:#FFF6E0;--s:#8E0F14" href="/paginas-web/ejemplos/pizzeria/"><span class="toldo"></span><span class="letrero">TU PIZZERÍA</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/pizzeria-movil.webp" alt="Web de ejemplo Volpizza, vista en un celular" width="360" height="779"></span></a>
-      <a class="tiendita" style="--i:1;--a:#F0AE12;--b:#5B1E8C;--s:#1C1B17" href="/paginas-web/ejemplos/restaurante/"><span class="toldo"></span><span class="letrero">TU RESTAURANTE</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/restaurante-movil.webp" alt="Web de ejemplo Kuyay, vista en un celular" width="360" height="779"></span></a>
-      <a class="tiendita" style="--i:2;--a:#5C6B3C;--b:#F4EFE2;--s:#39431F" href="/paginas-web/ejemplos/bodas/"><span class="toldo"></span><span class="letrero">TUS EVENTOS</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/bodas-movil.webp" alt="Web de ejemplo María Auxiliadora Bodas, vista en un celular" width="360" height="779"></span></a>
-      <a class="tiendita" style="--i:3;--a:#8A3FD1;--b:#F0DDFB;--s:#2A0F3D" href="/paginas-web/ejemplos/peluqueria/"><span class="toldo"></span><span class="letrero">TU PELUQUERÍA</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/peluqueria-movil.webp" alt="Web de ejemplo Nébula, vista en un celular" width="360" height="779"></span></a>
-      <a class="tiendita" style="--i:4;--a:#0E7168;--b:#FFB52E;--s:#0A4A45" href="/paginas-web/ejemplos/regalos/"><span class="toldo"></span><span class="letrero">TU BAZAR</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/regalos-movil.webp" alt="Web de ejemplo Confeti, vista en un celular" width="360" height="779"></span></a>
-      <a class="tiendita" style="--i:5;--a:#E0954F;--b:#2A2D33;--s:#15171B" href="/paginas-web/ejemplos/grabados/"><span class="toldo"></span><span class="letrero">TU TALLER</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/grabados-movil.webp" alt="Web de ejemplo Buril, vista en un celular" width="360" height="779"></span></a>
-      <a class="tiendita tuya" style="--i:6;--a:#FFC72C;--b:#fff;--s:#E0102B" href="https://wa.me/51999759353?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener"><span class="toldo"></span><span class="letrero">¿Y EL TUYO?</span><span class="vitrina"><svg width="44" height="44" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Cuéntanos qué vendes</span></span></a>
+      <a class="tiendita" style="--i:0;--a:#F0AE12;--b:#5B1E8C;--s:#1C1B17" href="/paginas-web/ejemplos/restaurante/"><span class="toldo"></span><span class="letrero">TU RESTAURANTE</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/restaurante-movil.webp" alt="Web de ejemplo Kuyay, vista en un celular" width="360" height="779"></span></a>
+      <a class="tiendita" style="--i:1;--a:#5C6B3C;--b:#F4EFE2;--s:#39431F" href="/paginas-web/ejemplos/bodas/"><span class="toldo"></span><span class="letrero">TUS EVENTOS</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/bodas-movil.webp" alt="Web de ejemplo María Auxiliadora Bodas, vista en un celular" width="360" height="779"></span></a>
+      <a class="tiendita" style="--i:2;--a:#8A3FD1;--b:#F0DDFB;--s:#2A0F3D" href="/paginas-web/ejemplos/peluqueria/"><span class="toldo"></span><span class="letrero">TU PELUQUERÍA</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/peluqueria-movil.webp" alt="Web de ejemplo Nébula, vista en un celular" width="360" height="779"></span></a>
+      <a class="tiendita" style="--i:3;--a:#0E7168;--b:#FFB52E;--s:#0A4A45" href="/paginas-web/ejemplos/regalos/"><span class="toldo"></span><span class="letrero">TU BAZAR</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/regalos-movil.webp" alt="Web de ejemplo Confeti, vista en un celular" width="360" height="779"></span></a>
+      <a class="tiendita" style="--i:4;--a:#E0954F;--b:#2A2D33;--s:#15171B" href="/paginas-web/ejemplos/grabados/"><span class="toldo"></span><span class="letrero">TU TALLER</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/grabados-movil.webp" alt="Web de ejemplo Buril, vista en un celular" width="360" height="779"></span></a>
+      <a class="tiendita tuya" style="--i:5;--a:#FFC72C;--b:#fff;--s:#E0102B" href="https://wa.me/51999759353?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener"><span class="toldo"></span><span class="letrero">¿Y EL TUYO?</span><span class="vitrina"><svg width="44" height="44" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Cuéntanos qué vendes</span></span></a>
     </div>
   </section>
 
@@ -80,50 +82,50 @@
         <p>Son webs de ejemplo que puedes abrir y probar. La tuya se hace con tu nombre, tus fotos y tus colores.</p>
       </div>
       <div class="ejs" tabindex="0" role="group" aria-label="Webs de ejemplo">
-        <article class="ej" id="ejemplo-pizzeria">
-          <a class="ej-foto" href="/paginas-web/ejemplos/pizzeria/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/pizzeria-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/pizzeria-pc.webp" srcset="/paginas-web/assets/img/portafolio/pizzeria-pc.webp 1000w, /paginas-web/assets/img/portafolio/pizzeria-pc-g.webp 1500w" sizes="690px" alt="Web de ejemplo Volpizza" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
-          <h3>Volpizza <small>Plan Premium</small></h3>
-          <p class="ej-txt">Pizzería. La pizza se prepara en 3D mientras bajas por la página, y el cliente arma su pedido.</p>
-          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/pizzeria/">Abrir la web<span class="oculto"> de Volpizza</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20pizzer%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Volpizza</span></a></div>
-        </article>
         <article class="ej" id="ejemplo-bodas">
           <a class="ej-foto" href="/paginas-web/ejemplos/bodas/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/bodas-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/bodas-pc.webp" srcset="/paginas-web/assets/img/portafolio/bodas-pc.webp 1000w, /paginas-web/assets/img/portafolio/bodas-pc-g.webp 1500w" sizes="690px" alt="Web de ejemplo María Auxiliadora Bodas" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
           <h3>María Auxiliadora Bodas <small>Nuestra línea de bodas</small></h3>
           <p class="ej-txt">Bodas y eventos. Portada en vídeo, catálogo con precios y una etiqueta que los novios prueban con sus nombres.</p>
-          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/bodas/">Abrir la web<span class="oculto"> de María Auxiliadora Bodas</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20bodas%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como María Auxiliadora Bodas</span></a></div>
+          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/bodas/">Abrir la web<span class="oculto">: María Auxiliadora Bodas</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20bodas%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como María Auxiliadora Bodas</span></a></div>
         </article>
         <article class="ej" id="ejemplo-peluqueria">
-          <a class="ej-foto" href="/paginas-web/ejemplos/peluqueria/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/peluqueria-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/peluqueria-pc.webp" srcset="/paginas-web/assets/img/portafolio/peluqueria-pc.webp 1000w, /paginas-web/assets/img/portafolio/peluqueria-pc-g.webp 1500w" sizes="390px" alt="Web de ejemplo Nébula" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
+          <a class="ej-foto" href="/paginas-web/ejemplos/peluqueria/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/peluqueria-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/peluqueria-pc.webp" srcset="/paginas-web/assets/img/portafolio/peluqueria-pc.webp 1000w, /paginas-web/assets/img/portafolio/peluqueria-pc-g.webp 1500w" sizes="690px" alt="Web de ejemplo Nébula" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
           <h3>Nébula <small>Plan Negocio</small></h3>
           <p class="ej-txt">Peluquería. Servicios con precio, galería de estilos y cita por WhatsApp.</p>
-          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/peluqueria/">Abrir la web<span class="oculto"> de Nébula</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20peluquer%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Nébula</span></a></div>
+          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/peluqueria/">Abrir la web<span class="oculto">: Nébula</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20peluquer%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Nébula</span></a></div>
         </article>
         <article class="ej" id="ejemplo-regalos">
           <a class="ej-foto" href="/paginas-web/ejemplos/regalos/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/regalos-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/regalos-pc.webp" srcset="/paginas-web/assets/img/portafolio/regalos-pc.webp 1000w, /paginas-web/assets/img/portafolio/regalos-pc-g.webp 1500w" sizes="390px" alt="Web de ejemplo Confeti" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
           <h3>Confeti <small>Plan Negocio</small></h3>
           <p class="ej-txt">Regalos. Catálogo con filtros, fotos en grande y pedido por WhatsApp.</p>
-          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/regalos/">Abrir la web<span class="oculto"> de Confeti</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20regalos%20personalizados%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Confeti</span></a></div>
+          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/regalos/">Abrir la web<span class="oculto">: Confeti</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20regalos%20personalizados%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Confeti</span></a></div>
         </article>
         <article class="ej" id="ejemplo-grabados">
           <a class="ej-foto" href="/paginas-web/ejemplos/grabados/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/grabados-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/grabados-pc.webp" srcset="/paginas-web/assets/img/portafolio/grabados-pc.webp 1000w, /paginas-web/assets/img/portafolio/grabados-pc-g.webp 1500w" sizes="390px" alt="Web de ejemplo Buril" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
           <h3>Buril <small>Plan Emprendedor</small></h3>
           <p class="ej-txt">Grabados y letreros. Una sola página, sobria y clara: cada trabajo abre WhatsApp con su nombre.</p>
-          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/grabados/">Abrir la web<span class="oculto"> de Buril</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20grabados%20y%20letreros%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Buril</span></a></div>
+          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/grabados/">Abrir la web<span class="oculto">: Buril</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20grabados%20y%20letreros%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Buril</span></a></div>
         </article>
         <article class="ej" id="ejemplo-restaurante">
-          <a class="ej-foto" href="/paginas-web/ejemplos/restaurante/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/restaurante-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/restaurante-pc.webp" srcset="/paginas-web/assets/img/portafolio/restaurante-pc.webp 1000w, /paginas-web/assets/img/portafolio/restaurante-pc-g.webp 1500w" sizes="590px" alt="Web de ejemplo Kuyay" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
+          <a class="ej-foto" href="/paginas-web/ejemplos/restaurante/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/restaurante-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/restaurante-pc.webp" srcset="/paginas-web/assets/img/portafolio/restaurante-pc.webp 1000w, /paginas-web/assets/img/portafolio/restaurante-pc-g.webp 1500w" sizes="390px" alt="Web de ejemplo Kuyay" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
           <h3>Kuyay <small>Mini web</small></h3>
           <p class="ej-txt">Restaurante. El menú del día con la foto de cada plato, las bebidas y la reserva por WhatsApp.</p>
-          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/restaurante/">Abrir la web<span class="oculto"> de Kuyay</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20restaurante%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Kuyay</span></a></div>
+          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/restaurante/">Abrir la web<span class="oculto">: Kuyay</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20restaurante%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Kuyay</span></a></div>
+        </article>
+        <article class="ej" id="ejemplo-premium">
+          <a class="ej-foto" href="/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/premium-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/premium-pc.webp" srcset="/paginas-web/assets/img/portafolio/premium-pc.webp 1000w, /paginas-web/assets/img/portafolio/premium-pc-g.webp 1500w" sizes="590px" alt="Web de ejemplo Nuestra web" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
+          <h3>Nuestra web <small>Plan Premium</small></h3>
+          <p class="ej-txt">Imprenta y librería. Portada animada, galerías con fotos y vídeos, y catálogo tipo libro.</p>
+          <div class="acc"><a class="enlace" href="/">Abrir la web<span class="oculto">: Nuestra web</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20la%20web%20de%20la%20imprenta%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como la nuestra</span></a></div>
         </article>
         <article class="ej" id="ejemplo-imprenta">
           <a class="ej-foto" href="/paginas-web/ejemplos/imprenta/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/paginas-web/assets/img/portafolio/imprenta-ficha.webp" width="720" height="860"><img src="/paginas-web/assets/img/portafolio/imprenta-pc.webp" srcset="/paginas-web/assets/img/portafolio/imprenta-pc.webp 1000w, /paginas-web/assets/img/portafolio/imprenta-pc-g.webp 1500w" sizes="590px" alt="Web de ejemplo Trama" width="1000" height="625" loading="lazy" decoding="async"></picture></a>
           <h3>Trama <small>Plan Negocio</small></h3>
           <p class="ej-txt">Imprenta y publicidad. Los trabajos ordenados por tipo y un formulario de cotización.</p>
-          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/imprenta/">Abrir la web<span class="oculto"> de Trama</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20imprenta%20y%20publicidad%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Trama</span></a></div>
+          <div class="acc"><a class="enlace" href="/paginas-web/ejemplos/imprenta/">Abrir la web<span class="oculto">: Trama</span></a><a class="enlace wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20imprenta%20y%20publicidad%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así<span class="oculto">, como Trama</span></a></div>
         </article>
       </div>
-      <p class="nota">La web de bodas es de nuestra propia línea. Los demás negocios son inventados.</p>
+      <p class="nota">La web de bodas y la de la imprenta son nuestras. Los demás negocios son inventados.</p>
     </div>
   </section>
 
@@ -140,7 +142,7 @@
           <th scope="col"><div class="local" style="--h:150px;--a:#1339C9;--b:#fff"><span class="toldo"></span><span class="letrero">Mini web</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/restaurante-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span></div></th>
           <th scope="col"><div class="local" style="--h:185px;--a:#1339C9;--b:#fff"><span class="toldo"></span><span class="letrero">Emprendedor</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/grabados-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span></div></th>
           <th scope="col" class="r"><div class="local" style="--h:225px;--a:#FFC72C;--b:#fff"><span class="rec">Recomendado</span><span class="toldo"></span><span class="letrero">Negocio</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/regalos-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span></div></th>
-          <th scope="col"><div class="local" style="--h:270px;--a:#1339C9;--b:#fff"><span class="toldo"></span><span class="letrero">Premium</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/pizzeria-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span></div></th>
+          <th scope="col"><div class="local" style="--h:270px;--a:#1339C9;--b:#fff"><span class="toldo"></span><span class="letrero">Premium</span><span class="vitrina"><img src="/paginas-web/assets/img/portafolio/premium-movil.webp" alt="" width="360" height="779" loading="lazy" decoding="async"></span></div></th>
         </tr></thead>
         <tbody>
           <tr class="ideal"><th scope="row">Es para ti si…</th><td>Estás empezando y quieres un enlace para compartir.</td><td>Ofreces pocos servicios y quieres que te encuentren.</td><td class="r">Quieres mostrar tus trabajos y recibir pedidos.</td><td>Tienes muchos productos o un catálogo y quieres distinguirte.</td></tr>
@@ -155,7 +157,7 @@
           <tr><th scope="row">Ficha de Google Maps verificada</th><td><span class="no"></span><span class="oculto">No</span></td><td><span class="no"></span><span class="oculto">No</span></td><td class="r"><span class="no"></span><span class="oculto">No</span></td><td><span class="si"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="oculto">Sí</span></span></td></tr>
           <tr class="fuerte"><th scope="row">Entrega</th><td>1 a 3 días</td><td>3 a 7 días</td><td class="r">1 a 2 semanas</td><td>2 a 4 semanas</td></tr>
           <tr class="fuerte"><th scope="row">Cambios antes de publicar</th><td>1 ronda</td><td>1 ronda</td><td class="r">2 rondas</td><td>3 rondas</td></tr>
-          <tr class="pedir"><td></td><td><a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Mini%20web%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el precio<span class="oculto"> del plan Mini web</span></a><a class="enlace" href="/paginas-web/ejemplos/restaurante/">Ver ejemplo<span class="oculto"> del plan Mini web</span></a></td><td><a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Emprendedor%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el precio<span class="oculto"> del plan Emprendedor</span></a><a class="enlace" href="/paginas-web/ejemplos/grabados/">Ver ejemplo<span class="oculto"> del plan Emprendedor</span></a></td><td class="r"><a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Negocio%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el precio<span class="oculto"> del plan Negocio</span></a><a class="enlace" href="/paginas-web/ejemplos/regalos/">Ver ejemplo<span class="oculto"> del plan Negocio</span></a></td><td><a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Premium%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el precio<span class="oculto"> del plan Premium</span></a><a class="enlace" href="/paginas-web/ejemplos/pizzeria/">Ver ejemplo<span class="oculto"> del plan Premium</span></a></td></tr>
+          <tr class="pedir"><td></td><td><a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Mini%20web%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el precio<span class="oculto"> del plan Mini web</span></a><a class="enlace" href="/paginas-web/ejemplos/restaurante/">Ver ejemplo<span class="oculto"> del plan Mini web</span></a></td><td><a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Emprendedor%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el precio<span class="oculto"> del plan Emprendedor</span></a><a class="enlace" href="/paginas-web/ejemplos/grabados/">Ver ejemplo<span class="oculto"> del plan Emprendedor</span></a></td><td class="r"><a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Negocio%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el precio<span class="oculto"> del plan Negocio</span></a><a class="enlace" href="/paginas-web/ejemplos/regalos/">Ver ejemplo<span class="oculto"> del plan Negocio</span></a></td><td><a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Premium%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero el precio<span class="oculto"> del plan Premium</span></a><a class="enlace" href="/">Ver ejemplo<span class="oculto"> del plan Premium</span></a></td></tr>
         </tbody>
       </table>
       <!-- The catalog reads plan names and texts from these panels: after a change, run tools/catalogo-web/build.mjs -->
@@ -211,7 +213,7 @@
           <a class="enlace" href="/paginas-web/ejemplos/regalos/">Ver ejemplo: Confeti</a>
         </div>
         <div class="plan" role="tabpanel" id="plan-premium" aria-labelledby="tab-premium" hidden>
-          <a class="foto" href="/paginas-web/ejemplos/pizzeria/" tabindex="-1" aria-hidden="true"><img src="/paginas-web/assets/img/portafolio/pizzeria-ficha.webp" alt="" width="720" height="860" loading="lazy" decoding="async"></a>
+          <a class="foto" href="/" tabindex="-1" aria-hidden="true"><img src="/paginas-web/assets/img/portafolio/premium-ficha.webp" alt="" width="720" height="860" loading="lazy" decoding="async"></a>
           <h3>Premium</h3>
           <p class="ideal-p">Es para ti si tienes muchos productos o un catálogo y quieres distinguirte.</p>
           <ul class="feats">
@@ -224,7 +226,7 @@
           </ul>
           <p class="dat"><span>Entrega <b>2 a 4 semanas</b></span><span>Cambios <b>3 rondas</b></span></p>
           <a class="btn btn-verde" href="https://wa.me/51999759353?text=Hola%2C%20me%20interesa%20el%20plan%20Premium%20de%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg> Quiero el precio</a>
-          <a class="enlace" href="/paginas-web/ejemplos/pizzeria/">Ver ejemplo: Volpizza</a>
+          <a class="enlace" href="/">Ver ejemplo: nuestra web</a>
         </div>
       </div>
     </div>
@@ -337,6 +339,7 @@
 
 <script src="/paginas-web/js/promo.js"></script>
 <script src="/paginas-web/js/tabs.js"></script>
+<script src="/paginas-web/js/menu.js"></script>
 <script src="/js/visitas.js" defer></script>
 </body>
 </html>
