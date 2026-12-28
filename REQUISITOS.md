@@ -99,7 +99,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 ## Datos pendientes
 - La web está en https://www.imprentamariaauxiliadora.com/ (dominio propio; también responde en mariaauxiliadora-ruby.vercel.app). Ya puesta en `og:url`, `og:image` y `canonical`.
 - Confirmado el 2026-12-27: sigue vigente el 10 % por pedir desde la web y los cuadros pasan a «Graduación 2027». (Antigüedad confirmada el 2026-12-13: «Más de 50 años».)
-- Fijo (01) 3612212: dado de baja (confirmado el 2026-12-27). Se quitó de los 5 carteles que lo mostraban; no volver a usarlo.
+- Fijo (01) 3612212: dado de baja (confirmado el 2026-12-27). Se quitó de los 5 carteles y de los 2 vídeos (bolsas y cajas) que lo mostraban; no volver a usarlo. Si se rehacen esas dos galerías, hay que taparlo otra vez en el vídeo.
 - Las fotos de "Promociones" con nombres o rostros de clientes (recordatorios, llaveros y placas) se publican con su consentimiento (confirmado el 2026-12-27).
 - Confirmado el 2026-12-28: siguen aceptando Tunki y regalando la lámina educativa con cada cuadro. El delivery se pide casi siempre en compras grandes, así que no hace falta indicar un mínimo.
 - Más reseñas de clientes en Google: hay 4 que no se pudieron leer sin iniciar sesión.
