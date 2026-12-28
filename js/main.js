@@ -697,31 +697,54 @@
     catFromHash();
   }
 
-  /* «Tu negocio en internet»: la barra del navegador va cambiando de rubro */
-  var rubros = document.getElementById('tu-negocio-en-internet');
-  if (rubros && !reduceMotion && 'IntersectionObserver' in window){
-    var rbWords = rubros.querySelectorAll('#rubrosUrl b'), rbItems = rubros.querySelectorAll('.rubros-list li');
-    var rbBtn = document.getElementById('rubrosPause');
-    var rbIdx = 0, rbTimer = null, rbSeen = false, rbPaused = false;
-    var rbNext = function(){
-      rbWords.forEach(function(w, i){ w.classList.toggle('off', i === rbIdx); w.classList.remove('on'); });
-      rbIdx = (rbIdx + 1) % rbWords.length;
-      rbWords[rbIdx].classList.remove('off');
-      rbWords[rbIdx].classList.add('on');
-      // Word 0 is "TU NEGOCIO AQUÍ"; the rest match the list, in order
-      rbItems.forEach(function(li, i){ li.classList.toggle('on', i === rbIdx - 1); });
-    };
-    var rbPlay = function(){
-      clearInterval(rbTimer);
-      rbTimer = rbSeen && !rbPaused && !document.hidden ? setInterval(rbNext, 1900) : null;
-    };
-    new IntersectionObserver(function(es){ rbSeen = es[0].isIntersecting; rbPlay(); }, { threshold: .25 }).observe(rubros.querySelector('.browser'));
-    document.addEventListener('visibilitychange', rbPlay);
-    rbBtn.addEventListener('click', function(){
-      rbPaused = !rbPaused;
-      rbBtn.setAttribute('aria-pressed', rbPaused ? 'true' : 'false');
-      rbPlay();
+  /* «Tu negocio en internet»: cada pocos segundos, otra web de ejemplo con su dirección; al tocar un negocio se queda en él */
+  var ejBox = document.getElementById('ejemplos');
+  if (ejBox){
+    var ejWords = ejBox.querySelectorAll('#rubrosUrl span'), ejTabs = ejBox.querySelectorAll('[data-ej]');
+    var ejBtn = document.getElementById('rubrosPause'), ejIdx = 0, ejTimer = null, ejSeen = false, ejPaused = reduceMotion;
+    var ejShots = [['.browser-view', '-pc.webp'], ['.browser-phone', '-movil.webp']].map(function(v){
+      var box = ejBox.querySelector(v[0]);
+      return { box: box, end: v[1], imgs: [box.querySelector('img')] };
     });
+    // Captures are downloaded one step ahead, not all at once
+    var ejLoad = function(i){
+      ejShots.forEach(function(s){
+        if (s.imgs[i]) return;
+        var im = s.imgs[i] = new Image();
+        im.alt = ''; im.width = s.imgs[0].width; im.height = s.imgs[0].height;
+        im.src = '/paginas-web/assets/img/portafolio/' + ejTabs[i].getAttribute('data-ej') + s.end;
+        s.box.appendChild(im);
+      });
+    };
+    var ejShow = function(i){
+      var old = ejIdx, tab = ejTabs[i];
+      ejIdx = i; ejLoad(i);
+      ejWords.forEach(function(w, k){ w.classList.toggle('on', k === i); w.classList.toggle('off', k === old && k !== i); });
+      ejTabs.forEach(function(t, k){ t.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      document.getElementById('ejNombre').textContent = tab.getAttribute('data-nombre');
+      ejBox.querySelectorAll('[data-ej-link]').forEach(function(a){ a.href = '/paginas-web/ejemplos/' + tab.getAttribute('data-ej') + '/'; });
+      ejShots.forEach(function(s){
+        // The previous capture stays until the new one is ready
+        var swap = function(){ if (ejIdx === i) s.imgs.forEach(function(im, k){ im.classList.toggle('on', k === i); }); };
+        s.imgs[i].decode().then(swap, swap);
+      });
+    };
+    var ejPlay = function(){
+      clearInterval(ejTimer); ejTimer = null;
+      var go = ejSeen && !ejPaused && !document.hidden;
+      ejBox.classList.toggle('rota', go);
+      ejBtn.setAttribute('aria-pressed', ejPaused ? 'true' : 'false');
+      if (!go) return;
+      ejLoad((ejIdx + 1) % ejTabs.length);
+      ejTimer = setInterval(function(){
+        ejShow((ejIdx + 1) % ejTabs.length);
+        ejLoad((ejIdx + 1) % ejTabs.length);
+      }, 3600);
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ ejSeen = es[0].isIntersecting; ejPlay(); }, { threshold: .25 }).observe(ejBox);
+    document.addEventListener('visibilitychange', ejPlay);
+    ejBtn.addEventListener('click', function(){ ejPaused = !ejPaused; ejPlay(); });
+    ejTabs.forEach(function(t, i){ t.addEventListener('click', function(){ ejPaused = true; ejShow(i); ejPlay(); }); });
   }
 
   /* Pide tu precio -> WhatsApp */

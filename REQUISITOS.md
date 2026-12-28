@@ -38,7 +38,8 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] Los beneficios de los cuadros dicen «Graduación 2027»
 - [x] «Tres negocios en una sola tienda» (Imprenta, Librería, Bazar), con la foto de la fachada y las listas completas plegadas
 - [x] «Pedir es fácil» en 3 pasos
-- [x] «Tu negocio en internet»: ventana de navegador cuya dirección va cambiando (www. TU LIBRERÍA .com) mientras se ilumina ese tipo de negocio en la lista de 9; con botón de pausa y quieta con «reducir movimiento». Las direcciones llevan espacios para no parecer un dominio de otra empresa
+- [x] «Tu negocio en internet»: ventana de navegador que enseña, uno a uno, los mejores ejemplos (seis como máximo, uno por tipo de negocio) en ordenador y en celular, con su dirección (www. TU BAZAR .com). Al tocar un negocio se queda en él y «Ver ejemplo» abre esa web. Con botón de pausa y quieta con «reducir movimiento». Las direcciones llevan espacios para no parecer un dominio de otra empresa
+- [x] Seleccionados el 2026-12-28: Kuyay, María Auxiliadora Bodas, Volpizza, Nébula, Confeti y Buril. «Trama» (imprenta) solo está en la página de planes, para no ofrecer webs a la competencia
 - [x] Contacto con dirección, WhatsApp, otro celular, correo, horario, pagos, cuentas para transferir (plegadas), mapa, «Cómo llegar» y «Ver opiniones en Google»
 - [x] «Lo que opinan de nosotros»: tres opiniones reales de clientes en Google Maps, copiadas palabra por palabra (leídas el 28-12-2026), con el apellido abreviado y enlace a todas. Solo de clientes: no se usan las del equipo ni la nota media, que las incluye
 - [x] En el celular, la foto de cada producto va arriba y el texto debajo, sin taparla
@@ -134,3 +135,4 @@ Cada modelo de web nuevo (restaurante, peluquería…) va en su propia carpeta `
 - Después, aquí: tarjeta en `paginas-web/index.html` con clase `plan plan-ejemplo` (el catálogo y los tests de los 4 planes la ignoran), capturas en `paginas-web/assets/img/portafolio/`, tests y commit.
 - [x] Restaurante en `/paginas-web/ejemplos/restaurante/`. La dirección antigua `/paginas-web/restaurante/` redirige allí.
 - [x] Peluquería (plan Negocio, «Nébula Salón», inventado) en `/paginas-web/ejemplos/peluqueria/`, con tarjeta en la página de planes. Solo la versión de Perú: esta web es para público de Perú e hispanohablante; las versiones de Italia van en otro portafolio.
+- [x] (2026-12-28) Cuatro ejemplos inventados más, solo en soles, con tarjeta y tests (`tests/ejemplos.spec.js`): regalos personalizados «Confeti» (Negocio), imprenta y publicidad «Trama» (Negocio), grabados y letreros «Buril» (Emprendedor) y pizzería animada en 3D «Volpizza» (Premium).

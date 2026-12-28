@@ -192,7 +192,7 @@ test("images have alt, size attributes, WebP and lazy loading below the fold", a
   const imgs = await page.$$eval("header img, main img, footer img", els => els.map(i => ({
     src: i.getAttribute("src"), alt: i.getAttribute("alt"), w: i.getAttribute("width"), h: i.getAttribute("height"), lazy: i.getAttribute("loading"),
   })));
-  expect(imgs.length).toBe(49);
+  expect(imgs.length).toBe(51);
   for (const i of imgs) {
     expect(i.alt, i.src).not.toBeNull();
     expect(i.w && i.h, i.src).toBeTruthy();
@@ -744,12 +744,12 @@ test.describe("catalog page-turn sound", () => {
 
 test.describe("your business on the internet", () => {
   const S = "#tu-negocio-en-internet";
+  const SITES = [["restaurante", "TU RESTAURANTE"], ["bodas", "TUS EVENTOS"], ["pizzeria", "TU PIZZERÍA"], ["peluqueria", "TU PELUQUERÍA"], ["regalos", "TU BAZAR"], ["grabados", "TU TALLER"]];
 
-  test("shows the kinds of business, the price of /paginas-web/ and no address that could be someone else's", async ({ page }) => {
+  test("shows the price of /paginas-web/ and no address that could be someone else's", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(S + " h2")).toHaveText("Tu negocio en internet");
     await expect(page.locator(S)).toContainText("Creamos páginas web para restaurantes, bodegas, tiendas, academias y todo tipo de negocio");
-    await expect(page.locator(S + " .rubros-list li")).toHaveText(["Restaurantes", "Bodegas", "Bazares", "Librerías", "Tiendas de ropa", "Mueblerías", "Academias y formación", "Ventas", "y muchos más"]);
     await expect(page.getByRole("link", { name: "Quiero mi página web" })).toHaveAttribute("href", /wa.me.51999759353/);
     // Every word in the address bar has a space: it cannot be typed as a real domain
     for (const w of await page.locator("#rubrosUrl b").allTextContents()) expect(w).toContain(" ");
@@ -758,13 +758,35 @@ test.describe("your business on the internet", () => {
     expect((await page.locator(".from-price").textContent()).match(/[0-9]+/)[0]).toBe(price);
   });
 
-  test("the address bar changes, the button pauses it, and it stays still with reduced motion", async ({ page }) => {
+  test("touching a business shows its site and stays there, and the link opens that example", async ({ page }) => {
     await page.goto("/");
-    const word = page.locator("#rubrosUrl b.on");
-    await expect(word).toHaveText("TU NEGOCIO AQUÍ");
     await page.locator(S + " .browser").scrollIntoViewIfNeeded();
-    await expect(word).toHaveText("TU RESTAURANTE", { timeout: 6000 });
-    await expect(page.locator(S + " li.on")).toHaveText("Restaurantes");
+    const tabs = page.locator(S + " [data-ej]");
+    await expect(tabs).toHaveCount(SITES.length);
+    for (const [i, [slug, word]] of SITES.entries()) {
+      await tabs.nth(i).click();
+      await expect(tabs.nth(i)).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(S + ' [aria-pressed="true"][data-ej]')).toHaveCount(1);
+      await expect(page.locator("#rubrosUrl .on b")).toHaveText(word);
+      for (const [box, end] of [["view", "pc"], ["phone", "movil"]]) {
+        await expect(page.locator(S + " .browser-" + box + " img.on")).toHaveAttribute("src", "/paginas-web/assets/img/portafolio/" + slug + "-" + end + ".webp");
+        expect(await page.locator(S + " .browser-" + box + " img.on").evaluate(im => im.naturalWidth)).toBeGreaterThan(0);
+      }
+      await expect(page.locator("#ejVer")).toHaveAttribute("href", "/paginas-web/ejemplos/" + slug + "/");
+      expect((await page.request.get("/paginas-web/ejemplos/" + slug + "/")).status()).toBe(200);
+    }
+    await page.waitForTimeout(4200);
+    await expect(page.locator("#rubrosUrl .on b")).toHaveText("TU TALLER");
+    await page.locator("#ejVer").click();
+    await expect(page).toHaveURL(/ejemplos.grabados/);
+  });
+
+  test("it changes by itself, the button pauses it, and with reduced motion it only moves by hand", async ({ page }) => {
+    await page.goto("/");
+    const word = page.locator("#rubrosUrl .on b");
+    await expect(word).toHaveText("TU RESTAURANTE");
+    await page.locator(S + " .browser").scrollIntoViewIfNeeded();
+    await expect(word).toHaveText("TUS EVENTOS", { timeout: 8000 });
     await page.locator("#rubrosPause").click();
     await expect(page.locator("#rubrosPause")).toHaveAttribute("aria-pressed", "true");
     const now = await word.textContent();
@@ -774,22 +796,25 @@ test.describe("your business on the internet", () => {
     await page.reload();
     await page.locator(S + " .browser").scrollIntoViewIfNeeded();
     await page.waitForTimeout(4200);
-    await expect(word).toHaveText("TU NEGOCIO AQUÍ");
+    await expect(word).toHaveText("TU RESTAURANTE");
     await expect(page.locator("#rubrosPause")).toBeHidden();
+    await page.locator(S + ' [data-ej="pizzeria"]').click();
+    await expect(word).toHaveText("TU PIZZERÍA");
   });
 
-  for (const width of [320, 375, 768, 1440]) for (const colorScheme of ["light", "dark"]) {
-    test("every word fits in the bar and axe passes at " + width + "px (" + colorScheme + ")", async ({ page }) => {
+  for (const width of [320, 375, 768, 1024, 1440]) for (const colorScheme of ["light", "dark"]) {
+    test("every address fits in the bar and axe passes at " + width + "px (" + colorScheme + ")", async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme });
       await page.goto("/");
       await page.locator(S).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(800);
-      const cut = await page.evaluate(() => { const bar = document.getElementById("rubrosUrl").getBoundingClientRect(); const f = document.querySelector("#rubrosUrl span:first-child").getBoundingClientRect(), l = document.querySelector("#rubrosUrl span:last-child").getBoundingClientRect(); return f.left < bar.left + 4 || l.right > bar.right - 4; });
-      expect(cut).toBe(false);
+      await page.locator(S + " [data-ej]").nth(1).click();
+      await page.waitForTimeout(700);
+      const cut = await page.evaluate(() => { const bar = document.getElementById("rubrosUrl"), w = bar.clientWidth; return [...bar.children].filter(e => e.offsetWidth > w - 8).map(e => e.textContent); });
+      expect(cut).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      await page.locator("#rubrosPause").click();
-      await page.waitForTimeout(500);
+      const small = await page.$$eval(S + " button, " + S + " #ejVer", els => els.filter(e => e.getBoundingClientRect().height < 44).length);
+      expect(small).toBe(0);
       const res = await new AxeBuilder({ page }).include(S).analyze();
       expect(res.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
     });
@@ -1197,7 +1222,7 @@ test.describe("web pages service and Google files", () => {
     const bad = [];
     page.on("response", r => { if (r.url().includes("localhost") && r.status() >= 400) bad.push(r.status() + " " + r.url()); });
     page.on("pageerror", e => bad.push(e.message));
-    for (const p of ["", "emprendedor/", "negocio/", "mini-web/", "mini-web-2/", "ejemplos/restaurante/", "ejemplos/peluqueria/"]) {
+    for (const p of ["", "emprendedor/", "negocio/", "mini-web/", "mini-web-2/", "ejemplos/restaurante/", "ejemplos/peluqueria/", "ejemplos/bodas/"]) {
       await page.goto("/paginas-web/" + p);
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } });
     }
