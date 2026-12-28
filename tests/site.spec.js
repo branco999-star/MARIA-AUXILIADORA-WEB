@@ -610,12 +610,19 @@ test.describe("catalog viewer", () => {
     await page.locator("#catIndexBtn").click();
     await expect(page.locator("#catIndex")).toBeVisible();
     await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(16);
-    await page.locator(".cat-sec", { hasText: "Paquetes web" }).click();
+    await page.locator(".cat-sec", { hasText: "Cómo trabajamos" }).click();
     await expect(page.locator("#catIndex")).toBeHidden();
-    await expect(count(page)).toHaveText("Páginas 10 y 11 de 16");
+    await expect(count(page)).toHaveText("Páginas 14 y 15 de 16");
+    expect(decodeURIComponent(await page.locator("#catWa").getAttribute("href"))).toContain("quiero la promoción web + impresos");
+    await page.locator("#catNext").click();
+    await expect(count(page)).toHaveText("Página 16 de 16");
+    await page.keyboard.press("Home");
+    await expect(count(page)).toHaveText("Página 1 de 16");
+    await page.locator("#catNext").click();
+    await expect(count(page)).toHaveText("Páginas 2 y 3 de 16");
     const wa = decodeURIComponent(await page.locator("#catWa").getAttribute("href"));
     expect(wa).toContain("wa.me/51999759353");
-    expect(wa).toContain("me interesa lo de las páginas 10 y 11 (Paquetes web + impresos)");
+    expect(wa).toContain("me interesa lo de las páginas 2 y 3 (¿Por qué una web? y Los planes, de un vistazo)");
   });
 
   test("zoom shows the visible pages large and Escape steps back layer by layer", async ({ page }) => {
@@ -649,7 +656,7 @@ test.describe("catalog viewer", () => {
       await expect(first).toBeDisabled();
       await expect(last).toBeEnabled();
       // All five controls fit on the screen without overlapping
-      const boxes = await page.$$eval(".cat-foot > *", els => els.map(e => e.getBoundingClientRect()).map(r => [r.left, r.right]));
+      const boxes = await page.$$eval(".cat-ctrl > *", els => els.map(e => e.getBoundingClientRect()).map(r => [r.left, r.right]));
       expect(boxes[0][0]).toBeGreaterThanOrEqual(0);
       expect(boxes[boxes.length - 1][1]).toBeLessThanOrEqual(viewport.width);
       for (let i = 1; i < boxes.length; i++) expect(boxes[i][0]).toBeGreaterThanOrEqual(boxes[i - 1][1]);
@@ -1201,7 +1208,7 @@ test.describe("web pages service and Google files", () => {
     for (const s of ["#menu", "#tu-negocio-en-internet", "footer"]) await expect(page.locator(s + ' a[href="/paginas-web/"]'), s).toHaveCount(1);
     await page.locator('footer a[href="/paginas-web/"]').click();
     await expect(page).toHaveURL(/\/paginas-web\/?$/);
-    await expect(page.locator(".plan:not(.plan-ejemplo)")).toHaveCount(4);
+    await expect(page.locator(".plan")).toHaveCount(4);
     await expect(page.locator(".pack")).toHaveCount(3);
   });
 
@@ -1262,7 +1269,7 @@ test.describe("web pages catalog", () => {
     const now = await page.evaluate(scrape);
     const built = await (await page.request.get("/assets/catalogo-web/datos.json")).json();
     expect(built).toEqual(now);
-    for (const p of now.plans) expect(p.ideal, p.id).toMatch(/^Ideal si .{20,}/);
+    for (const p of now.plans) expect(p.ideal, p.id).toMatch(/^Es para ti si .{20,}/);
     await page.goto("/");
     await expect(page.locator(".cb-from")).toHaveText(new RegExp(now.from + "$"));
     for (let i = 1; i <= 16; i++) for (const s of ["", "-mini"]) expect((await page.request.head("/assets/catalogo-web/pagina-" + String(i).padStart(2, "0") + s + ".webp")).ok()).toBe(true);
@@ -1284,9 +1291,9 @@ test.describe("web pages catalog", () => {
     await expect(page.locator(".cat-right img")).toHaveAttribute("alt", /Los planes, de un vistazo/);
     await page.locator("#catIndexBtn").click();
     await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(16);
-    await page.getByRole("button", { name: /Paquetes web/ }).click();
-    await expect(count(page)).toHaveText("Páginas 10 y 11 de 16");
-    expect(decodeURIComponent(await page.locator("#catWa").getAttribute("href"))).toContain("catálogo de páginas web en la página web y me interesa lo de las páginas 10 y 11 (Paquetes web + impresos)");
+    await page.locator(".cat-sec", { hasText: "Promoción" }).click();
+    await expect(count(page)).toHaveText("Páginas 14 y 15 de 16");
+    expect(decodeURIComponent(await page.locator("#catWa").getAttribute("href"))).toContain("catálogo de páginas web en la página web y quiero la promoción web + impresos");
     const r = await new AxeBuilder({ page }).include("#cat").analyze();
     expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
     await page.keyboard.press("End");
@@ -1303,7 +1310,7 @@ test.describe("web pages catalog", () => {
     await page.locator("#catClose").click();
     await expect(page).toHaveURL(/\/$/);
     await page.goto("/paginas-web/");
-    await page.locator(".hero-cat").click();
+    await page.locator(".libro").first().click();
     await expect(count(page)).toHaveText("Página 1 de 16");
     await page.locator("#catNext").click();
     await expect(count(page)).toHaveText("Página 2 de 16");
@@ -1342,11 +1349,10 @@ test.describe("web pages catalog", () => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/paginas-web/");
-      await expect(page.locator(".hero-packs")).toContainText("Promoción");
-      await expect(page.locator(".pack-price")).toHaveText(["S/337", "S/1,037", "S/1,647"]);
-      await expect(page.locator(".pack-all")).toHaveText(["Llévate todo por", "Llévate todo por", "Llévate todo por"]);
-      await expect(page.locator("#pack-arranca")).toContainText("1 carnet enmicado");
-      await expect(page.locator("#pack-total")).toContainText("2 carnets enmicados");
+      await expect(page.locator(".pack-price")).toHaveText(["S/ 337", "S/ 1,037", "S/ 1,647"]);
+      await expect(page.locator(".pack .sub")).toHaveText(Array(3).fill("Promoción web + impresos"));
+      await expect(page.locator("#pack-arranca")).toContainText(/1\s+carnet enmicado/);
+      await expect(page.locator("#pack-total")).toContainText(/2\s+carnets enmicados/);
       await expect(page.locator(".packs-legal")).toHaveText("Precios con IGV.");
       await expect(page.locator("#paquetes")).not.toContainText(/diciembre|tiempo limitado/i);
       // The customer pays for the bundle, so nothing in it may be called free
@@ -1384,17 +1390,99 @@ test.describe("prices on request", () => {
       await page.clock.setFixedTime(new Date(when));
       await page.goto("/paginas-web/");
       await page.setViewportSize({ width: 1440, height: 900 });
-      for (const s of ["#paquetes", ".hero-packs", ".nav-hot"]) await expect(page.locator(s)).toBeVisible({ visible });
+      for (const s of ["#paquetes", ".nav-hot"]) await expect(page.locator(s)).toBeVisible({ visible });
     });
   }
 
   test("every plan asks for the price on WhatsApp", async ({ page }) => {
     await page.goto("/paginas-web/");
-    await expect(page.locator(".plan .ask")).toHaveText(Array(4).fill("Pide tu precio por WhatsApp"));
-    // One button per plan, each closed inside its own card
-    expect(await page.$$eval(".plan:not(.plan-ejemplo)", ps => ps.map(p => p.querySelectorAll(".btn-wa").length))).toEqual([1, 1, 1, 1]);
+    // Phones: one green button inside each plan. Wide screens: one per column of the table
+    for (const s of [".plan .btn-verde", ".tabla .btn-verde"]) {
+      const links = await page.$$eval(s, as => as.map(a => decodeURIComponent(a.href)));
+      expect(links).toEqual(["Mini web", "Emprendedor", "Negocio", "Premium"].map(n => "https://wa.me/51999759353?text=Hola, me interesa el plan " + n + " de página web para mi negocio."));
+    }
     expect(await page.$$eval("#paquetes a", as => as.length)).toBe(3);
-    expect(await page.$$eval(".plan .btn-wa", as => as.every(a => a.href.startsWith("https://wa.me/51999759353?text=")))).toBe(true);
+  });
+});
+
+test.describe("web plans page and catalog, new design", () => {
+  const PLANS = [["mini", "restaurante"], ["emprendedor", "grabados"], ["negocio", "regalos"], ["premium", "pizzeria"]];
+
+  test("the street shows six shops that open their example, plus one that asks for yours", async ({ page }) => {
+    await page.goto("/paginas-web/");
+    await expect(page.locator("h1")).toHaveText("Tu negocio, en internet.");
+    const hrefs = await page.$$eval(".calle .tiendita", as => as.map(a => a.getAttribute("href")));
+    expect(hrefs.length).toBe(7);
+    for (const h of hrefs.slice(0, 6)) expect((await page.request.get(h)).ok(), h).toBe(true);
+    expect(hrefs[6]).toMatch(/wa\.me\/51999759353/);
+    await expect(page.locator(".ej")).toHaveCount(7);
+  });
+
+  test("on phones each plan is a tab, with its own example, by tap, by keyboard and by link", async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto("/paginas-web/");
+    await expect(page.locator(".tabla")).toBeHidden();
+    await expect(page.locator("#plan-negocio")).toBeVisible();
+    for (const [id, demo] of PLANS) {
+      await page.locator("#tab-" + id).click();
+      await expect(page.locator(".plan:visible")).toHaveCount(1);
+      await expect(page.locator("#plan-" + id)).toBeVisible();
+      await expect(page.locator("#plan-" + id + " > .enlace")).toHaveAttribute("href", "/paginas-web/ejemplos/" + demo + "/");
+    }
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#tab-mini")).toBeFocused();
+    await expect(page.locator("#plan-mini")).toBeVisible();
+    await page.goto("/");
+    await page.goto("/paginas-web/#plan-premium");
+    await expect(page.locator("#plan-premium")).toBeVisible();
+    await expect(page.locator("#planes-title")).toBeInViewport();
+  });
+
+  test("on wide screens the four plans are compared side by side", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/paginas-web/#plan-negocio");
+    await expect(page.locator(".tabla")).toBeVisible();
+    await expect(page.locator("#planes-title")).toBeInViewport();
+    await expect(page.locator(".tabla thead th .letrero")).toHaveText(["Mini web", "Emprendedor", "Negocio", "Premium"]);
+    expect(await page.$$eval(".tabla .pedir .enlace", as => as.map(a => a.getAttribute("href")))).toEqual(PLANS.map(p => "/paginas-web/ejemplos/" + p[1] + "/"));
+  });
+
+  for (const viewport of [MOBILE, { width: 320, height: 568 }, { width: 360, height: 640 }, { width: 768, height: 1024 }, { width: 1024, height: 700 }, { width: 1440, height: 900 }]) {
+    test("the catalog at " + viewport.width + "px: everything fits, jumps to a plan and offers its example", async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/#catalogo-web");
+      await page.locator("#catJumps button", { hasText: "Premium" }).click();
+      await expect(page.locator("#catJumps [aria-current]")).toHaveText("Premium");
+      await expect(page.locator("#catWaTxt")).toHaveText("Quiero el plan Premium");
+      await page.goto("about:blank");
+      await page.goto("/#catalogo-web-11");
+      await expect(page.locator("#catDemos a")).toHaveText("Abrir Volpizza");
+      const box = await page.evaluate(() => ["#catBook", ".cat-top", ".cat-foot", "#catClose", "#catWa", "#catDemos a"].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { t: r.top, b: r.bottom, l: r.left, r: r.right }; }));
+      // The longest pair of buttons also fits
+      await page.goto("about:blank");
+      await page.goto("/#catalogo-web-7");
+      await expect(page.locator("#catWaTxt")).toHaveText("Quiero el plan Emprendedor");
+      expect(await page.evaluate(() => { const w = document.querySelector("#catWa"), d = document.querySelector("#catDemos a"); return w.getBoundingClientRect().right <= innerWidth && w.scrollWidth <= w.clientWidth && d.scrollWidth <= d.clientWidth; })).toBe(true);
+      await page.goto("about:blank");
+      await page.goto("/#catalogo-web-11");
+      const [book, top, foot, ...btns] = box;
+      expect(book.t).toBeGreaterThanOrEqual(top.b - 1);
+      expect(book.b).toBeLessThanOrEqual(foot.t + 1);
+      expect(foot.b).toBeLessThanOrEqual(viewport.height + 1);
+      for (const x of [book, ...btns]) { expect(x.l).toBeGreaterThanOrEqual(0); expect(x.r).toBeLessThanOrEqual(viewport.width); }
+      await page.locator("#catDemos a").click();
+      await expect(page).toHaveURL(/\/paginas-web\/ejemplos\/pizzeria\/$/);
+    });
+  }
+
+  for (const width of [375, 1440]) test("the page has no serious axe violations in the dark theme at " + width + "px", async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    await page.goto("/paginas-web/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const r = await new AxeBuilder({ page }).analyze();
+    expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id + ": " + v.nodes.map(n => n.target).join(", "))).toEqual([]);
   });
 });
 
@@ -1405,7 +1493,7 @@ test.describe("way back home from the web plans", () => {
       for (const i of [0, 1]) {
         await page.goto("/paginas-web/");
         const back = page.locator(".back").nth(i);
-        await expect(back).toHaveText("Volver al inicio");
+        await expect(back).toContainText("Volver al inicio");
         if (i === 0) await expect(back).toBeInViewport();
         expect((await back.boundingBox()).height).toBeGreaterThanOrEqual(44);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

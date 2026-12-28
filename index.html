@@ -204,9 +204,9 @@
       </div>
     </div>
     <button class="catband-book" type="button" data-catalogo="web" aria-haspopup="dialog" aria-label="Ábreme: catálogo de páginas web">
-      <span class="cb-page cb-p1"><img src="assets/catalogo-web/pagina-03-mini.webp" alt="" width="220" height="256" loading="lazy" decoding="async"></span>
-      <span class="cb-page cb-p2"><img src="assets/catalogo-web/pagina-11-mini.webp" alt="" width="220" height="256" loading="lazy" decoding="async"></span>
-      <span class="cb-cover"><img src="assets/catalogo-web/portada.webp" alt="" width="460" height="537" loading="lazy" decoding="async"></span>
+      <span class="cb-page cb-p1"><img src="assets/catalogo-web/pagina-03-mini.webp" alt="" width="220" height="330" loading="lazy" decoding="async"></span>
+      <span class="cb-page cb-p2"><img src="assets/catalogo-web/pagina-14-mini.webp" alt="" width="220" height="330" loading="lazy" decoding="async"></span>
+      <span class="cb-cover"><img src="assets/catalogo-web/portada.webp" alt="" width="460" height="690" loading="lazy" decoding="async"></span>
       <span class="cb-tag" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Ábreme</span>
     </button>
   </div>
@@ -330,10 +330,10 @@
   <div class="gal-group gal-planes">
     <h3>Planes y ejemplos, desde <span class="gp-from">S/&nbsp;247</span></h3>
     <ul class="gp-list">
-    <li><a class="gp-card" href="/paginas-web/#plan-emprendedor"><img src="/paginas-web/assets/img/portafolio/emprendedor-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Emprendedor</b><small>Una página completa</small></span></a></li>
-    <li><a class="gp-card" href="/paginas-web/#plan-negocio"><img src="/paginas-web/assets/img/portafolio/negocio-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Negocio</b><small>Galería y pedidos por WhatsApp</small></span></a></li>
+    <li><a class="gp-card" href="/paginas-web/#plan-emprendedor"><img src="/paginas-web/assets/img/portafolio/grabados-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Emprendedor</b><small>Una página completa</small></span></a></li>
+    <li><a class="gp-card" href="/paginas-web/#plan-negocio"><img src="/paginas-web/assets/img/portafolio/regalos-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Negocio</b><small>Galería y pedidos por WhatsApp</small></span></a></li>
     <li><a class="gp-card" href="/paginas-web/#plan-premium"><img src="/paginas-web/assets/img/portafolio/premium-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Premium</b><small>Como la web que estás viendo</small></span></a></li>
-    <li><a class="gp-card" href="/paginas-web/#plan-mini"><img src="/paginas-web/assets/img/portafolio/mini-web-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Mini web</b><small>Una sola pantalla</small></span></a></li>
+    <li><a class="gp-card" href="/paginas-web/#plan-mini"><img src="/paginas-web/assets/img/portafolio/restaurante-pc.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"><span class="gp-txt"><b>Mini web</b><small>Una sola pantalla</small></span></a></li>
     </ul>
     <div class="gp-actions">
       <button class="btn btn-azul" type="button" data-catalogo="web" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg> Hojear el catálogo</button>
@@ -378,31 +378,35 @@
 <div class="cat" id="cat" role="dialog" aria-modal="true" aria-labelledby="catTitle" hidden>
   <div class="cat-top">
     <h2 class="cat-title" id="catTitle">Catálogo <i class="cat-title-long">de </i><span>páginas web</span></h2>
+    <div class="cat-jumps" id="catJumps"></div>
     <button class="cat-tool" id="catIndexBtn" type="button" aria-expanded="false" aria-controls="catIndex"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Índice</span></button>
     <button class="cat-tool" id="catZoomBtn" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/></svg><span>Ampliar</span></button>
     <button class="cat-tool cat-sound" id="catSoundBtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="snd-on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="snd-off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><span>Sonido</span></button>
-    <a class="btn btn-verde btn-sm cat-wa" id="catWa" href="https://wa.me/51999759353" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg><span>Pedir por WhatsApp</span></a>
     <button class="cat-close" id="catClose" type="button" aria-label="Cerrar catálogo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="cat-stage">
     <div class="cat-book" id="catBook">
-      <div class="cat-page cat-left"><img alt="" width="1400" height="1634"></div>
-      <div class="cat-page cat-right"><img alt="" width="1400" height="1634"></div>
+      <div class="cat-page cat-left"><img alt="" width="1400" height="2100"></div>
+      <div class="cat-page cat-right"><img alt="" width="1400" height="2100"></div>
       <div class="cat-leaf" aria-hidden="true">
-        <div class="cat-face cat-front"><img alt="" width="1400" height="1634"><span class="cat-shade"></span></div>
-        <div class="cat-face cat-back"><img alt="" width="1400" height="1634"><span class="cat-shade"></span></div>
+        <div class="cat-face cat-front"><img alt="" width="1400" height="2100"><span class="cat-shade"></span></div>
+        <div class="cat-face cat-back"><img alt="" width="1400" height="2100"><span class="cat-shade"></span></div>
       </div>
     </div>
   </div>
   <div class="cat-foot">
+    <span class="cat-demos" id="catDemos"></span>
+    <div class="cat-ctrl">
     <button class="cat-nav cat-end" id="catFirst" type="button" aria-label="Ir a la portada"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
     <button class="cat-nav" id="catPrev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="cat-pos">
-      <p class="cat-count" id="catCount" aria-live="polite">Página 1 de 66</p>
+      <p class="cat-count" id="catCount" aria-live="polite">Página 1 de 16</p>
       <span class="cat-progress" aria-hidden="true"><span id="catBar"></span></span>
     </div>
     <button class="cat-nav" id="catNext" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="cat-nav cat-end" id="catLast" type="button" aria-label="Ir a la última página"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 5l7 7-7 7M18 5v14"/></svg></button>
+    </div>
+    <a class="btn btn-verde cat-wa" id="catWa" href="https://wa.me/51999759353" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></svg><span id="catWaTxt">Pedir por WhatsApp</span></a>
   </div>
   <aside class="cat-index" id="catIndex" aria-label="Índice del catálogo" hidden>
     <div class="cat-index-head">

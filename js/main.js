@@ -283,11 +283,14 @@
     var CATS = {
       web: {
         n: 16, dir: 'assets/catalogo-web/', hash: '#catalogo-web', name: 'catálogo de páginas web', title: ['de ', 'páginas web'],
+        // [name in the index, first page, short name for the jump buttons]
         sections: [
-          ['Portada', 1], ['¿Por qué una web?', 2], ['Los planes, de un vistazo', 3], ['Emprendedor', 4], ['Negocio', 6],
-          ['Premium', 8], ['Mini web', 10], ['Paquetes web + impresos', 11], ['Desde el segundo año', 12],
-          ['Google Maps', 13], ['Cómo trabajamos', 14], ['Preguntas', 15], ['Contacto', 16]
-        ]
+          ['Portada', 1], ['¿Por qué una web?', 2], ['Los planes, de un vistazo', 3, 'Planes'], ['Mini web', 4, 'Mini web'], ['Emprendedor', 6, 'Emprendedor'],
+          ['Negocio', 8, 'Negocio'], ['Premium', 10, 'Premium'], ['Más ejemplos', 12], ['Promoción web + impresos', 14, 'Promoción'], ['Cómo trabajamos', 15], ['Contacto', 16]
+        ],
+        // Example site shown on each page, and what the green button asks for
+        demos: { 5: ['Kuyay', 'restaurante'], 7: ['Buril', 'grabados'], 9: ['Confeti', 'regalos'], 11: ['Volpizza', 'pizzeria'], 12: ['Nébula', 'peluqueria'], 13: ['Bodas', 'bodas'] },
+        ask: { 'Mini web': 'la Mini web', 'Emprendedor': 'el plan Emprendedor', 'Negocio': 'el plan Negocio', 'Premium': 'el plan Premium', 'Promoción web + impresos': 'la promoción web + impresos' }
       }
     };
     var catId = 'web', CAT = CATS.web, CAT_N = CAT.n;
@@ -306,6 +309,14 @@
         catZoom = document.getElementById('catZoom'),
         catZoomBody = document.getElementById('catZoomBody');
     var catSpreadMq = window.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)');
+    // Straight to each plan, without opening the index
+    var catJumps = document.getElementById('catJumps');
+    CAT.sections.forEach(function(s){
+      if (!s[2]) return;
+      var b = el('button', { type: 'button', 'data-sec': s[0] }, s[2]);
+      b.addEventListener('click', function(){ catGo(s[1]); });
+      catJumps.appendChild(b);
+    });
     var catPage = 1, catOpener = null, catAnim = null, catCache = {}, catThumbsBuilt = false;
 
     var catSrc = function(n){ return CAT.dir + 'pagina-' + (n < 10 ? '0' : '') + n + '.webp'; };
@@ -355,7 +366,22 @@
       document.getElementById('catFirst').disabled = atStart;
       document.getElementById('catNext').disabled = atEnd;
       document.getElementById('catLast').disabled = atEnd;
-      catWa.href = WA + encodeURIComponent('Hola, vi el ' + CAT.name + ' en la página web y me interesa ' + (p[0] && p[1] ? 'lo de las ' : 'lo de la ') + catLabel(p).toLowerCase() + (catId === 'web' ? ' (' + catSection(p[1] || p[0]) + ')' : '') + '.');
+      var names = p.filter(Boolean).map(catSection).filter(function(s, i, a){ return a.indexOf(s) === i; });
+      var want = names.map(function(s){ return CAT.ask[s]; }).filter(Boolean)[0];
+      document.getElementById('catWaTxt').textContent = want ? 'Quiero ' + want.replace(' web + impresos', '') : 'Pedir por WhatsApp';
+      catWa.href = WA + encodeURIComponent('Hola, vi el ' + CAT.name + ' en la página web y ' + (want ? 'quiero ' + want : 'me interesa ' + (p[0] && p[1] ? 'lo de las ' : 'lo de la ') + catLabel(p).toLowerCase() + ' (' + names.join(' y ') + ')') + '.');
+      var demos = document.getElementById('catDemos');
+      demos.textContent = '';
+      p.forEach(function(n){
+        var d = n && CAT.demos[n];
+        if (d) demos.appendChild(el('a', { 'class': 'btn', href: '/paginas-web/ejemplos/' + d[1] + '/' }, 'Abrir ' + d[0]));
+      });
+      var on = null;
+      Array.prototype.forEach.call(catJumps.children, function(b){
+        var is = names.indexOf(b.getAttribute('data-sec')) >= 0;
+        if (is){ on = b; b.setAttribute('aria-current', 'true'); } else b.removeAttribute('aria-current');
+      });
+      if (on) catJumps.scrollLeft = on.offsetLeft - (catJumps.clientWidth - on.offsetWidth) / 2;
       catUrl();
       // Warm up the next and previous pages so turning feels instant
       var step = catSpread() ? 2 : 1;
@@ -517,7 +543,7 @@
       for (var n = 1; n <= CAT_N; n++){
         (function(n){
           var b = el('button', { type: 'button', 'class': 'cat-thumb', 'aria-label': 'Ir a la página ' + n });
-          b.appendChild(el('img', { src: catSrc(n).replace('.webp', '-mini.webp'), alt: '', width: 220, height: 256, loading: 'lazy', decoding: 'async' }));
+          b.appendChild(el('img', { src: catSrc(n).replace('.webp', '-mini.webp'), alt: '', width: 220, height: 330, loading: 'lazy', decoding: 'async' }));
           b.appendChild(el('span', { 'aria-hidden': 'true' }, String(n)));
           b.addEventListener('click', function(){ catPick(n); });
           grid.appendChild(b);
@@ -542,7 +568,7 @@
     var catOpenZoom = function(pages){
       catZoomBody.textContent = '';
       pages.forEach(function(n){
-        if (n) catZoomBody.appendChild(el('img', { src: catSrc(n), alt: 'Página ' + n + ' ampliada', width: 1400, height: 1634 }));
+        if (n) catZoomBody.appendChild(el('img', { src: catSrc(n), alt: 'Página ' + n + ' ampliada', width: 1400, height: 2100 }));
       });
       catZoom.hidden = false;
       catZoomBody.scrollLeft = 0;

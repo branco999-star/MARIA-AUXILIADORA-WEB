@@ -68,12 +68,10 @@ for (const { slug, title } of DEMOS) {
   test(`the plans page shows the ${slug} card with captures and a link to the demo`, async ({ page }) => {
     await page.goto("/paginas-web/");
     const card = page.locator(`#ejemplo-${slug}`);
-    for (const img of [".laptop img", ".phone img"]) {
-      await card.locator(img).scrollIntoViewIfNeeded();
-      await expect.poll(() => card.locator(img).evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
-    }
-    await expect(card.locator(`a[href="${path}"]`)).toHaveCount(1);
-    await expect(card.locator(".btn-wa")).toHaveAttribute("href", /wa\.me\/51999759353/);
+    await card.locator("img").scrollIntoViewIfNeeded();
+    await expect.poll(() => card.locator("img").evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
+    await expect(card.locator(`.acc a[href="${path}"]`)).toHaveCount(1);
+    await expect(card.locator(".wa")).toHaveAttribute("href", /wa\.me\/51999759353/);
   });
 }
 
@@ -103,11 +101,9 @@ test.describe("wedding line site", () => {
   test("the plans page shows its card", async ({ page }) => {
     await page.goto("/paginas-web/");
     const card = page.locator("#ejemplo-bodas");
-    for (const img of [".laptop img", ".phone img"]) {
-      await card.locator(img).scrollIntoViewIfNeeded();
-      await expect.poll(() => card.locator(img).evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
-    }
-    await expect(card.locator(`a[href="${path}"]`)).toHaveCount(1);
-    await expect(card.locator(".btn-wa")).toHaveAttribute("href", /wa\.me\/51999759353/);
+    await card.locator("img").scrollIntoViewIfNeeded();
+    await expect.poll(() => card.locator("img").evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
+    await expect(card.locator(`.acc a[href="${path}"]`)).toHaveCount(1);
+    await expect(card.locator(".wa")).toHaveAttribute("href", /wa\.me\/51999759353/);
   });
 });

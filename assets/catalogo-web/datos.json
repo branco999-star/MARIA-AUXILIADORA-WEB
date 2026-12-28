@@ -1,12 +1,26 @@
 {
  "plans": [
   {
+   "id": "mini",
+   "name": "Mini web",
+   "tag": "",
+   "ideal": "Es para ti si estás empezando y quieres un enlace para compartir.",
+   "feats": [
+    "Logo y colores de tu marca",
+    "Botones de WhatsApp, llamada, mapa y redes",
+    "Dominio .com y publicación por 1 año incluidos",
+    "Con animación, si quieres"
+   ],
+   "meta": [
+    "1 a 3 días",
+    "1 ronda"
+   ]
+  },
+  {
    "id": "emprendedor",
    "name": "Emprendedor",
-   "addon": "",
    "tag": "",
-   "desc": "Una página completa para que tus clientes te encuentren en Google y te escriban.",
-   "ideal": "Ideal si ofreces pocos servicios y quieres que te encuentren.",
+   "ideal": "Es para ti si ofreces pocos servicios y quieres que te encuentren.",
    "feats": [
     "Quiénes somos, servicios y contacto",
     "WhatsApp, Google Maps y redes",
@@ -14,17 +28,15 @@
     "Dominio .com y alojamiento por 1 año"
    ],
    "meta": [
-    "Entrega: 3 a 7 días",
-    "1 ronda de cambios"
+    "3 a 7 días",
+    "1 ronda"
    ]
   },
   {
    "id": "negocio",
    "name": "Negocio",
-   "addon": "",
    "tag": "Recomendado",
-   "desc": "Para mostrar tus productos o trabajos y recibir pedidos directo a tu WhatsApp.",
-   "ideal": "Ideal si quieres mostrar tus trabajos y recibir pedidos.",
+   "ideal": "Es para ti si quieres mostrar tus trabajos y recibir pedidos.",
    "feats": [
     "Todo lo del plan Emprendedor",
     "Diseño propio de 5 a 7 secciones",
@@ -33,17 +45,15 @@
     "Optimizada para Google y redes"
    ],
    "meta": [
-    "Entrega: 1 a 2 semanas",
-    "2 rondas de cambios"
+    "1 a 2 semanas",
+    "2 rondas"
    ]
   },
   {
    "id": "premium",
    "name": "Premium",
-   "addon": "",
-   "tag": "El más completo",
-   "desc": "Una web que destaca, como la nuestra: hecha a medida y con todo lo necesario para vender.",
-   "ideal": "Ideal si tienes muchos productos o un catálogo y quieres distinguirte.",
+   "tag": "",
+   "ideal": "Es para ti si tienes muchos productos o un catálogo y quieres distinguirte.",
    "feats": [
     "Todo lo del plan Negocio",
     "Diseño exclusivo con animaciones",
@@ -53,26 +63,46 @@
     "Ficha de Google Maps lista y verificada"
    ],
    "meta": [
-    "Entrega: 2 a 4 semanas",
-    "3 rondas de cambios"
+    "2 a 4 semanas",
+    "3 rondas"
    ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "pizzeria",
+   "name": "Volpizza",
+   "desc": "Pizzería. La pizza se prepara en 3D mientras bajas por la página, y el cliente arma su pedido."
   },
   {
-   "id": "mini",
-   "name": "Mini web",
-   "addon": "También con animación",
-   "tag": "",
-   "desc": "Tu negocio en una sola pantalla, con su propio enlace para tus estados de WhatsApp e Instagram.",
-   "ideal": "Ideal si estás empezando y quieres un enlace para compartir.",
-   "feats": [
-    "Logo y colores de tu marca",
-    "Botones de WhatsApp, llamada, mapa y redes",
-    "Dominio .com y publicación por 1 año incluidos"
-   ],
-   "meta": [
-    "Entrega: 1 a 3 días",
-    "1 ronda de cambios"
-   ]
+   "id": "bodas",
+   "name": "María Auxiliadora Bodas",
+   "desc": "Bodas y eventos. Portada en vídeo, catálogo con precios y una etiqueta que los novios prueban con sus nombres."
+  },
+  {
+   "id": "peluqueria",
+   "name": "Nébula",
+   "desc": "Peluquería. Servicios con precio, galería de estilos y cita por WhatsApp."
+  },
+  {
+   "id": "regalos",
+   "name": "Confeti",
+   "desc": "Regalos. Catálogo con filtros, fotos en grande y pedido por WhatsApp."
+  },
+  {
+   "id": "grabados",
+   "name": "Buril",
+   "desc": "Grabados y letreros. Una sola página, sobria y clara: cada trabajo abre WhatsApp con su nombre."
+  },
+  {
+   "id": "restaurante",
+   "name": "Kuyay",
+   "desc": "Restaurante. El menú del día con la foto de cada plato, las bebidas y la reserva por WhatsApp."
+  },
+  {
+   "id": "imprenta",
+   "name": "Trama",
+   "desc": "Imprenta y publicidad. Los trabajos ordenados por tipo y un formulario de cotización."
   }
  ],
  "packs": [
@@ -109,32 +139,6 @@
  ],
  "from": "247",
  "legal": "Precios con IGV.",
- "opts": [
-  {
-   "title": "Dominio y alojamiento",
-   "desc": "Tu web sigue publicada. Los cambios sueltos se cotizan aparte.",
-   "rows": []
-  },
-  {
-   "title": "Mes a mes",
-   "desc": "Tus cambios, pagando cada mes. La opción A se paga aparte.",
-   "rows": [
-    "Emprendedor: 2 cambios al mes",
-    "Negocio: 4 cambios al mes",
-    "Premium: 8 cambios al mes"
-   ]
-  },
-  {
-   "title": "Anual todo incluido",
-   "desc": "Dominio, alojamiento, seguridad y cambios en un solo pago. 2 meses gratis.",
-   "rows": [
-    "Emprendedor: 2 cambios al mes",
-    "Negocio: 4 cambios al mes",
-    "Premium: 8 cambios al mes"
-   ]
-  }
- ],
- "maps": "Te dejamos tu ficha de Google completa y verificada, con fotos, horario y WhatsApp. Va incluida en Premium, y puedes sumarle un cartel de reseñas con QR para tu mostrador. Pregúntanos el precio por WhatsApp.",
  "steps": [
   [
    "Nos cuentas tu negocio",
@@ -152,32 +156,5 @@
    "La publicamos",
    "Pagas el otro 50 % y tu web sale a internet a tu nombre."
   ]
- ],
- "faq": [
-  [
-   "¿Cuánto cuesta?",
-   "Desde S/ 247, según el plan. Escríbenos de qué es tu negocio y te damos el precio exacto al momento, sin compromiso."
-  ],
-  [
-   "¿Qué necesito para empezar?",
-   "Tu logo, unas fotos de tu negocio o tus productos y los datos de contacto. Los textos también los aportas tú."
-  ],
-  [
-   "¿A nombre de quién queda la web?",
-   "A tu nombre, igual que el dominio. Todos los planes lo incluyen el primer año."
-  ],
-  [
-   "¿Cómo se paga?",
-   "Con Yape, Plin o transferencia: el 50 % al empezar y el otro 50 % antes de publicar. Todos los precios incluyen IGV."
-  ],
-  [
-   "¿Qué pasa después del primer año?",
-   "Eliges entre dominio y alojamiento, mes a mes o el pago anual con todos tus cambios incluidos. Te decimos el precio de la renovación antes de empezar, para que no haya sorpresas."
-  ],
-  [
-   "¿Y si quiero cambiar algo más adelante?",
-   "Con mantenimiento, tus cambios del mes van incluidos y los hacemos en máximo 48 horas laborables. Sin mantenimiento, cada cambio se cotiza aparte. Los cambios no usados no se acumulan."
-  ]
- ],
- "second": "El primer año ya va incluido. El precio de la renovación te lo decimos antes de empezar, por escrito. Después tú eliges cómo seguir."
+ ]
 }
