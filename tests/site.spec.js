@@ -413,6 +413,7 @@ test.describe("category galleries", () => {
     await expect(page.locator("#galBody .gal-thumb")).toHaveCount(7);
     // Only confirmed prices; the video made from a flyer has none until the shop approves it
     await expect(page.locator("#galBody .gal-group h3")).toHaveText(["Publicidad para tu negocio, desde S/ 60 (3)", "Vídeo a partir de tu volante (1)", "Volante animado, S/ 35 más con tus 1,000 volantes (2)", "Graduación y promoción, S/ 85 (1)"]);
+    await expect(page.locator("#galBody .gal-thumb").last()).toHaveAttribute("aria-label", /de película/);
     await page.locator("#galBody .gal-thumb").first().click();
     const v = page.locator("#galMedia video");
     await expect(v).toBeVisible();
@@ -751,7 +752,7 @@ test.describe("catalog page-turn sound", () => {
 
 test.describe("your business on the internet", () => {
   const S = "#tu-negocio-en-internet";
-  const SITES = [["restaurante", "TU RESTAURANTE"], ["bodas", "TUS EVENTOS"], ["pizzeria", "TU PIZZERÍA"], ["peluqueria", "TU PELUQUERÍA"], ["regalos", "TU BAZAR"], ["grabados", "TU TALLER"]];
+  const SITES = [["restaurante", "TU RESTAURANTE"], ["bodas", "TUS EVENTOS"], ["peluqueria", "TU PELUQUERÍA"], ["regalos", "TU BAZAR"], ["grabados", "TU TALLER"]];
 
   test("shows the price of /paginas-web/ and no address that could be someone else's", async ({ page }) => {
     await page.goto("/");
@@ -805,8 +806,8 @@ test.describe("your business on the internet", () => {
     await page.waitForTimeout(4200);
     await expect(word).toHaveText("TU RESTAURANTE");
     await expect(page.locator("#rubrosPause")).toBeHidden();
-    await page.locator(S + ' [data-ej="pizzeria"]').click();
-    await expect(word).toHaveText("TU PIZZERÍA");
+    await page.locator(S + ' [data-ej="peluqueria"]').click();
+    await expect(word).toHaveText("TU PELUQUERÍA");
   });
 
   for (const width of [320, 375, 768, 1024, 1440]) for (const colorScheme of ["light", "dark"]) {
@@ -1417,8 +1418,10 @@ test.describe("web plans page and catalog, new design", () => {
     for (const h of hrefs.slice(0, 5)) expect((await page.request.get(h)).ok(), h).toBe(true);
     expect(hrefs[5]).toMatch(/wa\.me\/51999759353/);
     await expect(page.locator(".ej")).toHaveCount(7);
-    // The pizzeria site is not finished: neither the page nor the catalog may show it yet
+    // The pizzeria site is not finished: neither the plans page, the home page nor the catalog may show it yet
     expect(await page.content()).not.toMatch(/pizz/i);
+    await page.goto("/");
+    expect(await page.content()).not.toMatch(/volpizza|pizzer/i);
     expect(await (await page.request.get("/assets/catalogo-web/datos.json")).text()).not.toMatch(/pizz/i);
   });
 

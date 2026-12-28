@@ -100,7 +100,7 @@ const CATEGORIES = [
     ["4-desde-tu-volante.mp4", "Vídeo hecho a partir del volante de la imprenta", "Vídeo a partir de tu volante", 11.5],
     ["5-volante-para-todos.mp4", "Volante animado: cómo funciona y para qué negocios", "Volante animado, S/ 35 más con tus 1,000 volantes", 3],
     ["6-volante-corto.mp4", "Volante animado de la imprenta, 13 segundos", "Volante animado, S/ 35 más con tus 1,000 volantes", 4],
-    ["7-graduacion.mp4", "Vídeo de promoción para inicial, primaria y secundaria", "Graduación y promoción, S/ 85", 6.5],
+    ["8-de-pelicula.mp4", "Vídeo de promoción «¡Tu promoción, de película!»", "Graduación y promoción, S/ 85", 1.4],
   ] },
   // One diploma per template; children's faces, names, group photos and class lists are blurred
   { id: "diplomas", title: "Diplomas", folder: "Diplomas", pick: [
