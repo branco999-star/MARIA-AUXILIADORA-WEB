@@ -1406,16 +1406,48 @@ test.describe("prices on request", () => {
 });
 
 test.describe("web plans page and catalog, new design", () => {
-  const PLANS = [["mini", "restaurante"], ["emprendedor", "grabados"], ["negocio", "regalos"], ["premium", "pizzeria"]];
+  const PLANS = [["mini", "restaurante"], ["emprendedor", "grabados"], ["negocio", "regalos"], ["premium", null]];
+  const site = d => d ? "/paginas-web/ejemplos/" + d + "/" : "/";
 
-  test("the street shows six shops that open their example, plus one that asks for yours", async ({ page }) => {
+  test("the street shows five shops that open their example, plus one that asks for yours", async ({ page }) => {
     await page.goto("/paginas-web/");
     await expect(page.locator("h1")).toHaveText("Tu negocio, en internet.");
     const hrefs = await page.$$eval(".calle .tiendita", as => as.map(a => a.getAttribute("href")));
-    expect(hrefs.length).toBe(7);
-    for (const h of hrefs.slice(0, 6)) expect((await page.request.get(h)).ok(), h).toBe(true);
-    expect(hrefs[6]).toMatch(/wa\.me\/51999759353/);
+    expect(hrefs.length).toBe(6);
+    for (const h of hrefs.slice(0, 5)) expect((await page.request.get(h)).ok(), h).toBe(true);
+    expect(hrefs[5]).toMatch(/wa\.me\/51999759353/);
     await expect(page.locator(".ej")).toHaveCount(7);
+    // The pizzeria site is not finished: neither the page nor the catalog may show it yet
+    expect(await page.content()).not.toMatch(/pizz/i);
+    expect(await (await page.request.get("/assets/catalogo-web/datos.json")).text()).not.toMatch(/pizz/i);
+  });
+
+  test("on phones the menu button stays on screen at the right, opens the sections and closes", async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto("/paginas-web/");
+    const btn = page.locator("#burger"), menu = page.locator("#menu");
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    await expect(btn).toBeInViewport();
+    const b = await btn.boundingBox();
+    expect(b.x + b.width).toBeGreaterThan(MOBILE.width - 30);
+    expect(b.x + b.width).toBeLessThanOrEqual(MOBILE.width);
+    expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(44);
+    await expect(menu).toBeHidden();
+    await btn.click();
+    await expect(menu).toBeInViewport();
+    await expect(menu.getByRole("link")).toHaveText(["Ejemplos", "Planes", "Promoción", "Preguntas", "Catálogo", "Volver al inicio"]);
+    const r = await new AxeBuilder({ page }).include(".cab-p").analyze();
+    expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
+    await menu.getByRole("link", { name: "Planes" }).click();
+    await expect(menu).toBeHidden();
+    await expect(page.locator("#planes-title")).toBeInViewport();
+    await btn.click();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(btn).toBeFocused();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(btn).toBeHidden();
+    await expect(menu.getByRole("link")).toHaveCount(4);
   });
 
   test("on phones each plan is a tab, with its own example, by tap, by keyboard and by link", async ({ page }) => {
@@ -1427,7 +1459,7 @@ test.describe("web plans page and catalog, new design", () => {
       await page.locator("#tab-" + id).click();
       await expect(page.locator(".plan:visible")).toHaveCount(1);
       await expect(page.locator("#plan-" + id)).toBeVisible();
-      await expect(page.locator("#plan-" + id + " > .enlace")).toHaveAttribute("href", "/paginas-web/ejemplos/" + demo + "/");
+      await expect(page.locator("#plan-" + id + " > .enlace")).toHaveAttribute("href", site(demo));
     }
     await page.keyboard.press("ArrowRight");
     await expect(page.locator("#tab-mini")).toBeFocused();
@@ -1444,7 +1476,7 @@ test.describe("web plans page and catalog, new design", () => {
     await expect(page.locator(".tabla")).toBeVisible();
     await expect(page.locator("#planes-title")).toBeInViewport();
     await expect(page.locator(".tabla thead th .letrero")).toHaveText(["Mini web", "Emprendedor", "Negocio", "Premium"]);
-    expect(await page.$$eval(".tabla .pedir .enlace", as => as.map(a => a.getAttribute("href")))).toEqual(PLANS.map(p => "/paginas-web/ejemplos/" + p[1] + "/"));
+    expect(await page.$$eval(".tabla .pedir .enlace", as => as.map(a => a.getAttribute("href")))).toEqual(PLANS.map(p => site(p[1])));
   });
 
   for (const viewport of [MOBILE, { width: 320, height: 568 }, { width: 360, height: 640 }, { width: 768, height: 1024 }, { width: 1024, height: 700 }, { width: 1440, height: 900 }]) {
@@ -1457,7 +1489,7 @@ test.describe("web plans page and catalog, new design", () => {
       await expect(page.locator("#catWaTxt")).toHaveText("Quiero el plan Premium");
       await page.goto("about:blank");
       await page.goto("/#catalogo-web-11");
-      await expect(page.locator("#catDemos a")).toHaveText("Abrir Volpizza");
+      await expect(page.locator("#catDemos a")).toHaveText("Abrir nuestra web");
       const box = await page.evaluate(() => ["#catBook", ".cat-top", ".cat-foot", "#catClose", "#catWa", "#catDemos a"].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { t: r.top, b: r.bottom, l: r.left, r: r.right }; }));
       // The longest pair of buttons also fits
       await page.goto("about:blank");
@@ -1472,7 +1504,8 @@ test.describe("web plans page and catalog, new design", () => {
       expect(foot.b).toBeLessThanOrEqual(viewport.height + 1);
       for (const x of [book, ...btns]) { expect(x.l).toBeGreaterThanOrEqual(0); expect(x.r).toBeLessThanOrEqual(viewport.width); }
       await page.locator("#catDemos a").click();
-      await expect(page).toHaveURL(/\/paginas-web\/ejemplos\/pizzeria\/$/);
+      await expect(page).toHaveURL(/3000\/$/);
+      await expect(page.locator("#cat")).toBeHidden();
     });
   }
 

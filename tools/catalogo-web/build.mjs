@@ -17,7 +17,7 @@ const HIDE = "[class*=demo-],.fab,#cookies{display:none!important}";
 
 // 1. Fresh captures of every example and of our own site, four at a time
 const EX = "/paginas-web/ejemplos/";
-const jobs = [["restaurante", EX + "restaurante/"], ["bodas", EX + "bodas/"], ["pizzeria", EX + "pizzeria/"], ["peluqueria", EX + "peluqueria/"], ["regalos", EX + "regalos/"], ["grabados", EX + "grabados/"], ["nuestra", "/"]]
+const jobs = [["restaurante", EX + "restaurante/"], ["bodas", EX + "bodas/"], ["peluqueria", EX + "peluqueria/"], ["regalos", EX + "regalos/"], ["grabados", EX + "grabados/"], ["nuestra", "/"]]
   .flatMap(([slug, path]) => [[slug, path, "pc", { width: 1280, height: 800 }, 1.5], [slug, path, "movil", { width: 390, height: 844 }, 2]]);
 await Promise.all([1, 2, 3, 4].map(async () => {
   for (let j; (j = jobs.shift());) {
@@ -25,7 +25,7 @@ await Promise.all([1, 2, 3, 4].map(async () => {
     const p = await browser.newPage({ viewport, deviceScaleFactor });
     await p.goto(BASE + path);
     await p.addStyleTag({ content: HIDE });
-    await p.waitForTimeout(slug === "pizzeria" ? 6000 : 2500); // entrance animations and the 3D pizza
+    await p.waitForTimeout(slug === "nuestra" ? 5000 : 2500); // entrance animations
     await p.screenshot({ path: `${SHOTS}/${slug}-${name}.jpg`, type: "jpeg", quality: 90 });
     await p.close();
   }
