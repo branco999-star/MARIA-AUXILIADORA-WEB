@@ -19,12 +19,12 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 
 ### Contenido y secciones
 - [x] Portada con el titular «Todo para tu negocio, oficina y colegio» (propuesto por Branco el 2026-12-28; sustituye a «Impreso con orgullo en Chosica»), botón de WhatsApp y la máquina en movimiento, con botón de pausa; el celular descarga una imagen y un vídeo más ligeros
-- [x] En la portada, sin bajar: «10 % de descuento en imprenta por la web», qué es la tienda (imprenta, librería y bazar en Chosica) y una línea de confianza (delivery gratis en Chosica, Yape y Plin, autorizada por SUNAT)
+- [x] En la portada, sin bajar: «10 % de descuento pidiendo por la web», qué es la tienda (imprenta, librería y bazar en Chosica) y una línea de confianza (delivery gratis en Chosica, Yape y Plin, autorizada por SUNAT)
 - [x] Precios a la vista en su tarjeta: tazas desde S/ 4.80, 1,000 volantes de 1/4 de hoja a S/ 100 y vídeos promocionales desde S/ 60
 - [x] Graduación tiene tarjeta propia, que abre juntos los cuadros y los diplomas, sin fotos repetidas
-- [x] El 10 % de descuento es solo para productos de imprenta (confirmado el 2026-12-28): la portada y el formulario lo dicen, y los mensajes de WhatsApp solo lo piden en cajas, bolsas, invitaciones, sellos, tarjetas y volantes, copias, anillados, empastados, enmicados, almanaques, imantados, boletas, serigrafía y diagramación
+- [x] El 10 % de descuento es solo para productos de imprenta (confirmado el 2026-12-28). Los textos de la web lo anuncian sin ese detalle, porque confundía; los mensajes de WhatsApp de cada producto solo lo piden en cajas, bolsas, invitaciones, sellos, tarjetas y volantes, copias, anillados, empastados, enmicados, almanaques, imantados, boletas, serigrafía y diagramación
 - [x] Contador de visitas de Vercel (sin cookies) en la portada y en `/paginas-web/`; solo funciona en la web publicada (`js/visitas.js`)
-- [x] Un solo formulario corto, «Pide tu precio ahora» (producto y cantidad), con el 10 % de descuento en productos de imprenta por pedir desde la web; no trae ningún producto elegido, y abre WhatsApp con el mensaje escrito, que menciona el descuento si el producto es de imprenta; no guarda datos
+- [x] Un solo formulario corto, «Pide tu precio ahora» (producto y cantidad), con el 10 % de descuento por pedir desde la web; no trae ningún producto elegido, y abre WhatsApp con el mensaje escrito, que menciona el descuento si el producto es de imprenta; no guarda datos
 - [x] Franja de temporada debajo de la portada: catálogo de calendarios 2027 ahora, páginas web cuando cambie la campaña
 - [x] Una sola sección de productos: los 11 más pedidos en grande y un botón «Ver los 31 servicios» con la lista completa. Va justo después de la portada, y cada producto lleva «Ver fotos» (o «Ver vídeos»)
 - [x] Al tocar un producto se abren primero sus fotos, con un botón verde grande «Pedir por WhatsApp» siempre visible abajo

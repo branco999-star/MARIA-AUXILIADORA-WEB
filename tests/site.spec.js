@@ -150,7 +150,7 @@ test("footer states more than 50 years in business", async ({ page }) => {
 test("quote form opens WhatsApp with the filled-in message, with or without an amount", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("form")).toHaveCount(1);
-  await expect(page.locator(".cotizador")).toContainText(/10\s% de descuento en productos de imprenta/);
+  await expect(page.locator(".cotizador")).toContainText(/10\s% de descuento por pedir desde la web/);
   await page.evaluate(() => { window.__opened = []; window.open = u => { window.__opened.push(u); return null; }; });
   // Nothing is chosen beforehand, and without a product nothing is sent
   await expect(page.locator("#f-servicio")).toHaveValue("");
@@ -744,12 +744,12 @@ test.describe("what sells, in plain sight", () => {
       await page.setViewportSize(viewport);
       await page.goto("/");
       const hero = page.locator(".hero");
-      await expect(hero.locator(".dscto")).toHaveText(/^10\s% de descuento en imprenta por la web$/);
+      await expect(hero.locator(".dscto")).toHaveText(/^10\s% de descuento pidiendo por la web$/);
       await expect(hero.locator(".dscto")).toBeInViewport({ ratio: 1 });
       await expect(hero.locator(".lead")).toContainText("Imprenta, librería y bazar en Chosica");
       await expect(hero.locator(".confianza li")).toHaveText(["Delivery gratis en Chosica", "Yape y Plin", "Autorizada por SUNAT"]);
       await expect(hero.locator(".confianza")).toBeInViewport({ ratio: 1 });
-      expect(decodeURIComponent(await hero.locator("a.btn").getAttribute("href"))).toContain("10 % de descuento en productos de imprenta");
+      expect(decodeURIComponent(await hero.locator("a.btn").getAttribute("href"))).toContain("10 % de descuento por pedir desde la web");
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     }
   });
