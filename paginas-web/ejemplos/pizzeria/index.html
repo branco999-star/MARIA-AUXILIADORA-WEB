@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volpizza — Pizzería animada en 3D (ejemplo plan Premium)</title>
+<meta name="description" content="Ejemplo del plan Premium para una pizzería: la pizza se cocina en 3D mientras bajas, un zorro roba galletas y el pedido sale directo por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF6EA">
+<meta property="og:title" content="Volpizza — Zorro pequeño. Pizza enorme.">
+<meta property="og:description" content="Baja y mira cómo se cocina tu pizza. Pide por WhatsApp antes de que Tino se la coma.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<link rel="icon" href="/paginas-web/ejemplos/pizzeria/img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/paginas-web/assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/paginas-web/assets/fonts/oleoscript-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/paginas-web/ejemplos/pizzeria/pizzeria.css">
+<script type="module" src="/paginas-web/ejemplos/pizzeria/pizzeria.js"></script>
+</head>
+<body data-wa="51999759353" data-currency="S/ " data-decimal="." data-intro="Hola, estoy probando la web de ejemplo de pizzería.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38h.59c.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m6-6-6 6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div class="demo-bar">
+  <div class="wrap"><span>Ejemplo del <b>plan Premium</b> <small>Pizzería, precios y dirección inventados.</small></span><a href="/paginas-web/">Ver los otros planes →</a><a class="demo-wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20pizzer%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así</a></div>
+</div>
+
+<header class="cab" id="cab">
+  <a class="marca" href="#inicio">Volpizza</a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#carta">Carta</a>
+    <a href="#historia">Historia</a>
+    <a href="#local">Local</a>
+  </nav>
+  <a class="pide" href="https://wa.me/51999759353?text=Hola%2C%20estoy%20probando%20la%20web%20de%20ejemplo%20de%20pizzer%C3%ADa.%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener">Pedir ahora <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<main>
+<section class="historia3d" id="inicio" aria-label="Cómo se hace tu pizza">
+  <div class="escena" id="escena">
+    <img class="poster" src="/paginas-web/ejemplos/pizzeria/img/portada.webp" alt="Tino, un zorro con gorro de chef, sujeta una pizza de pepperoni más grande que él" width="560" height="912" fetchpriority="high">
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div class="textos">
+      <div class="txt hero activo" data-paso="0">
+        <h1>Zorro pequeño. <em>Pizza enorme.</em></h1>
+        <a class="enlace" href="#carta">Ver la carta <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="txt" data-paso="1"><p class="num">1 de 7</p><h2>Primero, la masa.</h2><p>48 horas de reposo. Tino aguantó dos.</p></div>
+      <div class="txt" data-paso="2"><p class="num">2 de 7</p><h2>Salsa sin miedo.</h2><p>Tomate, sal y un chorro de aceite de oliva.</p></div>
+      <div class="txt" data-paso="3"><p class="num">3 de 7</p><h2>Llueve mozzarella.</h2><p>El mejor pronóstico del día.</p></div>
+      <div class="txt" data-paso="4"><p class="num">4 de 7</p><h2>Quince rodajas.</h2><p>Eran dieciséis. No preguntes.</p></div>
+      <div class="txt" data-paso="5"><p class="num">5 de 7</p><h2>Al horno de leña.</h2><p>90 segundos a 450&nbsp;°C. Ni uno más.</p></div>
+      <div class="txt" data-paso="6"><p class="num">6 de 7</p><h2>Albahaca al final.</h2><p>Después del horno, para que no se queme.</p></div>
+      <div class="txt" data-paso="7"><p class="num">7 de 7</p><h2>Lista. Y entera.</h2><p>Pídela antes de que Tino cambie de idea.</p><a class="btn" href="#carta">Elegir mi pizza</a></div>
+    </div>
+    <div class="barra">
+      <span class="baja"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Baja para cocinar</span>
+      <ol class="pasos" id="pasos">
+        <li><button type="button" data-ir="1.8"><span>Masa</span></button></li>
+        <li><button type="button" data-ir="2.75"><span>Salsa</span></button></li>
+        <li><button type="button" data-ir="3.75"><span>Queso</span></button></li>
+        <li><button type="button" data-ir="4.75"><span>Pepperoni</span></button></li>
+        <li><button type="button" data-ir="5.55"><span>Horno</span></button></li>
+        <li><button type="button" data-ir="6.68"><span>Albahaca</span></button></li>
+        <li><button type="button" data-ir="8"><span>Caja</span></button></li>
+      </ol>
+      <span class="pct" id="pct">0%</span>
+    </div>
+  </div>
+</section>
+
+<section class="carta" id="carta" aria-labelledby="t-carta">
+  <div class="wrap">
+    <div class="tit"><h2 id="t-carta">La carta. <em>Seis y ya.</em></h2><p>Todas de 32 cm. Suma las que quieras y manda el pedido por WhatsApp.</p></div>
+    <ul class="pizzas" id="pizzas">
+      <li data-nombre="Margherita" data-precio="29.90"><img src="/paginas-web/ejemplos/pizzeria/img/margherita.webp" alt="Pizza margherita con mozzarella y hojas de albahaca" width="520" height="520" loading="lazy"><h3>Margherita</h3><p>Tomate, mozzarella fresca y albahaca. La primera que robó Tino.</p></li>
+      <li data-nombre="Pepperoni" data-precio="32.90"><img src="/paginas-web/ejemplos/pizzeria/img/pepperoni.webp" alt="Pizza cubierta de rodajas de pepperoni" width="520" height="520" loading="lazy"><h3>Pepperoni</h3><p>Quince rodajas con los bordes tostados. Contadas dos veces.</p></li>
+      <li data-nombre="Champiñones" data-precio="34.90"><img src="/paginas-web/ejemplos/pizzeria/img/setas.webp" alt="Pizza con láminas de champiñones" width="520" height="520" loading="lazy"><h3>Champiñones</h3><p>Láminas de champiñón, mozzarella y un toque de ajo.</p></li>
+      <li data-nombre="Huerta" data-precio="33.90"><img src="/paginas-web/ejemplos/pizzeria/img/huerta.webp" alt="Pizza con pimiento verde, aceitunas negras y champiñones" width="520" height="520" loading="lazy"><h3>Huerta</h3><p>Pimiento, aceituna negra y champiñones. Aquí Tino no se acerca.</p></li>
+      <li data-nombre="Hawaiana" data-precio="34.90"><img src="/paginas-web/ejemplos/pizzeria/img/hawaiana.webp" alt="Pizza con trozos de piña y jamón" width="520" height="520" loading="lazy"><h3>Hawaiana</h3><p>Jamón y piña. No aceptamos debates, solo pedidos.</p></li>
+      <li data-nombre="Cuatro quesos" data-precio="36.90"><img src="/paginas-web/ejemplos/pizzeria/img/quesos.webp" alt="Pizza blanca de cuatro quesos dorados" width="520" height="520" loading="lazy"><h3>Cuatro quesos</h3><p>Mozzarella, gorgonzola, parmesano y fontina, sin salsa de tomate.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cuento" id="historia" aria-labelledby="t-historia">
+  <div class="wrap">
+    <div class="cuento-txt">
+      <h2 id="t-historia">Entró a robar. <em>Se quedó a cocinar.</em></h2>
+      <p>Una noche, Tino se coló por la puerta de atrás, se comió una margherita entera y se quedó mirando el horno.</p>
+      <p>Al día siguiente volvió con hambre y sin disculpas. Le pusimos un gorro. Desde entonces prueba todas las pizzas, aunque nadie se lo haya pedido.</p>
+      <button class="btn btn-claro" type="button" id="verCookies">Ver a Tino robar galletas</button>
+    </div>
+    <img src="/paginas-web/ejemplos/pizzeria/img/leche.webp" alt="Tino asoma detrás de una montaña de galletas con un vaso de leche" width="900" height="828" loading="lazy">
+  </div>
+</section>
+
+<section class="local" id="local" aria-labelledby="t-local">
+  <div class="wrap">
+    <h2 id="t-local">Ven con hambre.</h2>
+    <dl>
+      <div><dt>Dónde</dt><dd>Av. Ejemplo 321, Barranco<small>Dirección de ejemplo</small></dd></div>
+      <div><dt>Cuándo</dt><dd>Martes a domingo, 18:00 a 23:30<small>Lunes duerme el zorro</small></dd></div>
+      <div><dt>Cómo pagas</dt><dd>Yape, Plin, tarjeta o efectivo<small>Galletas no aceptamos</small></dd></div>
+    </dl>
+    <p class="acciones"><a class="btn" href="https://wa.me/51999759353?text=Hola%2C%20estoy%20probando%20la%20web%20de%20ejemplo%20de%20pizzer%C3%ADa.%20Quisiera%20reservar%20una%20mesa." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Reservar mesa</a><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Barranco%2C%20Lima" target="_blank" rel="noopener">Cómo llegar</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="pie"><div class="wrap"><span class="marca">Volpizza</span><p>Negocio inventado para enseñar un ejemplo de página web. El zorro y las pizzas están hechos en 3D con código.</p></div></footer>
+
+<div class="pedido" id="pedido" hidden><span id="resumen" aria-live="polite"></span><a class="btn" id="enviar" href="https://wa.me/51999759353" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Enviar pedido</a></div>
+
+<dialog class="ck" id="cookies" aria-labelledby="ck-t">
+  <button class="ck-x" type="button" data-ck="cerrar" aria-label="Cerrar aviso"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="ticket" id="ticket" data-estado="idle">
+    <canvas id="ckLienzo" aria-hidden="true"></canvas>
+    <img class="ck-foto" id="ckFoto" alt="" width="560" height="760" hidden>
+    <div class="ck-txt" aria-live="polite">
+      <i class="cuadros" aria-hidden="true"></i>
+      <h2 id="ck-t" tabindex="-1" autofocus><span id="ckA">Usamos</span> <em id="ckB">¡Cookies!</em></h2>
+      <p id="ckP">Nos ayudan a recordar tu pedido y a saber qué pizza gusta más.</p>
+      <div class="ck-op" id="ckAjustes" hidden>
+        <label><input type="checkbox" checked disabled> Necesarias <small>siempre activas</small></label>
+        <label><input type="checkbox"> Recordar mi pedido</label>
+        <label><input type="checkbox"> Saber qué pizza gusta más</label>
+      </div>
+      <div class="ck-bot"><button class="ck-sec ck-guardar" type="button" data-ck="guardar">Guardar selección</button><button class="ck-sec" type="button" data-ck="rechazar">Rechazar todas</button><button class="ck-link" type="button" data-ck="ajustes" aria-expanded="false" aria-controls="ckAjustes">Configurar</button></div>
+      <button class="btn ck-fin" type="button" data-ck="fin">A comer <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <i class="cuadros" aria-hidden="true"></i>
+      <small class="ck-nota">Aviso de ejemplo: esta página no guarda cookies.</small>
+    </div>
+    <button class="btn ck-si" type="button" data-ck="aceptar">Aceptar todas</button>
+  </div>
+</dialog>
+</body>
+</html>
