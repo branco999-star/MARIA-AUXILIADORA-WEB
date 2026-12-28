@@ -8,6 +8,13 @@
 !robots.txt
 !sitemap.xml
 
+# 2027 calendars campaign, over since 2026-12-28 (files kept here for next year)
+/assets/catalogo/
+/assets/galeria/almanaques/
+/assets/galeria/calendarios-imantados/
+/assets/img/catalogo-almanaques-2027.webp
+/paginas-web/assets/galeria/almanaques/
+
 # Explicitly excluded (already covered by the allowlist above)
 /Almanaques/
 /Bolsas kraft/

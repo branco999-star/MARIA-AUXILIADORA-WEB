@@ -5,10 +5,6 @@ const AxeBuilder = require("@axe-core/playwright").default;
 const WA_NUMBER = "51999759353";
 const MOBILE = { width: 375, height: 800 };
 
-// The seasonal campaign depends on the date: every test starts in the almanac season
-const ALMANACS = "2026-12-28T12:00:00-05:00";
-test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date(ALMANACS)); });
-
 // Scroll through the page so lazy images load and reveal animations run
 async function scrollAll(page) {
   await page.evaluate(async () => {
@@ -86,7 +82,7 @@ test("every internal link points to an existing section", async ({ page }) => {
 
 test("all main sections exist", async ({ page }) => {
   await page.goto("/");
-  for (const id of ["inicio", "calendarios-2027", "productos", "servicios", "tienda", "pedir", "tu-negocio-en-internet", "contacto"]) {
+  for (const id of ["inicio", "catalogo-de-webs", "productos", "servicios", "tienda", "pedir", "tu-negocio-en-internet", "contacto"]) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
 });
@@ -192,7 +188,7 @@ test("images have alt, size attributes, WebP and lazy loading below the fold", a
   const imgs = await page.$$eval("header img, main img, footer img", els => els.map(i => ({
     src: i.getAttribute("src"), alt: i.getAttribute("alt"), w: i.getAttribute("width"), h: i.getAttribute("height"), lazy: i.getAttribute("loading"),
   })));
-  expect(imgs.length).toBe(51);
+  expect(imgs.length).toBe(49);
   for (const i of imgs) {
     expect(i.alt, i.src).not.toBeNull();
     expect(i.w && i.h, i.src).toBeTruthy();
@@ -320,28 +316,28 @@ async function openService(page, id) {
 }
 
 test.describe("category galleries", () => {
-  const CATS = ["almanaques", "calendarios-imantados", "tazas-personalizadas", "bolsas-kraft", "cajas-con-tu-logo", "cirios-velas-y-velones", "llaveros-y-souvenirs", "invitaciones", "cuadros-de-promocion", "diseno-grafico",
+  const CATS = ["tazas-personalizadas", "bolsas-kraft", "cajas-con-tu-logo", "cirios-velas-y-velones", "llaveros-y-souvenirs", "invitaciones", "cuadros-de-promocion", "diseno-grafico",
     "impresiones-y-copias", "diagramacion", "sellos", "serigrafia", "enmicados", "empastados", "corte-y-anillado", "tarjetas-y-volantes",
     "placas-de-reconocimiento", "copas-personalizadas", "imagenes-de-santos", "sobres-y-folders", "agendas", "libros-contables",
     "cintas-de-embalaje-y-film", "escaneos", "tipeos", "creacion-de-paginas-web", "videos-promocionales", "diplomas"];
 
-  test("a single products section: the 11 most requested on sight and the 31 services behind one button", async ({ page }) => {
+  test("a single products section: the 11 most requested on sight and the 29 services behind one button", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".rejilla li")).toHaveCount(11);
     const list = page.locator("#servicios"), more = page.locator("#verTodos");
     await expect(list).toBeHidden();
-    await expect(more).toHaveText("Ver los 31 servicios");
+    await expect(more).toHaveText("Ver los 29 servicios");
     await more.click();
     await expect(list).toBeVisible();
     await expect(more).toHaveAttribute("aria-expanded", "true");
     expect(await page.$$eval("#servicios button", bs => bs.map(b => b.dataset.gal))).toEqual(CATS);
     // Polo shirts have no photos yet: that card asks on WhatsApp instead
-    await expect(list.locator("li")).toHaveCount(31);
+    await expect(list.locator("li")).toHaveCount(29);
     await expect(list.locator("a")).toHaveCount(1);
     await expect(list.locator("a")).toContainText("Polos estampados");
     await expect(list.locator("a")).toHaveAttribute("href", new RegExp(WA_NUMBER + ".*polos"));
     await expect(list).toContainText(/Desde S\/\s4\.80/);
-    for (const o of ["Tazas personalizadas", "Calendarios imantados 2027", "Polos estampados"]) await expect(page.locator("#f-servicio option", { hasText: o })).toHaveCount(1);
+    for (const o of ["Tazas personalizadas", "Polos estampados"]) await expect(page.locator("#f-servicio option", { hasText: o })).toHaveCount(1);
     // The big cards only use galleries that exist
     for (const ids of await page.$$eval(".rejilla button", bs => bs.map(b => b.dataset.gal))) for (const id of ids.split(" ")) expect(CATS).toContain(id);
     await more.click();
@@ -401,7 +397,7 @@ test.describe("category galleries", () => {
 
   test("the new services open their own photo galleries", async ({ page }) => {
     await page.goto("/");
-    for (const [id, n] of [["tazas-personalizadas", 2], ["calendarios-imantados", 2], ["sellos", 8], ["serigrafia", 3], ["corte-y-anillado", 2], ["empastados", 1], ["tarjetas-y-volantes", 2], ["placas-de-reconocimiento", 9], ["sobres-y-folders", 4], ["diplomas", 14], ["copas-personalizadas", 3]]) {
+    for (const [id, n] of [["tazas-personalizadas", 2], ["sellos", 8], ["serigrafia", 3], ["corte-y-anillado", 2], ["empastados", 1], ["tarjetas-y-volantes", 2], ["placas-de-reconocimiento", 9], ["sobres-y-folders", 4], ["diplomas", 14], ["copas-personalizadas", 3]]) {
       await openService(page, id);
       await expect(page.locator("#gal")).toBeVisible();
       await expect(page.locator("#gal img")).toHaveCount(n);
@@ -527,34 +523,35 @@ for (const width of [1024, 1099, 1100, 1239, 1240, 1440]) {
   });
 }
 
-test.describe("calendar catalog 2027", () => {
+test.describe("catalog viewer", () => {
   const DESKTOP = { width: 1440, height: 900 };
   const count = page => page.locator("#catCount");
-  const pageSrc = (n) => `assets/catalogo/pagina-${String(n).padStart(2, "0")}.webp`;
+  const pageSrc = (n) => `assets/catalogo-web/pagina-${String(n).padStart(2, "0")}.webp`;
 
-  test("all 66 pages and thumbnails exist, page 1 is our own cover and the supplier's last pages are gone", async ({ page }) => {
-    for (let n = 1; n <= 66; n++) {
-      for (const f of [pageSrc(n), pageSrc(n).replace(".webp", "-mini.webp")]) {
-        const res = await page.request.get("/" + f);
-        expect(res.status(), f).toBe(200);
-      }
+  test("the 2027 calendars campaign is over: nothing on the site offers them and old links land on the home page", async ({ page }) => {
+    for (const path of ["/", "/paginas-web/", "/paginas-web/negocio/"]) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.outerHTML.match(/almanaque|calendario/gi)), path).toBeNull();
     }
-    expect((await page.request.get("/assets/catalogo/pagina-67.webp")).status()).toBe(404);
-    // Our cover is 1162x1354, the supplier's pages are 1400 wide
-    await page.goto("/");
-    const widths = await page.evaluate(async srcs => Promise.all(srcs.map(s => new Promise(r => {
-      const i = new Image(); i.onload = () => r(i.naturalWidth); i.src = s;
-    }))), [pageSrc(1), pageSrc(2)]);
-    expect(widths).toEqual([1162, 1400]);
+    expect(await (await page.request.get("/assets/galeria/galeria.json")).text()).not.toMatch(/almanaque|calendario/i);
+    for (const h of ["#catalogo", "#catalogo-12", "#calendarios-2027"]) {
+      await page.goto("/paginas-web/");
+      await page.goto("/" + h);
+      await expect(page.locator("#cat")).toBeHidden();
+      await expect(page.locator("h1")).toBeInViewport();
+    }
+    // The files stay in the project for next year, but are not published
+    const ignore = require("fs").readFileSync(".vercelignore", "utf8");
+    for (const d of ["/assets/catalogo/", "/assets/galeria/almanaques/", "/assets/galeria/calendarios-imantados/"]) expect(ignore).toContain("\n" + d);
   });
 
   test("catalog pages are not downloaded until the viewer opens, and then only nearby pages", async ({ page }) => {
     const requested = [];
-    page.on("request", r => { if (/\/assets\/catalogo\/pagina-\d+\.webp/.test(r.url())) requested.push(r.url()); });
+    page.on("request", r => { if (/\/assets\/catalogo-web\/pagina-\d+\.webp/.test(r.url())) requested.push(r.url()); });
     await page.goto("/", { waitUntil: "networkidle" });
     await scrollAll(page);
     expect(requested).toEqual([]);
-    await page.locator("#calendarios-2027 .btn-cat").click();
+    await page.locator(".catband .btn-cat").click();
     await expect(page.locator("#cat")).toBeVisible();
     await page.waitForLoadState("networkidle");
     expect(requested.length).toBeGreaterThan(0);
@@ -564,41 +561,41 @@ test.describe("calendar catalog 2027", () => {
   test("book mode on desktop: cover alone, then two pages per spread, with arrows, keys, Home and End", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.goto("/");
-    await page.locator("#calendarios-2027 .btn-cat").click();
-    await expect(count(page)).toHaveText("Página 1 de 66");
+    await page.locator(".catband .btn-cat").click();
+    await expect(count(page)).toHaveText("Página 1 de 16");
     await expect(page.locator("#catPrev")).toBeDisabled();
     await expect(page.locator(".cat-right img")).toHaveAttribute("src", pageSrc(1));
     await page.locator("#catNext").click();
-    await expect(count(page)).toHaveText("Páginas 2 y 3 de 66");
+    await expect(count(page)).toHaveText("Páginas 2 y 3 de 16");
     await expect(page.locator(".cat-left img")).toHaveAttribute("src", pageSrc(2));
     await expect(page.locator(".cat-right img")).toHaveAttribute("src", pageSrc(3));
     await page.keyboard.press("ArrowRight");
-    await expect(count(page)).toHaveText("Páginas 4 y 5 de 66");
+    await expect(count(page)).toHaveText("Páginas 4 y 5 de 16");
     await page.keyboard.press("ArrowLeft");
-    await expect(count(page)).toHaveText("Páginas 2 y 3 de 66");
+    await expect(count(page)).toHaveText("Páginas 2 y 3 de 16");
     await page.keyboard.press("End");
-    await expect(count(page)).toHaveText("Página 66 de 66");
+    await expect(count(page)).toHaveText("Página 16 de 16");
     await expect(page.locator("#catNext")).toBeDisabled();
     await page.keyboard.press("Home");
-    await expect(count(page)).toHaveText("Página 1 de 66");
-    await expect(page).toHaveURL(/#catalogo-1$/);
+    await expect(count(page)).toHaveText("Página 1 de 16");
+    await expect(page).toHaveURL(/#catalogo-web-1$/);
   });
 
   test("one page at a time on phones, turning by swipe and by tapping the page", async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await page.goto("/");
-    await page.locator("#calendarios-2027 .btn-cat").click();
-    await expect(count(page)).toHaveText("Página 1 de 66");
+    await page.locator(".catband .btn-cat").click();
+    await expect(count(page)).toHaveText("Página 1 de 16");
     const book = page.locator("#catBook");
     const box = await book.boundingBox();
     await book.dispatchEvent("pointerdown", { pointerType: "touch", clientX: box.x + box.width - 20, bubbles: true });
     await book.dispatchEvent("pointerup", { pointerType: "touch", clientX: box.x + 20, bubbles: true });
     await book.dispatchEvent("click", { clientX: box.x + 20, bubbles: true });
-    await expect(count(page)).toHaveText("Página 2 de 66");
+    await expect(count(page)).toHaveText("Página 2 de 16");
     await page.mouse.click(box.x + box.width * .8, box.y + box.height / 2);
-    await expect(count(page)).toHaveText("Página 3 de 66");
+    await expect(count(page)).toHaveText("Página 3 de 16");
     await page.mouse.click(box.x + box.width * .2, box.y + box.height / 2);
-    await expect(count(page)).toHaveText("Página 2 de 66");
+    await expect(count(page)).toHaveText("Página 2 de 16");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
@@ -606,23 +603,23 @@ test.describe("calendar catalog 2027", () => {
   test("index jumps to a section; WhatsApp quotes the page being viewed", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.goto("/");
-    await page.locator("#calendarios-2027 .btn-cat").click();
+    await page.locator(".catband .btn-cat").click();
     await page.locator("#catIndexBtn").click();
     await expect(page.locator("#catIndex")).toBeVisible();
-    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(66);
-    await page.locator(".cat-sec", { hasText: "Imágenes 2027" }).click();
+    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(16);
+    await page.locator(".cat-sec", { hasText: "Paquetes web" }).click();
     await expect(page.locator("#catIndex")).toBeHidden();
-    await expect(count(page)).toHaveText("Páginas 36 y 37 de 66");
+    await expect(count(page)).toHaveText("Páginas 10 y 11 de 16");
     const wa = decodeURIComponent(await page.locator("#catWa").getAttribute("href"));
     expect(wa).toContain("wa.me/51999759353");
-    expect(wa).toContain("me interesa lo de las páginas 36 y 37.");
+    expect(wa).toContain("me interesa lo de las páginas 10 y 11 (Paquetes web + impresos)");
   });
 
   test("zoom shows the visible pages large and Escape steps back layer by layer", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/#catalogo-10");
+    await page.goto("/#catalogo-web-10");
     await expect(page.locator("#cat")).toBeVisible();
-    await expect(count(page)).toHaveText("Páginas 10 y 11 de 66");
+    await expect(count(page)).toHaveText("Páginas 10 y 11 de 16");
     await page.locator("#catZoomBtn").click();
     await expect(page.locator("#catZoomBody img")).toHaveCount(2);
     await expect(page.locator("#catZoomClose")).toBeFocused();
@@ -637,15 +634,15 @@ test.describe("calendar catalog 2027", () => {
   for (const viewport of [MOBILE, DESKTOP]) {
     test(`buttons jump straight to the cover and to the last page at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      await page.goto("/#catalogo-20");
+      await page.goto("/#catalogo-web-12");
       const first = page.getByRole("button", { name: "Ir a la portada" });
       const last = page.getByRole("button", { name: "Ir a la última página" });
       await last.click();
-      await expect(count(page)).toHaveText("Página 66 de 66");
+      await expect(count(page)).toHaveText("Página 16 de 16");
       await expect(last).toBeDisabled();
       await expect(page.locator("#catNext")).toBeDisabled();
       await first.click();
-      await expect(count(page)).toHaveText("Página 1 de 66");
+      await expect(count(page)).toHaveText("Página 1 de 16");
       await expect(first).toBeDisabled();
       await expect(last).toBeEnabled();
       // All five controls fit on the screen without overlapping
@@ -659,19 +656,19 @@ test.describe("calendar catalog 2027", () => {
   test("turns pages without the flip animation when reduced motion is on", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/#catalogo-2");
+    await page.goto("/#catalogo-web-2");
     await page.locator("#catNext").click();
-    await expect(count(page)).toHaveText("Páginas 4 y 5 de 66");
+    await expect(count(page)).toHaveText("Páginas 4 y 5 de 16");
     await expect(page.locator(".cat-leaf")).toHaveClass("cat-leaf");
     expect(await page.evaluate(() => document.querySelector(".cat-leaf").getAnimations().length)).toBe(0);
   });
 
   test("shared links open the right page; the cover in the band opens the catalog", async ({ page }) => {
-    await page.goto("/#catalogo-99");
+    await page.goto("/#catalogo-web-99");
     await expect(page.locator("#cat")).toBeVisible();
     await page.locator("#catClose").click();
     await page.goto("/");
-    await page.getByRole("button", { name: "Ábreme: catálogo de calendarios 2027" }).first().click();
+    await page.getByRole("button", { name: "Ábreme: catálogo de páginas web" }).first().click();
     await expect(page.locator("#cat")).toBeVisible();
     await expect(page.locator("#catClose")).toBeFocused();
   });
@@ -682,9 +679,9 @@ test.describe("calendar catalog 2027", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/");
       await scrollAll(page);
-      let results = await new AxeBuilder({ page }).include("#calendarios-2027").analyze();
+      let results = await new AxeBuilder({ page }).include(".catband").analyze();
       expect(results.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
-      await page.locator("#calendarios-2027 .btn-cat").click();
+      await page.locator(".catband .btn-cat").click();
       await page.locator("#catIndexBtn").click();
       results = await new AxeBuilder({ page }).include("#cat").analyze();
       expect(results.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
@@ -705,7 +702,7 @@ test.describe("catalog page-turn sound", () => {
     await countSounds(page);
     const audioFiles = [];
     page.on("request", r => { if ((r.resourceType() === "media" && !/portada-prensa/.test(r.url())) || /\.(mp3|ogg|wav|m4a)$/.test(r.url())) audioFiles.push(r.url()); });
-    await page.goto("/#catalogo-1");
+    await page.goto("/#catalogo-web-1");
     await expect(page.locator("#cat")).toBeVisible();
     await expect(page.locator("#catSoundBtn")).toHaveAttribute("aria-pressed", "true");
     expect(await sounds(page)).toBe(0);
@@ -716,7 +713,7 @@ test.describe("catalog page-turn sound", () => {
 
   test("the speaker button mutes the sound and the choice is remembered", async ({ page }) => {
     await countSounds(page);
-    await page.goto("/#catalogo-1");
+    await page.goto("/#catalogo-web-1");
     const btn = page.getByRole("button", { name: "Sonido", exact: true });
     await btn.click();
     await expect(btn).toHaveAttribute("aria-pressed", "false");
@@ -733,11 +730,11 @@ test.describe("catalog page-turn sound", () => {
 
   test("on mobile every viewer tool keeps a 44px touch target and the bar fits", async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    await page.goto("/#catalogo-1");
+    await page.goto("/#catalogo-web-1");
     await expect(page.locator("#cat")).toBeVisible();
     const sizes = await page.locator(".cat-top > button, .cat-top > a").evaluateAll(els => els.map(e => e.getBoundingClientRect().width));
     for (const w of sizes) expect(w).toBeGreaterThanOrEqual(44);
-    await expect(page.locator("#catTitle")).toHaveText("Catálogo de calendarios 2027");
+    await expect(page.locator("#catTitle")).toHaveText("Catálogo de páginas web");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(MOBILE.width);
   });
 });
@@ -860,15 +857,10 @@ test.describe("easier to choose and to trust", () => {
     }
   });
 
-  for (const [when, title, first] of [
-    ["2027-01-05T23:30:00-05:00", "Catálogo de calendarios 2027", false],
-    ["2027-01-06T00:30:00-05:00", "Catálogo de páginas web", true],
-  ]) test("at " + when + " the season shown is: " + title, async ({ page }) => {
-    await page.clock.setFixedTime(new Date(when));
+  test("the season now: the web pages catalog, and the stationery shop before the products", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#catbandTitle")).toHaveText(title);
-    // From then on the stationery shop also goes before the products
-    expect(await page.evaluate(() => !!(document.querySelector(".tambien").compareDocumentPosition(document.querySelector(".rejilla")) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(first);
+    await expect(page.locator("#catbandTitle")).toHaveText("Catálogo de páginas web");
+    expect(await page.evaluate(() => !!(document.querySelector(".tambien").compareDocumentPosition(document.querySelector(".rejilla")) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 });
@@ -1041,7 +1033,7 @@ test.describe("easy to use on a phone", () => {
   test("the products come right after the front page, each with a 'Ver fotos' cue", async ({ page }) => {
     await page.goto("/");
     expect(await page.$$eval("main > section", ss => ss.map(s => s.id || s.classList[0]))).toEqual(
-      ["inicio", "productos", "vale", "calendarios-2027", "logo", "opiniones", "tienda", "pedir", "tu-negocio-en-internet", "contacto"]);
+      ["inicio", "productos", "vale", "catalogo-de-webs", "logo", "opiniones", "tienda", "pedir", "tu-negocio-en-internet", "contacto"]);
     await expect(page.locator(".rejilla .ver")).toHaveText([...Array(9).fill("Ver fotos"), "Ver vídeos", "Ver fotos"]);
     const link = page.locator(".hero").getByRole("link", { name: "Ver productos" });
     await expect(link).toBeInViewport();
@@ -1049,7 +1041,7 @@ test.describe("easy to use on a phone", () => {
     await expect(page.locator("#productos h2")).toBeInViewport();
   });
 
-  test("the stationery and gift shop are announced under the products, with a button to order", async ({ page }) => {
+  test("the stationery and gift shop are announced over the products, with a button to order", async ({ page }) => {
     await page.goto("/");
     const box = page.locator(".tambien");
     await expect(box).toContainText("También somos librería y bazar");
@@ -1088,7 +1080,7 @@ test.describe("easy to use on a phone", () => {
 
   test("back also steps out of the catalog: zoom, index, book", async ({ page }) => {
     await page.goto("/");
-    await page.locator("#calendarios-2027 .btn-cat").click();
+    await page.locator(".catband .btn-cat").click();
     await page.locator("#catZoomBtn").click();
     await page.goBack();
     await expect(page.locator("#catZoom")).toBeHidden();
@@ -1098,16 +1090,16 @@ test.describe("easy to use on a phone", () => {
     await expect(page.locator("#cat")).toBeVisible();
     await page.locator("#catIndexBtn").click();
     await page.locator("#catThumbs .cat-thumb").nth(9).click();
-    await expect(page.locator("#catCount")).toHaveText("Página 10 de 66");
-    await expect(page).toHaveURL(/#catalogo-10$/);
+    await expect(page.locator("#catCount")).toHaveText("Página 10 de 16");
+    await expect(page).toHaveURL(/#catalogo-web-10$/);
     await page.goBack();
     await expect(page.locator("#cat")).toBeHidden();
     await expect(page).toHaveURL(/\/$/);
   });
 
   test("a shared catalog link: back shows the site, and from a gallery it returns to the products", async ({ page }) => {
-    await page.goto("/#catalogo-12");
-    await expect(page.locator("#catCount")).toHaveText("Página 12 de 66");
+    await page.goto("/#catalogo-web-12");
+    await expect(page.locator("#catCount")).toHaveText("Página 12 de 16");
     await page.goBack();
     await expect(page.locator("#cat")).toBeHidden();
     await expect(page.locator("h1")).toBeVisible();
@@ -1243,7 +1235,7 @@ test.describe("web pages service and Google files", () => {
   });
 });
 
-test.describe("web pages catalog and campaign switch", () => {
+test.describe("web pages catalog", () => {
   const { scrape } = require("../tools/catalogo-web/scrape.cjs");
   const count = page => page.locator("#catCount");
 
@@ -1253,19 +1245,9 @@ test.describe("web pages catalog and campaign switch", () => {
     const built = await (await page.request.get("/assets/catalogo-web/datos.json")).json();
     expect(built).toEqual(now);
     for (const p of now.plans) expect(p.ideal, p.id).toMatch(/^Ideal si .{20,}/);
-    await page.goto("/?campana=web");
+    await page.goto("/");
     await expect(page.locator(".cb-from")).toHaveText(new RegExp(now.from + "$"));
     for (let i = 1; i <= 16; i++) for (const s of ["", "-mini"]) expect((await page.request.head("/assets/catalogo-web/pagina-" + String(i).padStart(2, "0") + s + ".webp")).ok()).toBe(true);
-  });
-
-  test("today's campaign is still the almanacs, and the web catalog stays out of their way", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("#catbandTitle")).toHaveText("Catálogo de calendarios 2027");
-    await expect(page.locator('[data-catalogo="web"]')).toHaveCount(0);
-    const files = [];
-    page.on("request", q => { if (q.url().includes("/assets/catalogo-web/")) files.push(q.url()); });
-    await page.reload({ waitUntil: "networkidle" });
-    expect(files).toEqual([]);
   });
 
   test("from the service gallery the web catalog opens, turns pages, has its own index and gives the focus back", async ({ page }) => {
@@ -1294,12 +1276,6 @@ test.describe("web pages catalog and campaign switch", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator("#cat")).toBeHidden();
     await expect(card).toBeFocused();
-    // The almanac catalog is untouched afterwards
-    await page.locator(".catband .btn-cat").click();
-    await expect(page.locator("#catTitle")).toHaveText("Catálogo de calendarios 2027");
-    await expect(count(page)).toHaveText("Página 1 de 66");
-    await page.locator("#catIndexBtn").click();
-    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(66);
   });
 
   test("#catalogo-web is a shareable link; opened from /paginas-web/, closing goes back there", async ({ page }) => {
@@ -1318,12 +1294,12 @@ test.describe("web pages catalog and campaign switch", () => {
   });
 
   for (const viewport of [MOBILE, { width: 1440, height: 900 }]) {
-    test("with the web campaign, the seasonal band promotes the web catalog at " + viewport.width + "px", async ({ page }) => {
+    test("the seasonal band promotes the web catalog at " + viewport.width + "px", async ({ page }) => {
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/?campana=web");
+      await page.goto("/");
       await expect(page.locator("#catbandTitle")).toHaveText("Catálogo de páginas web");
       await expect(page.locator("footer")).toContainText("Catálogo de páginas web");
       for (const s of [".catband .btn-cat", ".catband-book"]) {
@@ -1365,7 +1341,7 @@ test.describe("web pages catalog and campaign switch", () => {
 });
 
 test.describe("ad blockers must not hide our own content", () => {
-  for (const path of ["/", "/?campana=web", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/"]) {
+  for (const path of ["/", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/"]) {
     test("no class, id or file name on " + path + " looks like advertising", async ({ page }) => {
       await page.goto(path);
       const bad = await page.evaluate(() => [...document.querySelectorAll("*")].flatMap(e => [...e.classList, e.id, (e.getAttribute("src") || "").split("/").pop()].filter(n => /^(ad|ads|adv|advert|advertising|banner|sponsor|sponsored)([-_]|$)/i.test(n))));
@@ -1376,7 +1352,7 @@ test.describe("ad blockers must not hide our own content", () => {
 });
 
 test.describe("prices on request", () => {
-  for (const path of ["/", "/?campana=web", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/", "/assets/catalogo-web/datos.json"]) {
+  for (const path of ["/", "/paginas-web/", "/paginas-web/emprendedor/", "/paginas-web/negocio/", "/paginas-web/mini-web/", "/paginas-web/mini-web-2/", "/assets/catalogo-web/datos.json"]) {
     test("only the approved prices are public on " + path, async ({ page }) => {
       await page.goto(path);
       const found = await page.evaluate(() => (document.documentElement.outerHTML.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").match(/S\/ ?[0-9]+(?:,[0-9]{3})*(?:\.[0-9]{2})?/g) || []).map(x => x.replace(/[^0-9,.]/g, "")));
