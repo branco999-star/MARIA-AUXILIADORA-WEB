@@ -6,9 +6,11 @@
 //   photos -> WebP (no metadata), videos -> 480px H.264 + AAC audio + WebP poster,
 //   PDF catalogs -> one WebP per page. Also writes assets/galeria/galeria.json for the site.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, statSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, statSync, mkdtempSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
+import { tmpdir } from "os";
+import { softenPhoto, softenBandVideo } from "./soft-blur.mjs";
 
 const FFMPEG = process.env.FFMPEG || "ffmpeg";
 const SERVER = "http://localhost:3000";
@@ -17,7 +19,9 @@ const OUT = "assets/galeria";
 const CATEGORIES = [
   // Real orders only. Clients' business contact data is their own advertising (approved); clips showing a person's full name stay out
   { id: "tazas-personalizadas", title: "Tazas personalizadas", folder: "Tazas personalizadas",
-    alts: ["Tazas con el logo de un restaurante y de una tienda de accesorios"] },
+    alts: ["Tazas con el logo de un restaurante y de una tienda de accesorios"],
+    // Clients' phone numbers: four corners around each one, softened along the slant of the text
+    soft: { "restaurant-mary.jpg": { r: 9, quads: [[[184, 336], [404, 328], [404, 378], [184, 386]], [[550, 339], [764, 361], [764, 406], [550, 386]]] } }, softBand: true },
   { id: "bolsas-kraft", title: "Bolsas kraft", folder: "Bolsas kraft" },
   { id: "cajas-con-tu-logo", title: "Cajas con tu logo", folder: "Cajas con tu logo" },
   { id: "cirios-velas-y-velones", title: "Cirios, velas y velones", folder: "Cirios, velas y velones" },
@@ -45,7 +49,8 @@ const CATEGORIES = [
     ["2026-11-04 at 10.25.43 PM.jpeg", "Sello de madera con mango rojo y su impresión"],
   ] },
   { id: "serigrafia", title: "Serigrafía", folder: "Serigrafia",
-    alts: ["Bolsas kraft con la carta de un restaurante impresa en serigrafía", "Caja kraft con logo impreso en serigrafía", "Bolsa kraft con logo impreso en serigrafía"] },
+    alts: ["Bolsas kraft con la carta de un restaurante impresa en serigrafía", "Caja kraft con logo impreso en serigrafía", "Bolsa kraft con logo impreso en serigrafía"],
+    soft: { "10.26.07 PM (1).jpeg": { r: 4, quads: [[[183, 320], [321, 402], [309, 426], [171, 343]]] } } },
   { id: "enmicados", title: "Enmicados", folder: "Enmicados",
     alts: ["Enmicadora plastificando una lámina"] },
   { id: "empastados", title: "Empastados", folder: "Empastados",
@@ -322,6 +327,7 @@ const kb = f => Math.round(statSync(f).size / 1024);
 
 if (!ONLY.length && !EXTRAS_ONLY) rmSync(OUT, { recursive: true, force: true });
 const manifest = [];
+const TMP = mkdtempSync(path.join(tmpdir(), "gallery-"));
 const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.goto(`${SERVER}/index.html`);
@@ -337,7 +343,9 @@ for (const cat of todo) {
 
   for (const f of files.filter(f => /\.jpe?g$/i.test(f))) {
     const base = `${dir}/foto-${pad(++nPhoto)}`;
-    const src = path.join(cat.folder, f);
+    let src = path.join(cat.folder, f);
+    const soft = Object.entries(cat.soft || {}).find(([k]) => f.includes(k));
+    if (soft) { const { w, h } = probeSize(src), clean = path.join(TMP, 'photo.png'); softenPhoto(src, clean, w, h, soft[1].quads, soft[1].r); src = clean; }
     // Personal data (names, phones, emails) is blurred region by region; an optional crop drops phone-screen UI
     const hit = obj => obj && Object.entries(obj).find(([k]) => f.includes(k));
     const b = hit(cat.blur), crop = hit(cat.crop);
@@ -355,7 +363,8 @@ for (const cat of todo) {
 
   for (const f of files.filter(f => /\.mp4$/i.test(f))) {
     const base = `${dir}/video-${pad(++nVideo)}`;
-    const src = path.join(cat.folder, f);
+    let src = path.join(cat.folder, f);
+    if (cat.softBand) { const clean = path.join(TMP, 'video.mp4'); softenBandVideo(src, clean, 480, 270); src = clean; }
     ff(["-i", src, "-map_metadata", "-1", "-vf", "scale='min(480,iw)':-2,fps=24", "-c:v", "libx264", "-preset", "slow", "-crf", "31",
       "-profile:v", "main", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-movflags", "+faststart", `${base}.mp4`]);
     const [, alt, group, at] = (cat.pick && cat.pick[nVideo - 1]) || [];
