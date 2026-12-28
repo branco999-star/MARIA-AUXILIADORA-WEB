@@ -132,7 +132,21 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 Cada modelo de web nuevo (restaurante, peluquería…) va en su propia carpeta `paginas-web/ejemplos/<modelo>/`, con todo lo suyo: `index.html`, su CSS, su JS e `img/`. Las fuentes se comparten en `paginas-web/assets/fonts/`.
 
 - Los modelos se crean en el proyecto del portafolio (`NEGOCIOS/PÁGINAS WEB/planes/<modelo>/`) y se envían aquí con `node tools/enviar-ejemplo.mjs <modelo> "nombre con tildes"` (por ejemplo `peluqueria "peluquería"`), ejecutado desde allí. El script adapta las rutas y la franja de ejemplo (sin precio del plan, con «Quiero una así» al 999 759 353). Si se vuelve a enviar, la carpeta del modelo se reemplaza entera.
-- Después, aquí: tarjeta en `paginas-web/index.html` con clase `plan plan-ejemplo` (el catálogo y los tests de los 4 planes la ignoran), capturas en `paginas-web/assets/img/portafolio/`, tests y commit.
+- Después, aquí: tarjeta `ej` en la sección «Entra y míralas» de `paginas-web/index.html`, capturas en `paginas-web/assets/img/portafolio/`, tests y commit.
 - [x] Restaurante en `/paginas-web/ejemplos/restaurante/`. La dirección antigua `/paginas-web/restaurante/` redirige allí.
 - [x] Peluquería (plan Negocio, «Nébula Salón», inventado) en `/paginas-web/ejemplos/peluqueria/`, con tarjeta en la página de planes. Solo la versión de Perú: esta web es para público de Perú e hispanohablante; las versiones de Italia van en otro portafolio.
 - [x] (2026-12-28) Cuatro ejemplos inventados más, solo en soles, con tarjeta y tests (`tests/ejemplos.spec.js`): regalos personalizados «Confeti» (Negocio), imprenta y publicidad «Trama» (Negocio), grabados y letreros «Buril» (Emprendedor) y pizzería animada en 3D «Volpizza» (Premium).
+
+## Página de planes y catálogo, nuevo diseño (2026-12-28)
+
+**Tono:** el de la portada «La máquina». **Lo memorable:** una calle de negocios, donde cada web de ejemplo es el escaparate de una tiendita con toldo.
+
+- [x] `/paginas-web/` usa las letras y colores de la portada, también en tema oscuro, y conserva «Tu negocio, en internet»
+- [x] La calle enseña seis tiendas que abren su web de ejemplo y una séptima, «¿Y el tuyo?», que abre WhatsApp
+- [x] Las siete webs de ejemplo salen antes que los planes
+- [x] Los cuatro planes se comparan en una tabla en ordenador y con pestañas en celular, cada uno con un ejemplo distinto: Mini web con Kuyay, Emprendedor con Buril, Negocio con Confeti y Premium con Volpizza
+- [x] Las promociones parecen boletas, con los mismos precios (337, 1,037 y 1,647)
+- [x] El catálogo tiene 16 hojas nuevas de proporción 2:3, hechas por `tools/catalogo-web/build.mjs` con los textos de la página
+- [x] El visor tiene botones para saltar a cada plan, abrir la web de la hoja y pedir ese plan por WhatsApp, y cabe entero desde 320 px
+- Las webs de muestra antiguas (`emprendedor/`, `negocio/`, `mini-web-2/`) siguen en su dirección, pero la página ya no las enlaza
+- Borrador por revisar: los textos cortos nuevos de la página y de las hojas 2 y 3 del catálogo

@@ -257,10 +257,8 @@ for (const v of VERSIONS) {
 test("the plans page shows the hair salon card with captures and a link to the demo", async ({ page }) => {
   await page.goto("/paginas-web/");
   const card = page.locator("#ejemplo-peluqueria");
-  await expect(card).toHaveClass(/plan-ejemplo/);
-  await expect(card.locator(".laptop img")).toHaveCount(1);
-  await expect(card.locator(".phone img")).toHaveCount(1);
-  await expect(card.locator('a[href="/paginas-web/ejemplos/peluqueria/"]')).toHaveCount(1);
-  await expect(card.locator(".btn-wa")).toHaveAttribute("href", /wa\.me\/51999759353/);
+  await expect(card.locator("img")).toHaveCount(1);
+  await expect(card.locator('.acc a[href="/paginas-web/ejemplos/peluqueria/"]')).toHaveCount(1);
+  await expect(card.locator(".wa")).toHaveAttribute("href", /wa\.me\/51999759353/);
   await expect(card).not.toContainText("S/");
 });

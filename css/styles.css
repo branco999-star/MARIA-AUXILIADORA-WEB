@@ -484,7 +484,7 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
 }
 /* The 3D book: cover in front, two inside pages fanned out behind it */
 .catband-book{
-  position:relative;justify-self:center;width:min(380px,82%);aspect-ratio:460/536;
+  position:relative;justify-self:center;width:min(380px,82%);aspect-ratio:460/690;
   perspective:1400px;cursor:pointer;
 }
 .cb-cover,.cb-page{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#fff}
@@ -513,9 +513,10 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
 /* ===== Viewer ===== */
 .cat{
   position:fixed;inset:0;z-index:1100;display:flex;flex-direction:column;color:#fff;
-  background:radial-gradient(1200px 700px at 50% 45%, #1A2A6E 0%, #0B1023 70%);
-  --pw:min(calc((100vh - 172px) * .857), calc(100vw - 32px), 640px);
-  --pw:min(calc((100dvh - 172px) * .857), calc(100vw - 32px), 640px);
+  background:radial-gradient(70% 70% at 60% 30%,#2150E8,transparent 75%),#0F35BE;
+  /* Pages are 2:3 */
+  --pw:min(calc((100vh - 262px) * .6667), calc(100vw - 24px), 640px);
+  --pw:min(calc((100dvh - 262px) * .6667), calc(100vw - 24px), 640px);
 }
 .cat[hidden]{display:none}
 .cat.is-in .cat-book{animation:catIn .55s var(--muelle)}
@@ -532,7 +533,6 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
 .cat-tool:hover{transform:translateY(-2px)}
 .cat-tool:active{transform:scale(.95)}
 .cat-tool[aria-expanded="true"]{background:var(--amarillo);color:var(--marino)}
-.cat-wa{min-height:44px}
 .cat-close{
   width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;
   background:rgba(255,255,255,.12);color:#fff;transition:transform .25s var(--muelle);
@@ -543,7 +543,7 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
 
 .cat-stage{flex:1;min-height:0;display:grid;place-items:center;padding:4px 16px;overflow:hidden}
 .cat-book{
-  position:relative;width:var(--pw);aspect-ratio:1400/1634;
+  position:relative;width:var(--pw);aspect-ratio:1400/2100;
   perspective:2200px;cursor:pointer;touch-action:pan-y;user-select:none;
   transition:transform .7s cubic-bezier(.45,.05,.25,1);
 }
@@ -562,10 +562,10 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
 /* Book mode: two pages side by side with a soft gutter in the middle */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   .cat{
-    --pw:min(calc((100vh - 172px) * .857), calc((100vw - 64px) / 2));
-    --pw:min(calc((100dvh - 172px) * .857), calc((100vw - 64px) / 2));
+    --pw:min(calc((100vh - 172px) * .6667), calc((100vw - 64px) / 2));
+    --pw:min(calc((100dvh - 172px) * .6667), calc((100vw - 64px) / 2));
   }
-  .cat-book{width:calc(var(--pw) * 2);aspect-ratio:2800/1634}
+  .cat-book{width:calc(var(--pw) * 2);aspect-ratio:2800/2100}
   .cat-book.is-cover{transform:translateX(-25%)}
   .cat-book.is-back{transform:translateX(25%)}
   .cat-left,.cat-right{display:block;width:50%;box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -579,7 +579,16 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
   .cat-leaf.on-left .cat-shade{background:linear-gradient(270deg, rgba(0,0,0,.55), rgba(0,0,0,0) 60%)}
 }
 
-.cat-foot{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 16px 16px}
+.cat-jumps{position:relative;display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;margin-right:auto}
+.cat-jumps button{flex:none;min-height:44px;padding:0 13px;border-radius:8px;color:#fff;font-weight:700;transition:background .2s}
+.cat-jumps button:hover,.cat-jumps [aria-current]{background:rgba(255,255,255,.18)}
+.cat-jumps button:active{opacity:.75}
+.cat-jumps :focus-visible{outline-offset:-3px;box-shadow:none}
+.cat-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px 20px 16px}
+.cat-ctrl{display:flex;align-items:center;justify-content:center;gap:16px}
+.cat-demos{display:flex;gap:10px}
+.cat-foot .btn{min-height:52px;padding:0 20px;white-space:nowrap}
+.cat-foot .cat-wa{justify-self:end}
 .cat-nav{
   width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:50%;
   background:#fff;color:var(--marino);box-shadow:0 8px 20px rgba(0,0,0,.35);
@@ -591,7 +600,7 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
 /* Jump to the cover / last page: smaller and quieter than the page-turn arrows */
 .cat-nav.cat-end{width:44px;height:44px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
 .cat-pos{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:190px}
-.cat-count{font-weight:700;font-size:.95rem;color:#DCE3FF}
+.cat-count{font-weight:700;font-size:.95rem;color:#fff;white-space:nowrap}
 .cat-progress{position:relative;display:block;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
 .cat-progress span{position:absolute;inset:0;background:var(--amarillo);transform-origin:left;transform:scaleX(0);transition:transform .5s ease}
 
@@ -615,7 +624,7 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
 .cat-sec small{color:var(--gris);font-weight:600;white-space:nowrap}
 .cat-all{margin-bottom:12px}
 .cat-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cat-thumb{position:relative;border-radius:8px;overflow:hidden;background:var(--mesa);aspect-ratio:220/256;box-shadow:0 4px 12px rgba(16,24,64,.12);transition:transform .2s ease}
+.cat-thumb{position:relative;border-radius:8px;overflow:hidden;background:var(--mesa);aspect-ratio:220/330;box-shadow:0 4px 12px rgba(16,24,64,.12);transition:transform .2s ease}
 .cat-thumb img{width:100%;height:100%;object-fit:cover}
 .cat-thumb span{position:absolute;right:4px;bottom:4px;min-width:24px;padding:1px 6px;border-radius:6px;background:var(--marino);color:#fff;font-size:.75rem;font-weight:800;text-align:center}
 .cat-thumb:hover{transform:translateY(-3px)}
@@ -634,14 +643,13 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
   .catband-book{width:min(300px,70%);margin-right:12%}
 }
 @media (max-width:640px){
-  .cat-tool span,.cat-wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .cat-tool,.cat-wa{width:44px;flex:none;padding:0;justify-content:center}
+  .cat-tool span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cat-tool{width:44px;flex:none;padding:0;justify-content:center}
   .cat-close{flex:none}
   .cat-title{min-width:0}
   .cat-title-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .cat-title{font-size:1rem}
   .cat-top{gap:8px;padding:10px 12px}
-  .cat-foot{gap:8px;padding-inline:8px}
   .cat-pos{min-width:0;flex:1;max-width:150px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -677,6 +685,30 @@ summary:hover{text-decoration:underline;text-underline-offset:5px}
 .gp-from{color:var(--azul-txt)}
 .cat-title{font-size:1.5rem}
 .cat-index{background:var(--carta)}
+/* Viewer: icons only when the jump buttons need the room; below 900px the jumps get their own row and the two buttons share the last one */
+@media (max-width:1380px){
+  .cat-tool span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cat-tool{width:44px;flex:none;padding:0;justify-content:center}
+  .cat-jumps{gap:0}
+  .cat-jumps button{padding:0 11px;font-size:.95rem}
+}
+@media (max-width:899px),(max-aspect-ratio:1/1){
+  .cat-top{flex-wrap:wrap;padding:8px 12px 0}
+  .cat-title{flex:1 1 0;min-width:0;font-size:1.3rem}
+  .cat-jumps{order:1;flex:1 0 100%}
+  .cat-foot{grid-template-columns:1fr 1fr;gap:10px;padding:8px 12px 14px}
+  .cat-ctrl{order:-1;grid-column:1/-1;gap:10px}
+  .cat-demos .btn{flex:1}
+  .cat-demos:empty{display:none}
+  .cat-demos:empty ~ .cat-wa{grid-column:1/-1}
+  .cat-foot .btn{padding:0 8px;font-size:1rem;gap:8px}
+  .cat-foot .cat-wa{justify-self:stretch}
+}
+@media (max-width:380px){
+  .cat-foot{grid-template-columns:auto 1fr}
+  .cat-demos:not(:empty) ~ .cat-wa svg{display:none}
+}
+@media (max-width:350px){.cat-foot .btn{padding:0 6px;font-size:.88rem}}
 .catband-book{width:min(270px,60%);margin:6px 60px 6px 0}
 
 @media (prefers-reduced-motion:reduce){
