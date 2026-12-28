@@ -997,6 +997,17 @@ test.describe("what sells, in plain sight", () => {
     });
     await page.goto("https://www.imprentamariaauxiliadora.com/");
     await expect.poll(() => asked).toEqual(["https://www.imprentamariaauxiliadora.com/_vercel/insights/script.js"]);
+
+    // The shop's own browsers can leave the count, on every page, and come back to it
+    await page.goto("https://www.imprentamariaauxiliadora.com/?no-contar=1");
+    await expect(page.locator("#avisoVisitas")).toHaveText("Listo: tus visitas ya no se cuentan en este navegador.");
+    expect(page.url()).toBe("https://www.imprentamariaauxiliadora.com/");
+    await page.goto("https://www.imprentamariaauxiliadora.com/", { waitUntil: "load" });
+    await expect(page.locator("#avisoVisitas")).toHaveCount(0);
+    expect(asked).toHaveLength(1);
+    await page.goto("https://www.imprentamariaauxiliadora.com/?no-contar=0");
+    await expect(page.locator("#avisoVisitas")).toHaveText("Listo: tus visitas vuelven a contarse en este navegador.");
+    await expect.poll(() => asked.length).toBe(2);
   });
 });
 

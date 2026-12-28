@@ -24,6 +24,7 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] Graduación tiene tarjeta propia, que abre juntos los cuadros y los diplomas, sin fotos repetidas
 - [x] El 10 % de descuento es solo para productos de imprenta (confirmado el 2026-12-28). Los textos de la web lo anuncian sin ese detalle, porque confundía; los mensajes de WhatsApp de cada producto solo lo piden en cajas, bolsas, invitaciones, sellos, tarjetas y volantes, copias, anillados, empastados, enmicados, boletas, serigrafía y diagramación
 - [x] Contador de visitas de Vercel (sin cookies) en la portada y en `/paginas-web/`; solo funciona en la web publicada (`js/visitas.js`)
+- [x] Las visitas propias no se cuentan: cada celular o PC de la imprenta abre una vez `/?no-contar=1` (`/?no-contar=0` lo deshace)
 - [x] Un solo formulario corto, «Pide tu precio ahora» (producto y cantidad), con el 10 % de descuento por pedir desde la web; no trae ningún producto elegido, y abre WhatsApp con el mensaje escrito, que menciona el descuento si el producto es de imprenta; no guarda datos
 - [x] Franja de temporada: catálogo de páginas web. La campaña de almanaques 2027 terminó el 2026-12-28 y se quitó de toda la web (franja, catálogo, servicios, formulario y pie)
 - [x] Una sola sección de productos: los 11 más pedidos en grande y un botón «Ver los 29 servicios» con la lista completa. Va justo después de la portada, y cada producto lleva «Ver fotos» (o «Ver vídeos»)
