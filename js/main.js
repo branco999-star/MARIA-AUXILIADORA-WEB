@@ -32,8 +32,9 @@
     if (!saved) applyTheme(e.matches ? 'dark' : 'light');
   });
 
-  /* Campaña activa: data-campana en <html> ("calendarios" o "web"). Se puede previsualizar con ?campana=web */
-  var campaign = (location.search.match(/[?&]campana=(web|calendarios)/) || [])[1] || root.getAttribute('data-campana');
+  /* Campaña activa: data-campana en <html> ("calendarios" o "web"). Desde la fecha de data-web-desde pasa sola a "web". Se puede previsualizar con ?campana=web */
+  var webFrom = Date.parse(root.getAttribute('data-web-desde') || '');
+  var campaign = (location.search.match(/[?&]campana=(web|calendarios)/) || [])[1] || (Date.now() >= webFrom ? 'web' : root.getAttribute('data-campana'));
   if (campaign === 'web'){
     // Each <template data-camp-for="selector"> replaces the content of that element
     document.querySelectorAll('template[data-camp-for]').forEach(function(t){
@@ -41,6 +42,9 @@
       target.textContent = '';
       target.appendChild(t.content.cloneNode(true));
     });
+    // Back to school: the stationery shop goes before the products
+    var grid = document.querySelector('.rejilla');
+    grid.parentNode.insertBefore(document.querySelector('.tambien'), grid);
   }
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -691,6 +695,33 @@
     };
     window.addEventListener('hashchange', catFromHash);
     catFromHash();
+  }
+
+  /* «Tu negocio en internet»: la barra del navegador va cambiando de rubro */
+  var rubros = document.getElementById('tu-negocio-en-internet');
+  if (rubros && !reduceMotion && 'IntersectionObserver' in window){
+    var rbWords = rubros.querySelectorAll('#rubrosUrl b'), rbItems = rubros.querySelectorAll('.rubros-list li');
+    var rbBtn = document.getElementById('rubrosPause');
+    var rbIdx = 0, rbTimer = null, rbSeen = false, rbPaused = false;
+    var rbNext = function(){
+      rbWords.forEach(function(w, i){ w.classList.toggle('off', i === rbIdx); w.classList.remove('on'); });
+      rbIdx = (rbIdx + 1) % rbWords.length;
+      rbWords[rbIdx].classList.remove('off');
+      rbWords[rbIdx].classList.add('on');
+      // Word 0 is "TU NEGOCIO AQUÍ"; the rest match the list, in order
+      rbItems.forEach(function(li, i){ li.classList.toggle('on', i === rbIdx - 1); });
+    };
+    var rbPlay = function(){
+      clearInterval(rbTimer);
+      rbTimer = rbSeen && !rbPaused && !document.hidden ? setInterval(rbNext, 1900) : null;
+    };
+    new IntersectionObserver(function(es){ rbSeen = es[0].isIntersecting; rbPlay(); }, { threshold: .25 }).observe(rubros.querySelector('.browser'));
+    document.addEventListener('visibilitychange', rbPlay);
+    rbBtn.addEventListener('click', function(){
+      rbPaused = !rbPaused;
+      rbBtn.setAttribute('aria-pressed', rbPaused ? 'true' : 'false');
+      rbPlay();
+    });
   }
 
   /* Pide tu precio -> WhatsApp */

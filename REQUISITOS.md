@@ -38,8 +38,14 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] Los beneficios de los cuadros dicen «Graduación 2027»
 - [x] «Tres negocios en una sola tienda» (Imprenta, Librería, Bazar), con la foto de la fachada y las listas completas plegadas
 - [x] «Pedir es fácil» en 3 pasos
+- [x] «Tu negocio en internet»: ventana de navegador cuya dirección va cambiando (www. TU LIBRERÍA .com) mientras se ilumina ese tipo de negocio en la lista de 9; con botón de pausa y quieta con «reducir movimiento». Las direcciones llevan espacios para no parecer un dominio de otra empresa
 - [x] Contacto con dirección, WhatsApp, otro celular, correo, horario, pagos, cuentas para transferir (plegadas), mapa, «Cómo llegar» y «Ver opiniones en Google»
-- [x] Sin sección de opiniones hasta tener reseñas reales
+- [x] «Lo que opinan de nosotros»: tres opiniones reales de clientes en Google Maps, copiadas palabra por palabra (leídas el 28-12-2026), con el apellido abreviado y enlace a todas. Solo de clientes: no se usan las del equipo ni la nota media, que las incluye
+- [x] En el celular, la foto de cada producto va arriba y el texto debajo, sin taparla
+- [x] La tarjeta de vídeos muestra el vídeo del catálogo que se abre, con un botón de reproducir
+- [x] Todos los botones de WhatsApp son verdes
+- [x] La tarjeta de volantes muestra un volante real (Cumbe) y la de bolsas, una bolsa con logo («Hard Rolls»), que también abre su galería. Trabajos propios confirmados por Branco el 25-12-2026
+- [x] El 6 de enero de 2027 (hora de Lima) los calendarios dejan su sitio a las páginas web, y «librería y bazar» sube encima de los productos. Fecha en `data-web-desde` de `index.html`; se puede ver antes con `/?campana=web`
 - [x] Botón de WhatsApp siempre a mano: el de la portada al entrar y uno flotante al bajar
 - [x] Pie con razón social, RUC y redes sociales
 
@@ -96,7 +102,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - Fijo (01) 3612212: dado de baja (confirmado el 2026-12-27). Se quitó de los 5 carteles que lo mostraban; no volver a usarlo.
 - Las fotos de "Promociones" con nombres o rostros de clientes (recordatorios, llaveros y placas) se publican con su consentimiento (confirmado el 2026-12-27).
 - Confirmado el 2026-12-28: siguen aceptando Tunki y regalando la lámina educativa con cada cuadro. El delivery se pide casi siempre en compras grandes, así que no hace falta indicar un mínimo.
-- Reseñas reales de clientes, para añadir la sección de opiniones.
+- Más reseñas de clientes en Google: hay 4 que no se pudieron leer sin iniciar sesión.
 - Los vídeos e imágenes de la portada anterior siguen en `assets/` sin usarse; se pueden borrar cuando el diseño nuevo esté publicado.
 
 ## Servicio de páginas web y Google (2026-11-29)

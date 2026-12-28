@@ -281,13 +281,17 @@ const EXTRAS = {
 };
 // In these galleries the catalog photos go first (they show the product better than blurred client photos)
 const EXTRAS_FIRST = ["diplomas", "cuadros-de-promocion"];
+// Photos of another gallery that open this one: [gallery, file ending]
+const BORROWED_FIRST = { "bolsas-kraft": ["serigrafia", "foto-01.webp"] };
 const withExtras = list => list.map(cat => {
+  const [from, file] = BORROWED_FIRST[cat.id] || [];
+  const borrowed = from ? list.find(c => c.id === from).items.filter(it => it.src.endsWith(file)) : [];
   const add = (EXTRAS[cat.id] || []).map(([file, alt, group]) => {
     const src = `assets/img/${file}`;
     const { w, h } = probeSize(src);
     return { type: "image", ...(group && { group }), src, thumb: src, w, h, alt };
   });
-  const own = cat.items.filter(it => !it.src.startsWith("assets/img/"));
+  const own = [...borrowed, ...cat.items.filter(it => !it.src.startsWith("assets/img/") && !(from && it.src.includes(from)))];
   return { ...cat, items: EXTRAS_FIRST.includes(cat.id) ? [...add, ...own] : [...own, ...add] };
 });
 const EXTRAS_ONLY = process.argv[2] === "--extras";
