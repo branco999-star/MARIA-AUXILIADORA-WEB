@@ -16,6 +16,13 @@ const OUT = "assets/galeria";
 
 const CATEGORIES = [
   { id: "almanaques", title: "Almanaques", folder: "Almanaques" },
+  // Real orders only. Clients' business contact data is their own advertising (approved); clips showing a person's full name stay out
+  { id: "calendarios-imantados", title: "Calendarios imantados 2027", folder: "Calendarios imantados", pick: [
+    ["imantado-propio-abierto.jpg", "Calendario imantado 2027 de la imprenta, abierto por enero"],
+    ["imantado-en-la-mano.jpg", "Calendario imantado 2027 de una quesería, en la mano"],
+  ] },
+  { id: "tazas-personalizadas", title: "Tazas personalizadas", folder: "Tazas personalizadas",
+    alts: ["Tazas con el logo de un restaurante y de una tienda de accesorios"] },
   { id: "bolsas-kraft", title: "Bolsas kraft", folder: "Bolsas kraft" },
   { id: "cajas-con-tu-logo", title: "Cajas con tu logo", folder: "Cajas con tu logo" },
   { id: "cirios-velas-y-velones", title: "Cirios, velas y velones", folder: "Cirios, velas y velones" },
@@ -202,7 +209,9 @@ const CATEGORIES = [
 ];
 // Originals live in the git-ignored material/ folder
 for (const c of CATEGORIES) c.folder = `material/${c.folder}`;
-// Catalog photos already published elsewhere on the page (assets/img/), added at the end of a gallery
+// Catalog photos and posters kept in assets/img/, added at the end of a gallery: [file, alt, group title]
+// The two almanac posters (almanaques-publicitarios, gran-campana-de-almanaques) are out: they show 2019 and 2022 calendars
+const PROMO = "Promociones";
 const EXTRAS = {
   "diplomas": [
     ["cuadro-mi-dulce-princesa-super-biomadera-3d.webp", "Cuadro de promoción «Mi Dulce Princesa», línea Súper Biomadera 3D"],
@@ -211,23 +220,78 @@ const EXTRAS = {
     ["cuadro-mi-princesa-kpop-super-biomadera-3d.webp", "Cuadro de promoción «Mi Princesa KPOP», línea Súper Biomadera 3D"],
     ["cuadro-piedra-sinterizada-azul-elegancia.webp", "Cuadro de promoción en piedra sinterizada azul, línea Elegancia"],
     ["cuadro-piedra-sinterizada-rosada-elegancia.webp", "Cuadro de promoción en piedra sinterizada rosada, línea Elegancia"],
+    ["diplomas-3d-personalizados.webp", "Diplomas 3D personalizados: Inicial, primaria y secundaria. Con la foto y el diseño que elija tu promoción.", PROMO],
+    ["diplomas-escolares.webp", "Diplomas escolares: Modelos para todos los niveles, con las fotos de toda la promoción.", PROMO],
+    ["combo-diplomas-llaveros.webp", "Combo diplomas + llaveros: Súper combo de graduación: diplomas y llaveros personalizados a un precio especial.", PROMO],
+  ],
+  "cuadros-de-promocion": [
+    ["cuadro-piedra-sinterizada-rosada-elegancia.webp", "Cuadro «Piedra Sinterizada Rosada», línea Elegancia, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-piedra-sinterizada-azul-elegancia.webp", "Cuadro «Piedra Sinterizada Azul», línea Elegancia, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-mi-princesa-kpop-brillante.webp", "Cuadro «Mi Princesa KPOP», línea Brillante, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-mi-principe-roblox-brillante.webp", "Cuadro «Mi Príncipe Roblox», línea Brillante, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-bella-princesa-brillante.webp", "Cuadro «Bella Princesa», línea Brillante, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-heroe-galaxy-brillante.webp", "Cuadro «Héroe Galaxy», línea Brillante, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-lila-princesa-brillante.webp", "Cuadro «Lila Princesa», línea Brillante, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-azul-principe-brillante.webp", "Cuadro «Azul Príncipe», línea Brillante, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-rosado-perlado-brillante.webp", "Cuadro «Rosado Perlado», línea Brillante, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-azul-acero-brillante.webp", "Cuadro «Azul Acero», línea Brillante, 50.5 x 65.5 cm", "Línea Elegancia y Brillante, 50.5 x 65.5 cm"],
+    ["cuadro-mi-princesa-kpop-super-biomadera-3d.webp", "Cuadro «Mi Princesa KPOP», línea Súper Biomadera 3D, 58.5 x 45.5 cm", "Súper Biomadera 3D, 58.5 x 45.5 cm"],
+    ["cuadro-mi-principe-roblox-super-biomadera-3d.webp", "Cuadro «Mi Príncipe Roblox», línea Súper Biomadera 3D, 58.5 x 45.5 cm", "Súper Biomadera 3D, 58.5 x 45.5 cm"],
+    ["cuadro-mi-dulce-princesa-super-biomadera-3d.webp", "Cuadro «Mi Dulce Princesa», línea Súper Biomadera 3D, 58.5 x 45.5 cm", "Súper Biomadera 3D, 58.5 x 45.5 cm"],
+    ["cuadro-heroe-galaxy-super-biomadera-3d.webp", "Cuadro «Héroe Galaxy», línea Súper Biomadera 3D, 58.5 x 45.5 cm", "Súper Biomadera 3D, 58.5 x 45.5 cm"],
+    ["cuadro-mi-princesa-kpop-biomadera.webp", "Cuadro «Mi Princesa KPOP», línea Biomadera, 33 x 45 cm", "Biomadera, 33 x 45 cm"],
+    ["cuadro-mi-principe-roblox-biomadera.webp", "Cuadro «Mi Príncipe Roblox», línea Biomadera, 33 x 45 cm", "Biomadera, 33 x 45 cm"],
+  ],
+  "cajas-con-tu-logo": [
+    ["todo-cajas.webp", "Todo Cajas: Cajas de envío, pizza, torta y delivery. Tu logo desde 20 soles, al por mayor y menor.", PROMO],
+  ],
+  "bolsas-kraft": [
+    ["bolsas-de-papel-kraft.webp", "Bolsas de papel kraft: Con asa, tipo sobre o de fondo cuadrado — impresas con el logo de tu negocio.", PROMO],
+  ],
+  "invitaciones": [
+    ["tarjetas-e-invitaciones.webp", "Tarjetas e invitaciones: Bautizos, matrimonios, 15 años y baby shower. Delivery gratis y 10% de descuento por aquí.", PROMO],
+  ],
+  "impresiones-y-copias": [
+    ["impresiones-y-copias.webp", "Impresiones y copias: A color y blanco y negro, A4 y A3. También tipeos, escaneos y búsqueda de información.", PROMO],
+  ],
+  "sellos": [
+    ["sellos-nuevos-modelos.webp", "Sellos — nuevos modelos: Sellos automáticos, de bolsillo y de madera. Delivery gratis en Chosica.", PROMO],
+  ],
+  "llaveros-y-souvenirs": [
+    ["cuadros-personalizados.webp", "Cuadros personalizados: Cuadros para difuntos, para matrimonios y personalizados con foto y dedicatoria.", PROMO],
+    ["recuerdos-y-souvenirs.webp", "Recuerdos y souvenirs: Para bautizos, matrimonios, 15 años, baby shower y todo evento.", PROMO],
+  ],
+  "cirios-velas-y-velones": [
+    ["velas-personalizadas.webp", "Velas personalizadas: Velas decoradas para fiestas patronales, misas y celebraciones.", PROMO],
+    ["cirios-velas-y-velones.webp", "Cirios, velas y velones: Gran variedad de cirios, velones y velas decoradas. También rosarios y denarios.", PROMO],
+  ],
+  "imagenes-de-santos": [
+    ["imagenes-de-santos.webp", "Imágenes de santos: Imágenes religiosas de distintos tamaños para tu casa, tu negocio o de regalo.", PROMO],
+    ["rosarios-denarios-y-pulseras.webp", "Rosarios, denarios y pulseras: Pulseras, rosarios y denarios — ideales para detalles y recuerdos.", PROMO],
   ],
   "copas-personalizadas": [
-    ["copas-personalizadas.webp", "Copas grabadas con los nombres de los novios"],
-    ["copas-de-regalo.webp", "Copas de regalo grabadas con nombre y dedicatoria"],
+    ["copas-personalizadas.webp", "Copas personalizadas: Copas grabadas con los nombres de los novios. Para matrimonios y aniversarios.", PROMO],
+    ["copas-de-regalo.webp", "Copas de regalo: Grabadas con el nombre y la dedicatoria que quieras. Día de la Madre, cumpleaños y detalles.", PROMO],
   ],
-  "imagenes-de-santos": [["imagenes-de-santos.webp", "Imágenes religiosas de distintos tamaños"]],
-  "cirios-velas-y-velones": [["cirios-velas-y-velones.webp", "Cirios, velones y velas decoradas"]],
+  "placas-de-reconocimiento": [
+    ["placas-de-reconocimiento.webp", "Placas de reconocimiento: Para ascensos, jubilaciones y aniversarios. En vidrio, bronce y acrílico.", PROMO],
+    ["placas-para-instituciones.webp", "Placas para instituciones: Colegios, empresas e instituciones. Con el escudo o logo grabado.", PROMO],
+    ["recordatorios-en-vidrio.webp", "Recordatorios en vidrio: Varios modelos y tamaños. Grabamos el texto, la fecha y el logo que necesites.", PROMO],
+  ],
 };
 // In these galleries the catalog photos go first (they show the product better than blurred client photos)
-const EXTRAS_FIRST = ["diplomas"];
+const EXTRAS_FIRST = ["diplomas", "cuadros-de-promocion"];
+// Photos of another gallery that open this one: [gallery, file ending]
+const BORROWED_FIRST = { "bolsas-kraft": ["serigrafia", "foto-01.webp"] };
 const withExtras = list => list.map(cat => {
-  const add = (EXTRAS[cat.id] || []).map(([file, alt]) => {
+  const [from, file] = BORROWED_FIRST[cat.id] || [];
+  const borrowed = from ? list.find(c => c.id === from).items.filter(it => it.src.endsWith(file)) : [];
+  const add = (EXTRAS[cat.id] || []).map(([file, alt, group]) => {
     const src = `assets/img/${file}`;
     const { w, h } = probeSize(src);
-    return { type: "image", src, thumb: src, w, h, alt };
+    return { type: "image", ...(group && { group }), src, thumb: src, w, h, alt };
   });
-  const own = cat.items.filter(it => !it.src.startsWith("assets/img/"));
+  const own = [...borrowed, ...cat.items.filter(it => !it.src.startsWith("assets/img/") && !(from && it.src.includes(from)))];
   return { ...cat, items: EXTRAS_FIRST.includes(cat.id) ? [...add, ...own] : [...own, ...add] };
 });
 const EXTRAS_ONLY = process.argv[2] === "--extras";

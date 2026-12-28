@@ -6,62 +6,61 @@ Web de una sola página para la Imprenta, Librería y Bazar "María Auxiliadora"
 - **Público:** negocios que necesitan cajas, bolsas, boletas y almanaques con su logo; familias que organizan eventos (bautizos, matrimonios, 15 años, baby shower); colegios y padres de familia (diplomas y cuadros de promoción); vecinos de Chosica (copias, útiles, artículos religiosos).
 - **Acción principal:** escribir por WhatsApp al 999 759 353.
 
-## Base de diseño
-- La base es la web anterior, en `referencia/imprentamariaauxiliadora.html`. Se conservan su diseño, sus secciones, sus colores, la tipografía Outfit y sus textos.
-- **Tono:** cercano, colorido y comercial, como la fachada de la tienda (azul, amarillo y rojo).
-- **Lo memorable:** la foto real de la fachada azul y amarilla en la portada, ligeramente girada, con tarjetas flotantes.
-- **Colores de la fachada:** las palabras destacadas de los títulos van en azul con un trazo de rotulador amarillo debajo (en modo oscuro, en amarillo). Sin degradados morados ni fucsias.
+## Diseño «La máquina» (2026-12-27)
+Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (portada con escenas, carrusel de servicios, promociones y cuadros en secciones propias).
+
+- **Tono:** oficio y orgullo de imprenta, directo y con color.
+- **Lo memorable:** una máquina de imprimir en 3D, con los rodillos girando, de la que sale una hoja con el logo y «Más de 50 años». La ilustración es propia; no es una foto de la máquina real.
+- **Colores:** azul, amarillo y rojo de la fachada, con azul marino de apoyo. El cian, magenta, amarillo y negro solo aparecen en los rodillos, porque son las tintas de imprenta.
+- **Letras:** Archivo (títulos) y Figtree (texto), servidas desde la propia web, con licencia libre (OFL).
+- **Estructura:** portada → pedir precio → franja de temporada → productos → tienda → cómo pedir → páginas web → contacto.
 
 ## Requisitos
 
 ### Contenido y secciones
-- [x] Barra superior con dirección, WhatsApp, horario y "autorizada por SUNAT"
-- [x] Menú con logo y enlaces a Servicios, Promociones, Productos, Cuadros y Contacto
-- [x] Portada con título, oferta de 10 % por la web, botón de WhatsApp y foto de la fachada
-- [x] Sección "Tres negocios en una sola tienda" (Imprenta, Librería, Bazar)
-- [x] Sección "Todo lo que hacemos" con los servicios
-- [x] Galería de 21 promociones con filtros por categoría
-- [x] En «Todos» solo se ven las 8 primeras promociones y un botón «Ver las 21 promociones» muestra el resto (los filtros por categoría muestran todas las suyas)
-- [x] Al pulsar una promoción se abre en grande con botón "Pedir esto por WhatsApp"
-- [x] Sección "Productos estrella"
-- [x] Galería de 16 cuadros de promoción en tres líneas (Elegancia/Brillante, Súper Biomadera 3D, Biomadera)
-- [x] Sección "Pedir es en 3 pasos"
-- [x] Contacto con dirección, WhatsApp, otro celular, correo, horario, formas de pago y enlace a Google Maps
-- [x] Formulario de cotización que abre WhatsApp con el mensaje ya escrito
-- [x] Pie con razón social y RUC
-- [x] Botón flotante de WhatsApp siempre visible
+- [x] Portada con el titular «Todo para tu negocio, oficina y colegio» (propuesto por Branco el 2026-12-28; sustituye a «Impreso con orgullo en Chosica»), botón de WhatsApp y la máquina en movimiento, con botón de pausa; el celular descarga una imagen y un vídeo más ligeros
+- [x] En la portada, sin bajar: «10 % de descuento pidiendo por la web», qué es la tienda (imprenta, librería y bazar en Chosica) y una línea de confianza (delivery gratis en Chosica, Yape y Plin, autorizada por SUNAT)
+- [x] Precios a la vista en su tarjeta: tazas desde S/ 4.80, 1,000 volantes de 1/4 de hoja a S/ 100 y vídeos promocionales desde S/ 60
+- [x] Graduación tiene tarjeta propia, que abre juntos los cuadros y los diplomas, sin fotos repetidas
+- [x] El 10 % de descuento es solo para productos de imprenta (confirmado el 2026-12-28). Los textos de la web lo anuncian sin ese detalle, porque confundía; los mensajes de WhatsApp de cada producto solo lo piden en cajas, bolsas, invitaciones, sellos, tarjetas y volantes, copias, anillados, empastados, enmicados, almanaques, imantados, boletas, serigrafía y diagramación
+- [x] Contador de visitas de Vercel (sin cookies) en la portada y en `/paginas-web/`; solo funciona en la web publicada (`js/visitas.js`)
+- [x] Un solo formulario corto, «Pide tu precio ahora» (producto y cantidad), con el 10 % de descuento por pedir desde la web; no trae ningún producto elegido, y abre WhatsApp con el mensaje escrito, que menciona el descuento si el producto es de imprenta; no guarda datos
+- [x] Franja de temporada debajo de la portada: catálogo de calendarios 2027 ahora, páginas web cuando cambie la campaña
+- [x] Una sola sección de productos: los 11 más pedidos en grande y un botón «Ver los 31 servicios» con la lista completa. Va justo después de la portada, y cada producto lleva «Ver fotos» (o «Ver vídeos»)
+- [x] Al tocar un producto se abren primero sus fotos, con un botón verde grande «Pedir por WhatsApp» siempre visible abajo
+- [x] Al ampliar una foto o un vídeo, debajo aparece «Pedir esto por WhatsApp»; el mensaje dice qué producto y qué foto es
+- [x] El botón «atrás» del celular cierra la foto, la galería o el catálogo sin salir de la web
+- [x] «Ver productos» se ve en la portada también en el celular
+- [x] Debajo de los productos, aviso «También somos librería y bazar» con el botón «Pedir útiles»
+- [x] Tazas (desde S/ 4.80), calendarios imantados y polos están en la lista de servicios y en el formulario
+- [x] En el celular, el botón flotante de WhatsApp es solo el icono, para no tapar textos
+- [x] Los carteles de promociones (19) y los 16 cuadros de promoción están dentro de la galería de su producto. Se dejaron fuera 2 carteles de almanaques con calendarios de 2019 y 2022
+- [x] Los beneficios de los cuadros dicen «Graduación 2027»
+- [x] «Tres negocios en una sola tienda» (Imprenta, Librería, Bazar), con la foto de la fachada y las listas completas plegadas
+- [x] «Pedir es fácil» en 3 pasos
+- [x] «Tu negocio en internet»: ventana de navegador cuya dirección va cambiando (www. TU LIBRERÍA .com) mientras se ilumina ese tipo de negocio en la lista de 9; con botón de pausa y quieta con «reducir movimiento». Las direcciones llevan espacios para no parecer un dominio de otra empresa
+- [x] Contacto con dirección, WhatsApp, otro celular, correo, horario, pagos, cuentas para transferir (plegadas), mapa, «Cómo llegar» y «Ver opiniones en Google»
+- [x] «Lo que opinan de nosotros»: tres opiniones reales de clientes en Google Maps, copiadas palabra por palabra (leídas el 28-12-2026), con el apellido abreviado y enlace a todas. Solo de clientes: no se usan las del equipo ni la nota media, que las incluye
+- [x] En el celular, la foto de cada producto va arriba y el texto debajo, sin taparla
+- [x] La tarjeta de vídeos muestra el vídeo del catálogo que se abre, con un botón de reproducir
+- [x] Todos los botones de WhatsApp son verdes
+- [x] La tarjeta de volantes muestra un volante real (Cumbe) y la de bolsas, una bolsa con logo («Hard Rolls»), que también abre su galería. Trabajos propios confirmados por Branco el 25-12-2026
+- [x] El 6 de enero de 2027 (hora de Lima) los calendarios dejan su sitio a las páginas web, y «librería y bazar» sube encima de los productos. Fecha en `data-web-desde` de `index.html`; se puede ver antes con `/?campana=web`
+- [x] Botón de WhatsApp siempre a mano: el de la portada al entrar y uno flotante al bajar
+- [x] Pie con razón social, RUC y redes sociales
 
 ### Funcionamiento
 - [x] Todos los enlaces de WhatsApp van al 51 999 759 353
 - [x] El menú se convierte en hamburguesa en móvil y se cierra al elegir una sección
-- [x] Todos los enlaces internos llevan a una sección que existe
-- [x] Los filtros de la galería muestran solo la categoría elegida
-- [x] La vista ampliada se maneja con teclado (Enter, flechas, Escape) y devuelve el foco al cerrar
-- [x] El formulario exige el nombre y no guarda datos
-- [x] Modo oscuro: sigue la configuración del sistema y tiene un botón sol/luna en el menú que recuerda la elección
-- [x] El modo oscuro cumple contraste AA y no altera las fotos de productos
-- [x] En «Todo lo que hacemos», los servicios con material se muestran en un carrusel 3D de tarjetas (foto real, título y contador de fotos/vídeos); al tocar una tarjeta se abre su galería, usable con teclado
-- [x] El fondo del carrusel cambia de color con cada tarjeta (paleta de marca) y la tarjeta activa se balancea suavemente (inspirado en el shot "EdTech Mascot Character Animation" de Abron Studio, sin mascota)
-- [x] Encima del carrusel hay un solo botón «Toca aquí y mira todos los servicios». Al pulsarlo, los 27 servicios salen como iconos de colores desde el centro del panel, sobre un fondo oscuro de cuadritos (7 columnas con la ✕ en el centro en escritorio; 4 por fila con la ✕ arriba a la derecha en móvil; el recuadro crece si el panel no cabe). Al tocar un icono se cierra el panel y se salta a la tarjeta de ese servicio.
-- [x] Nuevos servicios con galería de fotos: Impresiones y copias, Diagramación, Sellos, Serigrafía, Enmicados, Empastados, Corte y anillado y Tarjetas y volantes (salen de la lista simple de servicios)
-- [x] En la foto del empastado se difuminan los nombres de los alumnos y la docente (datos personales); el resto de la foto no cambia
-- [x] Se difuminan nombres, teléfonos, correos y direcciones en Diseño gráfico, Tarjetas y volantes y Placas de reconocimiento
-- [x] Nuevos servicios con fotos propias: Placas de reconocimiento (6), Copas personalizadas (1, recortada sin la pantalla del móvil) e Imágenes de santos (1 vídeo)
-- [x] Servicios con fotos genéricas de dominio público (CC0, fuentes en tools/genericas-fuentes.json): Sobres y folders, Agendas, Libros contables, Cintas de embalaje y film, Escaneos y Tipeos; Creación de páginas web usa capturas de esta web
-- [x] Diplomas: un diploma por plantilla (5), con caras, nombres, fotos de grupo y listas de alumnos difuminadas. Ya no queda lista simple de servicios: los 27 tienen galería
-- [x] En el móvil, las fotos de cada servicio se pasan deslizando el dedo a izquierda o derecha (también siguen las flechas)
-- [x] La etiqueta «Servicios» es más grande que las de las demás secciones y más llamativa (degradado rojo de marca, estrella y brillo)
-- [x] Las galerías de Diplomas (6 cuadros), Copas personalizadas (2), Imágenes de santos (1) y Cirios, velas y velones (1) suman fotos del catálogo de la propia web
-- [x] El contador de fotos y vídeos de cada tarjeta coincide con su galería
-- [x] El panel de servicios se cierra con la ✕ central, con Escape o al tocar el fondo, y el foco vuelve al botón.
-- [x] El carrusel se mueve con esos botones, flechas, teclas ← → y deslizando en móvil; avanza solo cada 3,5 s cuando está a la vista, se pausa con el ratón o el foco encima, deja de avanzar solo en cuanto el visitante lo usa y no se mueve solo con «reducir movimiento»
-- [x] La galería no descarga nada hasta que se abre una categoría (salvo las 8 miniaturas de portada del carrusel)
+- [x] Todos los enlaces internos llevan a una sección que existe; los enlaces antiguos `#servicios`, `#promociones` y `#cuadros` abren la lista completa
+- [x] La galería se maneja con teclado (Enter, flechas, Escape), deslizando el dedo en móvil, y devuelve el foco al cerrar
+- [x] La galería no descarga nada hasta que se abre un producto
+- [x] El número de fotos y vídeos de cada servicio coincide con su galería
+- [x] Modo oscuro: sigue la configuración del sistema y tiene un botón que recuerda la elección; no altera las fotos de productos
+- [x] Con «reducir movimiento» la máquina queda quieta y su vídeo no se descarga
+- [x] Los servicios tienen galería, menos «Polos estampados», que abre WhatsApp hasta tener fotos. Las tazas y los imantados muestran la publicidad de negocios clientes tal cual (aprobado). En las demás fotos se difuminan nombres, teléfonos, correos, direcciones y caras; seis servicios usan fotos genéricas CC0 (fuentes en tools/genericas-fuentes.json)
+- [x] Los vídeos promocionales de muestra solo llevan música propia
 - [x] Para regenerar la galería tras cambiar las carpetas: `FFMPEG=<ruta a ffmpeg.exe> node tools/build-gallery.mjs` (con `npm run serve` en marcha)
-
-- [x] Nuevo servicio «Vídeos promocionales» (28 servicios): en la lista de Imprenta, en el panel de iconos (la ✕ ocupa 3 filas y los 3 últimos quedan centrados), en el carrusel con 3 vídeos de muestra y en el formulario de cotización. Sin precio en la web (se cotiza por WhatsApp)
-- [x] Los vídeos de muestra solo llevan música propia (nada de «Feliz Navidad» ni canciones con derechos). Originales en la carpeta «Videos promocionales» (excluida de git)
-
-- [x] La web no usa morado ni fucsia (salvo los colores oficiales de Yape y Tunki en las formas de pago)
 
 ### Calidad
 - [x] HTML semántico: `header`, `nav`, `main`, `section`, `footer`; un solo `h1` y títulos sin saltos de nivel
@@ -75,28 +74,9 @@ Web de una sola página para la Imprenta, Librería y Bazar "María Auxiliadora"
 - [x] Página inicial de menos de 1,5 MB
 - [x] Consola sin errores y sin recursos 404
 
-### Campaña Almanaques 2027 (portada)
-- [x] La portada cambia sola cada 15 segundos entre 7 escenas: fachada → 3 vídeos de almanaques (cada vez con más presencia de la campaña) → páginas web → horario de atención → pagos y datos de la empresa
-- [x] Escena 5, anuncio «Tu negocio ahora en internet»: el anuncio de páginas web y un botón «Quiero mi página web» (WhatsApp con el mensaje listo)
-- [x] Escena 6, anuncio «Estamos atendiendo»: lunes a sábado de 8:00 a.m. a 8:00 p.m., botones «Escríbenos» (WhatsApp) y «Cómo llegar» (Google Maps)
-- [x] Escena 7, anuncio de pagos: Yape, Plin, BCP y BBVA, MAYOR GRAF S.A.C. con RUC, y las cuentas (BCP, CCI y BBVA) en texto que se puede copiar
-- [x] Los anuncios salen de la carpeta «PORTADA-PAGINA DE INICIO» (PDF originales sin tocar, excluidos de git); se convirtieron a WebP sin metadatos en assets/img/
-- [x] Los vídeos se ven en una tarjeta vertical tipo móvil y solo se descargan cuando les toca
-- [x] Los vídeos tienen sonido: empiezan silenciados (los navegadores no permiten reproducir sonido automáticamente) y el botón de altavoz o la burbuja «Toca para escuchar» lo activan para toda la visita
-- [x] Los vídeos de las galerías también tienen sonido (salvo el de Bolsas kraft, que no tiene audio en el original)
-- [x] Botones de WhatsApp de la campaña con el mensaje "Hola, quiero cotizar almanaques 2027 para mi negocio."
-- [x] Avanza sola desde la primera escena (aunque el ratón esté encima); barras de progreso, flechas sutiles ‹ › y botón de pausa para navegar
-- [x] Con "movimiento reducido" activado las escenas siguen avanzando, pero sin animaciones ni vídeo automático
-- [x] En las escenas de la campaña, «Mira el catálogo» sustituye a «Ver modelos»; la galería de Almanaques (3 vídeos) sigue en el carrusel de Servicios
-- [x] Para regenerar los clips de la portada: `FFMPEG=<ruta a ffmpeg.exe> node tools/build-hero-clips.mjs`
-
 ### Catálogo de calendarios 2027 (visor propio)
 Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). Cambios pedidos: la página 1 pasa a ser la portada propia de la imprenta y se quitan las páginas 67 (agendas Navarrete) y 68 (contraportada Navarrete). Resultado: 66 páginas.
-- [x] Botón «Mira el catálogo» en las 3 escenas de la campaña de la portada y en una franja destacada propia («Catálogo de calendarios 2027», antes de Promociones) con la portada en 3D
-- [x] La portada del catálogo de la escena 4 se puede pulsar y abre el catálogo
-- [x] Franja roja «Nuevo: Catálogo de calendarios 2027 · Míralo aquí» encima de todo (lo primero que se ve al entrar), que abre el catálogo
-- [x] Mini portada flotante abajo a la izquierda (WhatsApp sigue a la derecha) que abre el catálogo; se puede cerrar y no reaparece en la misma visita; se aparta con el menú móvil abierto
-- [x] En escritorio la mini portada flotante es más grande (112 px de ancho, antes 78 px); en móvil mantiene su tamaño
+- [x] Botón «Mira el catálogo» en la franja de temporada, con la portada del catálogo, que también se puede pulsar
 - [x] El catálogo se abre en un visor a pantalla completa con efecto de pasar página (libro abierto a doble página en escritorio, una página en móvil)
 - [x] Al pasar página suena un susurro de papel generado en el navegador (sin archivos de audio); el botón «Sonido» del visor lo silencia y la elección se recuerda en las siguientes visitas
 - [x] Botones para ir directamente a la portada (|‹) y a la última página (›|)
@@ -110,43 +90,36 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] Para regenerar las páginas: `FFMPEG=<ruta a ffmpeg.exe> node tools/build-catalog.mjs <carpeta con p01.webp…p68.webp> <portada.jpg>`
 
 ## Supuestos
-- La paleta se centra en los colores de la fachada: azul, amarillo y rojo (con azul oscuro y rojo oscuro de apoyo). Se quitan el rosa y el morado; verde y naranja se mantienen solo como acentos. Solo se oscurecen los colores que no cumplan el contraste AA.
-- Los textos se toman tal cual de la web anterior; se consideran ya revisados.
-- Los datos de contacto, el RUC, la oferta del 10 %, "delivery gratis" y "tu logo desde 20 soles" se dan por vigentes.
-- Las imágenes son las mismas de la web anterior (ya optimizadas en WebP, sin metadatos).
-- Catálogo: "en la primera página un botón «Mira el catálogo»" se interpreta como la portada de la web (las escenas de la campaña), que es lo primero que se ve. Se usa un visor propio en vez de incrustar FlipHTML5 para no mostrar publicidad ni la marca del proveedor, y para que cargue rápido.
-- Catálogo: las páginas interiores conservan el texto lateral pequeño "Calendarios Navarrete 2027", que forma parte de la imagen original.
-
-## Cambios respecto a la web anterior
-- Separada en `index.html`, `css/`, `js/` y `assets/img/` (antes era un solo archivo de 2,2 MB con las imágenes en base64).
-- Imágenes con carga diferida: al abrir la página solo se descargan el logo y la fachada.
-- Contraste AA: se oscurecieron los colores que no se leían bien con texto blanco (etiquetas rosa, verde y naranja; tarjetas de "Productos estrella" con degradado claro; Plin). Los botones de WhatsApp mantienen su verde y pasan a tener el texto oscuro.
-- Accesibilidad: estructura `header`/`nav`/`main`, títulos sin saltos de nivel, foco visible, filtros de 44 px y vista ampliada usable con teclado.
-- Corregidos: la tarjeta flotante "Copias A4/A3" tapaba texto en tablet, el botón del menú móvil tenía el icono descolocado y en móvil los controles de la vista ampliada tapaban la imagen.
-- Añadidos: imagen para compartir en redes (`og.jpg`), icono para iPhone y etiquetas Open Graph.
+- «Siempre a mano» para el botón de WhatsApp: mientras se ve la portada basta con su propio botón; el flotante aparece al bajar.
+- El horario dice «Domingos cerrado», que es el habitual, aunque en la campaña de fin de año se abra algún domingo.
+- La página `/paginas-web/` conserva su diseño anterior por ahora.
+- El titular de la portada y los textos cortos nuevos son redacción propia, ya vista por el negocio en los bocetos.
+- Catálogo: se usa un visor propio en vez de incrustar FlipHTML5 para no mostrar publicidad ni la marca del proveedor. Las páginas interiores conservan el texto lateral «Calendarios Navarrete 2027», que forma parte de la imagen original.
 
 ## Datos pendientes
 - La web está en https://www.imprentamariaauxiliadora.com/ (dominio propio; también responde en mariaauxiliadora-ruby.vercel.app). Ya puesta en `og:url`, `og:image` y `canonical`.
-- Confirmar que siguen vigentes: oferta del 10 % por la web y "Graduación 2026". (Antigüedad confirmada por el dueño el 2026-12-13: "Más de 50 años", en el pie.)
-- Los vídeos y PDFs de las carpetas de material original no se usan todavía. Para añadir vídeos hace falta `ffmpeg` (no instalado).
+- Confirmado el 2026-12-27: sigue vigente el 10 % por pedir desde la web y los cuadros pasan a «Graduación 2027». (Antigüedad confirmada el 2026-12-13: «Más de 50 años».)
+- Fijo (01) 3612212: dado de baja (confirmado el 2026-12-27). Se quitó de los 5 carteles y de los 2 vídeos (bolsas y cajas) que lo mostraban; no volver a usarlo. Si se rehacen esas dos galerías, hay que taparlo otra vez en el vídeo.
+- Las fotos de "Promociones" con nombres o rostros de clientes (recordatorios, llaveros y placas) se publican con su consentimiento (confirmado el 2026-12-27).
+- Confirmado el 2026-12-28: siguen aceptando Tunki y regalando la lámina educativa con cada cuadro. El delivery se pide casi siempre en compras grandes, así que no hace falta indicar un mínimo.
+- Más reseñas de clientes en Google: hay 4 que no se pudieron leer sin iniciar sesión.
+- Los vídeos e imágenes de la portada anterior siguen en `assets/` sin usarse; se pueden borrar cuando el diseño nuevo esté publicado.
 
 ## Servicio de páginas web y Google (2026-11-29)
 
 - [x] `/paginas-web/`: planes, paquetes web + impresos y ejemplos. **Esta es la versión principal y se edita aquí** (la copia de `NEGOCIOS/PÁGINAS WEB` ya no se toca)
-- [x] Enlaces desde la escena 5 de la portada, Servicios, Productos, el pie y el menú móvil
+- [x] Enlaces desde su propia sección, el menú y el pie
 - [x] `robots.txt`, `sitemap.xml` y datos estructurados con los datos ya publicados
 - [x] `.vercelignore` permite publicar lo nuevo
-- [x] Anuncio de la portada: la franja «¿Quieres ver un ejemplo?» lleva a los planes (en pantallas anchas); en ordenador la imagen se ve grande (hasta 1040 px)
 - [x] Servicios → «Creación de páginas web»: la galería muestra primero los 4 planes con captura y precio (los mismos que `/paginas-web/`) y un botón a la página completa
 - [x] Catálogo de páginas web (16 páginas) en el mismo visor que el de calendarios: se abre desde la galería «Creación de páginas web», desde `/paginas-web/` y con el enlace `#catalogo-web`
 - [x] El catálogo toma precios y textos de `/paginas-web/`; un test avisa si dejan de coincidir. Para rehacerlo, con el servidor en marcha: `node tools/catalogo-web/build.mjs [archivo.pdf]`
-- [x] Interruptor de campaña: `data-campana="calendarios"` o `"web"` en la etiqueta `<html>` de `index.html`. Cambia la franja roja, la mini portada, la franja grande y el orden de la portada. Vista previa sin publicar nada: `/?campana=web`
+- [x] Interruptor de campaña: `data-campana="calendarios"` o `"web"` en la etiqueta `<html>` de `index.html`. Cambia la franja de temporada y el enlace del pie. Vista previa sin publicar nada: `/?campana=web`
 - [x] Sección «Web + impresos» destacada en `/paginas-web/` (fondo azul, ilustración, sellos de ahorro, acceso desde la portada y el menú)
 - [x] Cada plan dice para quién es («Ideal si…»), en la página y en el catálogo; la etiqueta «Recomendado» se queda en Negocio
-- [x] Anuncio «Tu negocio en internet» entre Promociones y Productos estrella: barra de navegador que cambia de rubro (con botón de pausa; quieta con «reducir movimiento») y franja de rubros en `/paginas-web/`
+- [x] Franja de rubros en `/paginas-web/`
 - [x] Las direcciones de ejemplo llevan espacios («TU RESTAURANTE») para no enviar a nadie a webs ajenas: tunegocio.com ya es de otra persona
 - [x] Imagen cuadrada del anuncio: `node tools/anuncio-cuadrado/build.mjs <archivo.jpg>` (con el servidor en marcha)
-- [x] Anuncio de la portada sin huecos en ningún tamaño: en celular y tablet, debajo de los botones salen 4 capturas con «Ver ejemplo» (sin precios); la portada no cambia de altura entre escenas
 - [x] Precios a pedido: en público solo «Desde S/ 247» y el total de las tres promociones; un test vigila que no aparezca ningún otro. La lista completa está fuera del proyecto
 - [x] Promoción web + impresos vigente todo 2027, sin fecha a la vista: se oculta sola al acabar el 31 de diciembre de 2027 (hora de Perú). Dice «Llévate todo por», nunca «gratis», porque el cliente paga el paquete
 - [x] La página avisa de que la renovación se comunica por escrito antes de empezar
