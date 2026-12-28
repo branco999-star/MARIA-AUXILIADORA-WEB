@@ -60,7 +60,7 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] Modo oscuro: sigue la configuración del sistema y tiene un botón que recuerda la elección; no altera las fotos de productos
 - [x] Con «reducir movimiento» la máquina queda quieta y su vídeo no se descarga
 - [x] Los servicios tienen galería, menos «Polos estampados», que abre WhatsApp hasta tener fotos. Las tazas y los imantados muestran la publicidad de negocios clientes tal cual (aprobado). En las demás fotos se difuminan nombres, teléfonos, correos, direcciones y caras; seis servicios usan fotos genéricas CC0 (fuentes en tools/genericas-fuentes.json)
-- [x] Los vídeos promocionales de muestra solo llevan música propia
+- [x] «Vídeos para tu negocio» reúne los 7 mejores vídeos en cuatro grupos: publicidad (desde S/ 60), a partir de tu volante (sin precio hasta que lo confirme la tienda), volante animado (S/ 35 más con 1,000 volantes) y graduación (S/ 85). Sin campañas pasadas, sin niños reales y solo con música propia
 - [x] Para regenerar la galería tras cambiar las carpetas: `FFMPEG=<ruta a ffmpeg.exe> node tools/build-gallery.mjs` (con `npm run serve` en marcha)
 
 ### Calidad
