@@ -884,6 +884,21 @@ test.describe("what sells, in plain sight", () => {
     }
   });
 
+  test("on phones and tablets the front page text ends above the press", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [360, 740], [375, 667], [393, 685], [402, 690], [430, 740], [430, 932], [480, 800], [600, 900], [720, 1000], [768, 1024], [1000, 1300]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      const gap = await page.evaluate(() => {
+        // The phone picture is 1000x1900 and the press starts at y = 1190; it is scaled to cover, bottom aligned
+        const s = document.querySelector(".escena").getBoundingClientRect();
+        const press = s.bottom - (1900 - 1190) * Math.max(s.width / 1000, s.height / 1900);
+        return press - document.querySelector(".confianza").getBoundingClientRect().bottom;
+      });
+      expect(gap, width + "x" + height).toBeGreaterThanOrEqual(12);
+    }
+  });
+
   test("mugs, flyers and promo videos show their price", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".rejilla .precio")).toHaveText([/^Desde S\/\s4\.80$/, /^1,000 volantes de 1\/4 de hoja: S\/\s100$/, /^Desde S\/\s60$/]);
