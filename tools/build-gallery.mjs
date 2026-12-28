@@ -15,12 +15,7 @@ const SERVER = "http://localhost:3000";
 const OUT = "assets/galeria";
 
 const CATEGORIES = [
-  { id: "almanaques", title: "Almanaques", folder: "Almanaques" },
   // Real orders only. Clients' business contact data is their own advertising (approved); clips showing a person's full name stay out
-  { id: "calendarios-imantados", title: "Calendarios imantados 2027", folder: "Calendarios imantados", pick: [
-    ["imantado-propio-abierto.jpg", "Calendario imantado 2027 de la imprenta, abierto por enero"],
-    ["imantado-en-la-mano.jpg", "Calendario imantado 2027 de una quesería, en la mano"],
-  ] },
   { id: "tazas-personalizadas", title: "Tazas personalizadas", folder: "Tazas personalizadas",
     alts: ["Tazas con el logo de un restaurante y de una tienda de accesorios"] },
   { id: "bolsas-kraft", title: "Bolsas kraft", folder: "Bolsas kraft" },

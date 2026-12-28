@@ -22,17 +22,17 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] En la portada, sin bajar: «10 % de descuento pidiendo por la web», qué es la tienda (imprenta, librería y bazar en Chosica) y una línea de confianza (delivery gratis en Chosica, Yape y Plin, autorizada por SUNAT)
 - [x] Precios a la vista en su tarjeta: tazas desde S/ 4.80, 1,000 volantes de 1/4 de hoja a S/ 100 y vídeos promocionales desde S/ 60
 - [x] Graduación tiene tarjeta propia, que abre juntos los cuadros y los diplomas, sin fotos repetidas
-- [x] El 10 % de descuento es solo para productos de imprenta (confirmado el 2026-12-28). Los textos de la web lo anuncian sin ese detalle, porque confundía; los mensajes de WhatsApp de cada producto solo lo piden en cajas, bolsas, invitaciones, sellos, tarjetas y volantes, copias, anillados, empastados, enmicados, almanaques, imantados, boletas, serigrafía y diagramación
+- [x] El 10 % de descuento es solo para productos de imprenta (confirmado el 2026-12-28). Los textos de la web lo anuncian sin ese detalle, porque confundía; los mensajes de WhatsApp de cada producto solo lo piden en cajas, bolsas, invitaciones, sellos, tarjetas y volantes, copias, anillados, empastados, enmicados, boletas, serigrafía y diagramación
 - [x] Contador de visitas de Vercel (sin cookies) en la portada y en `/paginas-web/`; solo funciona en la web publicada (`js/visitas.js`)
 - [x] Un solo formulario corto, «Pide tu precio ahora» (producto y cantidad), con el 10 % de descuento por pedir desde la web; no trae ningún producto elegido, y abre WhatsApp con el mensaje escrito, que menciona el descuento si el producto es de imprenta; no guarda datos
-- [x] Franja de temporada debajo de la portada: catálogo de calendarios 2027 ahora, páginas web cuando cambie la campaña
-- [x] Una sola sección de productos: los 11 más pedidos en grande y un botón «Ver los 31 servicios» con la lista completa. Va justo después de la portada, y cada producto lleva «Ver fotos» (o «Ver vídeos»)
+- [x] Franja de temporada: catálogo de páginas web. La campaña de almanaques 2027 terminó el 2026-12-28 y se quitó de toda la web (franja, catálogo, servicios, formulario y pie)
+- [x] Una sola sección de productos: los 11 más pedidos en grande y un botón «Ver los 29 servicios» con la lista completa. Va justo después de la portada, y cada producto lleva «Ver fotos» (o «Ver vídeos»)
 - [x] Al tocar un producto se abren primero sus fotos, con un botón verde grande «Pedir por WhatsApp» siempre visible abajo
 - [x] Al ampliar una foto o un vídeo, debajo aparece «Pedir esto por WhatsApp»; el mensaje dice qué producto y qué foto es
 - [x] El botón «atrás» del celular cierra la foto, la galería o el catálogo sin salir de la web
 - [x] «Ver productos» se ve en la portada también en el celular
-- [x] Debajo de los productos, aviso «También somos librería y bazar» con el botón «Pedir útiles»
-- [x] Tazas (desde S/ 4.80), calendarios imantados y polos están en la lista de servicios y en el formulario
+- [x] Encima de los productos, aviso «También somos librería y bazar» con el botón «Pedir útiles»
+- [x] Tazas (desde S/ 4.80) y polos están en la lista de servicios y en el formulario
 - [x] En el celular, el botón flotante de WhatsApp es solo el icono, para no tapar textos
 - [x] Los carteles de promociones (19) y los 16 cuadros de promoción están dentro de la galería de su producto. Se dejaron fuera 2 carteles de almanaques con calendarios de 2019 y 2022
 - [x] Los beneficios de los cuadros dicen «Graduación 2027»
@@ -46,7 +46,7 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] La tarjeta de vídeos muestra el vídeo del catálogo que se abre, con un botón de reproducir
 - [x] Todos los botones de WhatsApp son verdes
 - [x] La tarjeta de volantes muestra un volante real (Cumbe) y la de bolsas, una bolsa con logo («Hard Rolls»), que también abre su galería. Trabajos propios confirmados por Branco el 25-12-2026
-- [x] El 6 de enero de 2027 (hora de Lima) los calendarios dejan su sitio a las páginas web, y «librería y bazar» sube encima de los productos. Fecha en `data-web-desde` de `index.html`; se puede ver antes con `/?campana=web`
+- [x] Los archivos de los calendarios 2027 siguen en el proyecto para la próxima campaña, pero no se publican (`.vercelignore`). Los enlaces antiguos (`#catalogo`, `#calendarios-2027`) llevan a la portada
 - [x] Botón de WhatsApp siempre a mano: el de la portada al entrar y uno flotante al bajar
 - [x] Pie con razón social, RUC y redes sociales
 
@@ -75,16 +75,16 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] Página inicial de menos de 1,5 MB
 - [x] Consola sin errores y sin recursos 404
 
-### Catálogo de calendarios 2027 (visor propio)
+### Visor de catálogos (hasta el 2026-12-28 también el de calendarios 2027; ahora solo el de páginas web)
 Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). Cambios pedidos: la página 1 pasa a ser la portada propia de la imprenta y se quitan las páginas 67 (agendas Navarrete) y 68 (contraportada Navarrete). Resultado: 66 páginas.
 - [x] Botón «Mira el catálogo» en la franja de temporada, con la portada del catálogo, que también se puede pulsar
 - [x] El catálogo se abre en un visor a pantalla completa con efecto de pasar página (libro abierto a doble página en escritorio, una página en móvil)
 - [x] Al pasar página suena un susurro de papel generado en el navegador (sin archivos de audio); el botón «Sonido» del visor lo silencia y la elección se recuerda en las siguientes visitas
 - [x] Botones para ir directamente a la portada (|‹) y a la última página (›|)
-- [x] Se navega con flechas, teclado (← →), deslizando el dedo y con un índice por secciones (Cromos, Anuales, Decorativos, Edinas, Cuatrimestrales, Escritorio, Tarjeta, Pared y bolsillo, Imágenes 2027)
-- [x] Contador "Página N de 66" y botón de WhatsApp que pide el modelo citando la página que se está viendo
+- [x] Se navega con flechas, teclado (← →), deslizando el dedo y con un índice por secciones
+- [x] Contador "Página N de 16" y botón de WhatsApp que pide el modelo citando la página que se está viendo
 - [x] Ampliar una página para leer los códigos (zoom)
-- [x] Enlace directo para compartir: `#catalogo` abre el catálogo (y `#catalogo-12` en la página 12); la franja usa el ancla `#calendarios-2027`
+- [x] Enlace directo para compartir: `#catalogo-web` abre el catálogo (y `#catalogo-web-12` en la página 12)
 - [x] Las páginas solo se descargan al abrir el catálogo y de forma progresiva (la actual y las vecinas)
 - [x] Usable con teclado y lector de pantalla; Escape cierra y el foco vuelve al botón que lo abrió
 - [x] Con «reducir movimiento» las páginas cambian sin animación de giro
@@ -113,9 +113,9 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] `robots.txt`, `sitemap.xml` y datos estructurados con los datos ya publicados
 - [x] `.vercelignore` permite publicar lo nuevo
 - [x] Servicios → «Creación de páginas web»: la galería muestra primero los 4 planes con captura y precio (los mismos que `/paginas-web/`) y un botón a la página completa
-- [x] Catálogo de páginas web (16 páginas) en el mismo visor que el de calendarios: se abre desde la galería «Creación de páginas web», desde `/paginas-web/` y con el enlace `#catalogo-web`
+- [x] Catálogo de páginas web (16 páginas) en el visor de catálogos: se abre desde la galería «Creación de páginas web», desde `/paginas-web/` y con el enlace `#catalogo-web`
 - [x] El catálogo toma precios y textos de `/paginas-web/`; un test avisa si dejan de coincidir. Para rehacerlo, con el servidor en marcha: `node tools/catalogo-web/build.mjs [archivo.pdf]`
-- [x] Interruptor de campaña: `data-campana="calendarios"` o `"web"` en la etiqueta `<html>` de `index.html`. Cambia la franja de temporada y el enlace del pie. Vista previa sin publicar nada: `/?campana=web`
+- [x] La franja de temporada y el enlace del pie llevan al catálogo de páginas web
 - [x] Sección «Web + impresos» destacada en `/paginas-web/` (fondo azul, ilustración, sellos de ahorro, acceso desde la portada y el menú)
 - [x] Cada plan dice para quién es («Ideal si…»), en la página y en el catálogo; la etiqueta «Recomendado» se queda en Negocio
 - [x] Franja de rubros en `/paginas-web/`
