@@ -92,8 +92,16 @@ const CATEGORIES = [
     alts: ["Manos tipeando un documento en una laptop", "Manos escribiendo en el teclado de una laptop"] },
   { id: "creacion-de-paginas-web", title: "Creación de páginas web", folder: "genericas/creacion-de-paginas-web",
     alts: ["Página web de la imprenta vista en una computadora", "Página web de la imprenta vista en un celular"] },
-  // Own promo videos (own music only, no copyrighted songs), kept in the git-ignored "Videos promocionales" folder
-  { id: "videos-promocionales", title: "Vídeos promocionales", folder: "Videos promocionales" },
+  // Own videos (own music only, no copyrighted songs, no real children), kept in a git-ignored folder: [file, alt, group, poster second]
+  { id: "videos-promocionales", title: "Vídeos para tu negocio", folder: "Videos promocionales/web 2026-12", pick: [
+    ["1-hamburguesas.mp4", "Publicidad de una hamburguesería de ejemplo (Vídeo Completo)", "Publicidad para tu negocio, desde S/ 60", 10],
+    ["2-restaurante.mp4", "Publicidad de un restaurante de ejemplo (Vídeo Completo)", "Publicidad para tu negocio, desde S/ 60", 7.2],
+    ["3-si-no-te-ven.mp4", "Publicidad «Si no te ven, no te compran»", "Publicidad para tu negocio, desde S/ 60", 18.5],
+    ["4-desde-tu-volante.mp4", "Vídeo hecho a partir del volante de la imprenta", "Vídeo a partir de tu volante", 11.5],
+    ["5-volante-para-todos.mp4", "Volante animado: cómo funciona y para qué negocios", "Volante animado, S/ 35 más con tus 1,000 volantes", 3],
+    ["6-volante-corto.mp4", "Volante animado de la imprenta, 13 segundos", "Volante animado, S/ 35 más con tus 1,000 volantes", 4],
+    ["7-graduacion.mp4", "Vídeo de promoción para inicial, primaria y secundaria", "Graduación y promoción, S/ 85", 6.5],
+  ] },
   // One diploma per template; children's faces, names, group photos and class lists are blurred
   { id: "diplomas", title: "Diplomas", folder: "Diplomas", pick: [
     ["9.53.06 PM (2).jpeg", "Diploma de egresada con diseño «Mi Dulce Princesa»"],
@@ -350,10 +358,11 @@ for (const cat of todo) {
     const src = path.join(cat.folder, f);
     ff(["-i", src, "-map_metadata", "-1", "-vf", "scale='min(480,iw)':-2,fps=24", "-c:v", "libx264", "-preset", "slow", "-crf", "31",
       "-profile:v", "main", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-movflags", "+faststart", `${base}.mp4`]);
-    ff(["-ss", "1", "-i", `${base}.mp4`, "-frames:v", "1", "-c:v", "libwebp", "-quality", "75", `${base}.webp`]);
+    const [, alt, group, at] = (cat.pick && cat.pick[nVideo - 1]) || [];
+    ff(["-ss", String(at || 1), "-i", `${base}.mp4`, "-frames:v", "1", "-c:v", "libwebp", "-quality", "75", `${base}.webp`]);
     ff(["-i", `${base}.webp`, "-vf", "scale=360:-2", "-c:v", "libwebp", "-quality", "70", `${base}-mini.webp`]);
     const { w, h } = probeSize(`${base}.mp4`);
-    items.push({ type: "video", src: `${base}.mp4`, poster: `${base}.webp`, thumb: `${base}-mini.webp`, w, h, alt: `${cat.title} — vídeo ${nVideo}` });
+    items.push({ type: "video", ...(group && { group }), src: `${base}.mp4`, poster: `${base}.webp`, thumb: `${base}-mini.webp`, w, h, alt: alt || `${cat.title} — vídeo ${nVideo}` });
   }
 
   for (const f of files.filter(f => /\.pdf$/i.test(f))) {

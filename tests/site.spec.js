@@ -406,15 +406,18 @@ test.describe("category galleries", () => {
     }
   });
 
-  test("the promo videos service plays its 3 sample videos, with sound, and can be asked for in the form", async ({ page }) => {
+  test("the videos service groups its 7 best videos by kind, plays them and can be asked for in the form", async ({ page }) => {
     await page.goto("/");
     await openService(page, "videos-promocionales");
     await expect(page.locator("#gal")).toBeVisible();
-    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(3);
+    await expect(page.locator("#galBody .gal-thumb")).toHaveCount(7);
+    // Only confirmed prices; the video made from a flyer has none until the shop approves it
+    await expect(page.locator("#galBody .gal-group h3")).toHaveText(["Publicidad para tu negocio, desde S/ 60 (3)", "Vídeo a partir de tu volante (1)", "Volante animado, S/ 35 más con tus 1,000 volantes (2)", "Graduación y promoción, S/ 85 (1)"]);
     await page.locator("#galBody .gal-thumb").first().click();
     const v = page.locator("#galMedia video");
     await expect(v).toBeVisible();
     await expect.poll(() => v.evaluate(e => e.readyState)).toBeGreaterThan(0);
+    expect(decodeURIComponent(await page.locator("#gvWa").getAttribute("href"))).toContain("Publicidad de una hamburguesería de ejemplo (Vídeo Completo)");
     await page.keyboard.press("Escape");
     await expect(page.locator("#f-servicio option", { hasText: "Vídeo promocional" })).toHaveCount(1);
   });
@@ -906,7 +909,7 @@ test.describe("what sells, in plain sight", () => {
       return text;
     };
     for (const t of ["Cajas con tu logo", "Invitaciones", "Tarjetas y volantes", "Anillados y empastados"]) expect(await wa(t), t).toContain("10 %");
-    for (const t of ["Tazas personalizadas", "Copas y placas", "Vídeos promocionales", "Cuadros y diplomas de graduación"]) expect(await wa(t), t).toMatch(/quisiera cotizar\.$/);
+    for (const t of ["Tazas personalizadas", "Copas y placas", "Vídeos para tu negocio", "Cuadros y diplomas de graduación"]) expect(await wa(t), t).toMatch(/quisiera cotizar\.$/);
     // Form
     await page.evaluate(() => { window.asked = []; window.open = u => { window.asked.push(decodeURIComponent(u)); return null; }; });
     for (const o of ["Página web para mi negocio", "Vídeo promocional", "Útiles de librería o bazar", "Otra cosa", "Sellos"]) {
