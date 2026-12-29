@@ -19,7 +19,7 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 
 ### Contenido y secciones
 - [x] Portada con el titular «Todo para tu negocio, oficina y colegio» (propuesto por Branco el 2026-12-28; sustituye a «Impreso con orgullo en Chosica»), botón de WhatsApp y la máquina en movimiento, con botón de pausa; el celular descarga una imagen y un vídeo más ligeros
-- [x] En la portada, sin bajar: «10 % de descuento pidiendo por la web», qué es la tienda (imprenta, librería y bazar en Chosica) y una línea de confianza (delivery gratis en Chosica, Yape y Plin, autorizada por SUNAT)
+- [x] En la portada, sin bajar: «10 % de descuento pidiendo por la web», qué es la tienda (imprenta, librería y bazar en Chosica) y una línea de confianza (delivery gratis en Chosica y Chaclacayo, Yape y Plin, autorizada por SUNAT)
 - [x] Precios a la vista en su tarjeta: tazas desde S/ 4.80, 1,000 volantes de 1/4 de hoja a S/ 100 y vídeos promocionales desde S/ 60
 - [x] Graduación tiene tarjeta propia, que abre juntos los cuadros y los diplomas, sin fotos repetidas
 - [x] El 10 % de descuento es solo para productos de imprenta (confirmado el 2026-12-28). Los textos de la web lo anuncian sin ese detalle, porque confundía; los mensajes de WhatsApp de cada producto solo lo piden en cajas, bolsas, invitaciones, sellos, tarjetas y volantes, copias, anillados, empastados, enmicados, boletas, serigrafía y diagramación
