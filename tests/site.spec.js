@@ -566,22 +566,22 @@ test.describe("catalog viewer", () => {
     await page.setViewportSize(DESKTOP);
     await page.goto("/");
     await page.locator(".catband .btn-cat").click();
-    await expect(count(page)).toHaveText("Página 1 de 16");
+    await expect(count(page)).toHaveText("Página 1 de 18");
     await expect(page.locator("#catPrev")).toBeDisabled();
     await expect(page.locator(".cat-right img")).toHaveAttribute("src", pageSrc(1));
     await page.locator("#catNext").click();
-    await expect(count(page)).toHaveText("Páginas 2 y 3 de 16");
+    await expect(count(page)).toHaveText("Páginas 2 y 3 de 18");
     await expect(page.locator(".cat-left img")).toHaveAttribute("src", pageSrc(2));
     await expect(page.locator(".cat-right img")).toHaveAttribute("src", pageSrc(3));
     await page.keyboard.press("ArrowRight");
-    await expect(count(page)).toHaveText("Páginas 4 y 5 de 16");
+    await expect(count(page)).toHaveText("Páginas 4 y 5 de 18");
     await page.keyboard.press("ArrowLeft");
-    await expect(count(page)).toHaveText("Páginas 2 y 3 de 16");
+    await expect(count(page)).toHaveText("Páginas 2 y 3 de 18");
     await page.keyboard.press("End");
-    await expect(count(page)).toHaveText("Página 16 de 16");
+    await expect(count(page)).toHaveText("Página 18 de 18");
     await expect(page.locator("#catNext")).toBeDisabled();
     await page.keyboard.press("Home");
-    await expect(count(page)).toHaveText("Página 1 de 16");
+    await expect(count(page)).toHaveText("Página 1 de 18");
     await expect(page).toHaveURL(/#catalogo-web-1$/);
   });
 
@@ -589,17 +589,17 @@ test.describe("catalog viewer", () => {
     await page.setViewportSize(MOBILE);
     await page.goto("/");
     await page.locator(".catband .btn-cat").click();
-    await expect(count(page)).toHaveText("Página 1 de 16");
+    await expect(count(page)).toHaveText("Página 1 de 18");
     const book = page.locator("#catBook");
     const box = await book.boundingBox();
     await book.dispatchEvent("pointerdown", { pointerType: "touch", clientX: box.x + box.width - 20, bubbles: true });
     await book.dispatchEvent("pointerup", { pointerType: "touch", clientX: box.x + 20, bubbles: true });
     await book.dispatchEvent("click", { clientX: box.x + 20, bubbles: true });
-    await expect(count(page)).toHaveText("Página 2 de 16");
+    await expect(count(page)).toHaveText("Página 2 de 18");
     await page.mouse.click(box.x + box.width * .8, box.y + box.height / 2);
-    await expect(count(page)).toHaveText("Página 3 de 16");
+    await expect(count(page)).toHaveText("Página 3 de 18");
     await page.mouse.click(box.x + box.width * .2, box.y + box.height / 2);
-    await expect(count(page)).toHaveText("Página 2 de 16");
+    await expect(count(page)).toHaveText("Página 2 de 18");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
@@ -610,17 +610,17 @@ test.describe("catalog viewer", () => {
     await page.locator(".catband .btn-cat").click();
     await page.locator("#catIndexBtn").click();
     await expect(page.locator("#catIndex")).toBeVisible();
-    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(16);
+    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(18);
     await page.locator(".cat-sec", { hasText: "Cómo trabajamos" }).click();
     await expect(page.locator("#catIndex")).toBeHidden();
-    await expect(count(page)).toHaveText("Páginas 14 y 15 de 16");
+    await expect(count(page)).toHaveText("Páginas 16 y 17 de 18");
     expect(decodeURIComponent(await page.locator("#catWa").getAttribute("href"))).toContain("quiero la promoción web + impresos");
     await page.locator("#catNext").click();
-    await expect(count(page)).toHaveText("Página 16 de 16");
+    await expect(count(page)).toHaveText("Página 18 de 18");
     await page.keyboard.press("Home");
-    await expect(count(page)).toHaveText("Página 1 de 16");
+    await expect(count(page)).toHaveText("Página 1 de 18");
     await page.locator("#catNext").click();
-    await expect(count(page)).toHaveText("Páginas 2 y 3 de 16");
+    await expect(count(page)).toHaveText("Páginas 2 y 3 de 18");
     const wa = decodeURIComponent(await page.locator("#catWa").getAttribute("href"));
     expect(wa).toContain("wa.me/51999759353");
     expect(wa).toContain("me interesa lo de las páginas 2 y 3 (¿Por qué una web? y Los planes, de un vistazo)");
@@ -630,7 +630,7 @@ test.describe("catalog viewer", () => {
     await page.setViewportSize(DESKTOP);
     await page.goto("/#catalogo-web-10");
     await expect(page.locator("#cat")).toBeVisible();
-    await expect(count(page)).toHaveText("Páginas 10 y 11 de 16");
+    await expect(count(page)).toHaveText("Páginas 10 y 11 de 18");
     await page.locator("#catZoomBtn").click();
     await expect(page.locator("#catZoomBody img")).toHaveCount(2);
     await expect(page.locator("#catZoomClose")).toBeFocused();
@@ -649,11 +649,11 @@ test.describe("catalog viewer", () => {
       const first = page.getByRole("button", { name: "Ir a la portada" });
       const last = page.getByRole("button", { name: "Ir a la última página" });
       await last.click();
-      await expect(count(page)).toHaveText("Página 16 de 16");
+      await expect(count(page)).toHaveText("Página 18 de 18");
       await expect(last).toBeDisabled();
       await expect(page.locator("#catNext")).toBeDisabled();
       await first.click();
-      await expect(count(page)).toHaveText("Página 1 de 16");
+      await expect(count(page)).toHaveText("Página 1 de 18");
       await expect(first).toBeDisabled();
       await expect(last).toBeEnabled();
       // All five controls fit on the screen without overlapping
@@ -669,7 +669,7 @@ test.describe("catalog viewer", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/#catalogo-web-2");
     await page.locator("#catNext").click();
-    await expect(count(page)).toHaveText("Páginas 4 y 5 de 16");
+    await expect(count(page)).toHaveText("Páginas 4 y 5 de 18");
     await expect(page.locator(".cat-leaf")).toHaveClass("cat-leaf");
     expect(await page.evaluate(() => document.querySelector(".cat-leaf").getAnimations().length)).toBe(0);
   });
@@ -752,7 +752,7 @@ test.describe("catalog page-turn sound", () => {
 
 test.describe("your business on the internet", () => {
   const S = "#tu-negocio-en-internet";
-  const SITES = [["restaurante", "TU RESTAURANTE"], ["bodas", "TUS EVENTOS"], ["peluqueria", "TU PELUQUERÍA"], ["regalos", "TU BAZAR"], ["grabados", "TU TALLER"]];
+  const SITES = [["hamburgueseria", "TU RESTAURANTE"], ["bodas", "TUS EVENTOS"], ["peluqueria", "TU PELUQUERÍA"], ["pasteleria", "TU PASTELERÍA"], ["veterinaria", "TU VETERINARIA"], ["grabados", "TU TALLER"]];
 
   test("shows the price of /paginas-web/ and no address that could be someone else's", async ({ page }) => {
     await page.goto("/");
@@ -1127,7 +1127,7 @@ test.describe("easy to use on a phone", () => {
     await expect(page.locator("#cat")).toBeVisible();
     await page.locator("#catIndexBtn").click();
     await page.locator("#catThumbs .cat-thumb").nth(9).click();
-    await expect(page.locator("#catCount")).toHaveText("Página 10 de 16");
+    await expect(page.locator("#catCount")).toHaveText("Página 10 de 18");
     await expect(page).toHaveURL(/#catalogo-web-10$/);
     await page.goBack();
     await expect(page.locator("#cat")).toBeHidden();
@@ -1136,7 +1136,7 @@ test.describe("easy to use on a phone", () => {
 
   test("a shared catalog link: back shows the site, and from a gallery it returns to the products", async ({ page }) => {
     await page.goto("/#catalogo-web-12");
-    await expect(page.locator("#catCount")).toHaveText("Página 12 de 16");
+    await expect(page.locator("#catCount")).toHaveText("Página 12 de 18");
     await page.goBack();
     await expect(page.locator("#cat")).toBeHidden();
     await expect(page.locator("h1")).toBeVisible();
@@ -1284,7 +1284,7 @@ test.describe("web pages catalog", () => {
     for (const p of now.plans) expect(p.ideal, p.id).toMatch(/^Es para ti si .{20,}/);
     await page.goto("/");
     await expect(page.locator(".cb-from")).toHaveText(new RegExp(now.from + "$"));
-    for (let i = 1; i <= 16; i++) for (const s of ["", "-mini"]) expect((await page.request.head("/assets/catalogo-web/pagina-" + String(i).padStart(2, "0") + s + ".webp")).ok()).toBe(true);
+    for (let i = 1; i <= 18; i++) for (const s of ["", "-mini"]) expect((await page.request.head("/assets/catalogo-web/pagina-" + String(i).padStart(2, "0") + s + ".webp")).ok()).toBe(true);
   });
 
   test("from the service gallery the web catalog opens, turns pages, has its own index and gives the focus back", async ({ page }) => {
@@ -1296,20 +1296,20 @@ test.describe("web pages catalog", () => {
     await expect(page.locator("#cat")).toBeVisible();
     await expect(page.locator("#gal")).toBeHidden();
     await expect(page.locator("#catTitle")).toHaveText("Catálogo de páginas web");
-    await expect(count(page)).toHaveText("Página 1 de 16");
+    await expect(count(page)).toHaveText("Página 1 de 18");
     await page.locator("#catNext").click();
-    await expect(count(page)).toHaveText("Páginas 2 y 3 de 16");
+    await expect(count(page)).toHaveText("Páginas 2 y 3 de 18");
     await expect(page.locator(".cat-right img")).toHaveAttribute("src", "assets/catalogo-web/pagina-03.webp");
     await expect(page.locator(".cat-right img")).toHaveAttribute("alt", /Los planes, de un vistazo/);
     await page.locator("#catIndexBtn").click();
-    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(16);
+    await expect(page.locator("#catThumbs .cat-thumb")).toHaveCount(18);
     await page.locator(".cat-sec", { hasText: "Promoción" }).click();
-    await expect(count(page)).toHaveText("Páginas 14 y 15 de 16");
+    await expect(count(page)).toHaveText("Páginas 16 y 17 de 18");
     expect(decodeURIComponent(await page.locator("#catWa").getAttribute("href"))).toContain("catálogo de páginas web en la página web y quiero la promoción web + impresos");
     const r = await new AxeBuilder({ page }).include("#cat").analyze();
     expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id)).toEqual([]);
     await page.keyboard.press("End");
-    await expect(count(page)).toHaveText("Página 16 de 16");
+    await expect(count(page)).toHaveText("Página 18 de 18");
     await page.keyboard.press("Escape");
     await expect(page.locator("#cat")).toBeHidden();
     await expect(card).toBeFocused();
@@ -1318,14 +1318,14 @@ test.describe("web pages catalog", () => {
   test("#catalogo-web is a shareable link; opened from /paginas-web/, closing goes back there", async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await page.goto("/#catalogo-web-4");
-    await expect(count(page)).toHaveText("Página 4 de 16");
+    await expect(count(page)).toHaveText("Página 4 de 18");
     await page.locator("#catClose").click();
     await expect(page).toHaveURL(/\/$/);
     await page.goto("/paginas-web/");
     await page.locator(".libro").first().click();
-    await expect(count(page)).toHaveText("Página 1 de 16");
+    await expect(count(page)).toHaveText("Página 1 de 18");
     await page.locator("#catNext").click();
-    await expect(count(page)).toHaveText("Página 2 de 16");
+    await expect(count(page)).toHaveText("Página 2 de 18");
     await page.locator("#catClose").click();
     await expect(page).toHaveURL(/\/paginas-web\/?$/);
   });
@@ -1341,7 +1341,7 @@ test.describe("web pages catalog", () => {
       await expect(page.locator("footer")).toContainText("Catálogo de páginas web");
       for (const s of [".catband .btn-cat", ".catband-book"]) {
         await page.locator(s).click();
-        await expect(count(page)).toHaveText("Página 1 de 16");
+        await expect(count(page)).toHaveText("Página 1 de 18");
         await page.keyboard.press("Escape");
         await expect(page.locator(s)).toBeFocused();
       }
@@ -1428,7 +1428,7 @@ test.describe("web plans page and catalog, new design", () => {
     expect(hrefs.length).toBe(6);
     for (const h of hrefs.slice(0, 5)) expect((await page.request.get(h)).ok(), h).toBe(true);
     expect(hrefs[5]).toMatch(/wa\.me\/51999759353/);
-    await expect(page.locator(".ej")).toHaveCount(7);
+    await expect(page.locator(".ej")).toHaveCount(13);
     // The pizzeria site is not finished: neither the plans page, the home page nor the catalog may show it yet
     expect(await page.content()).not.toMatch(/pizz/i);
     await page.goto("/");

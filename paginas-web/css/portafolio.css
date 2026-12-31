@@ -51,7 +51,7 @@
 .ejs{display:grid;grid-template-columns:repeat(12,1fr);gap:52px 28px}
 .ej{grid-column:span 4;display:flex;flex-direction:column}
 .ej:nth-child(1){grid-column:span 7}.ej:nth-child(2){grid-column:span 5}
-.ej:nth-child(n+6){grid-column:span 6}
+.ej:nth-child(6),.ej:nth-child(7){grid-column:span 6}
 .ej-foto{position:relative;display:block;border-radius:10px;overflow:hidden;background:var(--mesa);box-shadow:var(--sombra)}
 .ej-foto img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .ej:nth-child(-n+2) .ej-foto img{height:430px;aspect-ratio:auto}

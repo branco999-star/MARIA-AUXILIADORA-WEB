@@ -39,7 +39,7 @@ Elegido por el negocio entre cuatro bocetos. Sustituye al diseño anterior (port
 - [x] Los beneficios de los cuadros dicen «Graduación 2027»
 - [x] «Tres negocios en una sola tienda» (Imprenta, Librería, Bazar), con la foto de la fachada y las listas completas plegadas
 - [x] «Pedir es fácil» en 3 pasos
-- [x] «Tu negocio en internet»: ventana de navegador que enseña, uno a uno, los mejores ejemplos (seis como máximo, uno por tipo de negocio) en ordenador y en celular, con su dirección (www. TU BAZAR .com). Al tocar un negocio se queda en él y «Ver ejemplo» abre esa web. Con botón de pausa y quieta con «reducir movimiento». Las direcciones llevan espacios para no parecer un dominio de otra empresa
+- [x] «Tu negocio en internet»: ventana de navegador que enseña, uno a uno, los mejores ejemplos (seis como máximo, uno por tipo de negocio) en ordenador y en celular, con su dirección (www. TU PASTELERÍA .com). Desde el 2026-12-31: Mordisco, Bodas, Nébula, Migaluna, Chusco y Buril. Al tocar un negocio se queda en él y «Ver ejemplo» abre esa web. Con botón de pausa y quieta con «reducir movimiento». Las direcciones llevan espacios para no parecer un dominio de otra empresa
 - [x] Seleccionados el 2026-12-28: Kuyay, María Auxiliadora Bodas, Nébula, Confeti y Buril. Volpizza se quitó hasta que esté terminada. «Trama» (imprenta) solo está en la página de planes, para no ofrecer webs a la competencia
 - [x] Contacto con dirección, WhatsApp, otro celular, correo, horario, pagos, cuentas para transferir (plegadas), mapa, «Cómo llegar» y «Ver opiniones en Google»
 - [x] «Lo que opinan de nosotros»: tres opiniones reales de clientes en Google Maps, copiadas palabra por palabra (leídas el 28-12-2026), con el apellido abreviado y enlace a todas. Solo de clientes: no se usan las del equipo ni la nota media, que las incluye
@@ -114,7 +114,7 @@ Origen: catálogo FlipHTML5 "CATALOGO CALENDARIO NAVARRETE 2027" (68 páginas). 
 - [x] `robots.txt`, `sitemap.xml` y datos estructurados con los datos ya publicados
 - [x] `.vercelignore` permite publicar lo nuevo
 - [x] Servicios → «Creación de páginas web»: la galería muestra primero los 4 planes con captura y precio (los mismos que `/paginas-web/`) y un botón a la página completa
-- [x] Catálogo de páginas web (16 páginas) en el visor de catálogos: se abre desde la galería «Creación de páginas web», desde `/paginas-web/` y con el enlace `#catalogo-web`
+- [x] Catálogo de páginas web (18 páginas) en el visor de catálogos: se abre desde la galería «Creación de páginas web», desde `/paginas-web/` y con el enlace `#catalogo-web`
 - [x] El catálogo toma precios y textos de `/paginas-web/`; un test avisa si dejan de coincidir. Para rehacerlo, con el servidor en marcha: `node tools/catalogo-web/build.mjs [archivo.pdf]`
 - [x] La franja de temporada y el enlace del pie llevan al catálogo de páginas web
 - [x] Sección «Web + impresos» destacada en `/paginas-web/` (fondo azul, ilustración, sellos de ahorro, acceso desde la portada y el menú)
@@ -138,6 +138,7 @@ Cada modelo de web nuevo (restaurante, peluquería…) va en su propia carpeta `
 - [x] Restaurante en `/paginas-web/ejemplos/restaurante/`. La dirección antigua `/paginas-web/restaurante/` redirige allí.
 - [x] Peluquería (plan Negocio, «Nébula Salón», inventado) en `/paginas-web/ejemplos/peluqueria/`, con tarjeta en la página de planes. Solo la versión de Perú: esta web es para público de Perú e hispanohablante; las versiones de Italia van en otro portafolio.
 - [x] (2026-12-28) Cuatro ejemplos inventados más, solo en soles, con tarjeta y tests (`tests/ejemplos.spec.js`): regalos personalizados «Confeti» (Negocio), imprenta y publicidad «Trama» (Negocio), grabados y letreros «Buril» (Emprendedor) y pizzería animada en 3D «Volpizza» (Premium).
+- [x] (2026-12-31) Seis ejemplos inventados más, con tarjeta, capturas, catálogo y tests: hamburguesería «Mordisco» (Premium), pastelería «Migaluna», zapatillas «Trote», pollería «Rescoldo» y gimnasio «Fierro» (Negocio) y veterinaria «Chusco» (Emprendedor). Las capturas de cada tarjeta se hacen con `node tools/capturas-ejemplo.mjs <modelo>`
 
 ## Página de planes y catálogo, nuevo diseño (2026-12-28)
 
@@ -145,10 +146,10 @@ Cada modelo de web nuevo (restaurante, peluquería…) va en su propia carpeta `
 
 - [x] `/paginas-web/` usa las letras y colores de la portada, también en tema oscuro, y conserva «Tu negocio, en internet»
 - [x] La calle enseña cinco tiendas que abren su web de ejemplo y una sexta, «¿Y el tuyo?», que abre WhatsApp
-- [x] Las siete webs de ejemplo salen antes que los planes
+- [x] Las trece webs de ejemplo salen antes que los planes
 - [x] Los cuatro planes se comparan en una tabla en ordenador y con pestañas en celular, cada uno con un ejemplo distinto: Mini web con Kuyay, Emprendedor con Buril, Negocio con Confeti y Premium con nuestra propia web
 - [x] Las promociones parecen boletas, con los mismos precios (337, 1,037 y 1,647)
-- [x] El catálogo tiene 16 hojas nuevas de proporción 2:3, hechas por `tools/catalogo-web/build.mjs` con los textos de la página
+- [x] El catálogo tiene 18 hojas nuevas de proporción 2:3, hechas por `tools/catalogo-web/build.mjs` con los textos de la página
 - [x] El visor tiene botones para saltar a cada plan, abrir la web de la hoja y pedir ese plan por WhatsApp, y cabe entero desde 320 px
 - [x] En celular, el menú de tres rayitas queda siempre a la vista, arriba a la derecha
 - [ ] Volpizza no está terminada: no sale en la portada, ni en esta página, ni en el catálogo. Cuando lo esté, vuelve como ejemplo Premium

@@ -80,6 +80,31 @@
    "desc": "Peluquería. Servicios con precio, galería de estilos y cita por WhatsApp."
   },
   {
+   "id": "hamburgueseria",
+   "name": "Mordisco",
+   "desc": "Hamburguesería. El cliente arma su hamburguesa capa por capa, ve el precio al momento y pide por WhatsApp."
+  },
+  {
+   "id": "pasteleria",
+   "name": "Migaluna",
+   "desc": "Pastelería. Cada quien diseña su torta, ve cuánto cuesta y qué día la recoge."
+  },
+  {
+   "id": "veterinaria",
+   "name": "Chusco",
+   "desc": "Veterinaria. Con el peso de la mascota sale el precio del baño o la consulta, y se pide la cita."
+  },
+  {
+   "id": "zapatillas",
+   "name": "Trote",
+   "desc": "Zapatillas y ropa. Mides tu pie, sale tu talla y ves solo los pares que te quedan."
+  },
+  {
+   "id": "polleria",
+   "name": "Rescoldo",
+   "desc": "Pollería y parrillas. Dices cuántos son y te sugiere qué pedir. Con carta, pedido y reserva de mesa."
+  },
+  {
    "id": "regalos",
    "name": "Confeti",
    "desc": "Regalos. Catálogo con filtros, fotos en grande y pedido por WhatsApp."
@@ -95,14 +120,19 @@
    "desc": "Restaurante. El menú del día con la foto de cada plato, las bebidas y la reserva por WhatsApp."
   },
   {
-   "id": "premium",
-   "name": "Nuestra web",
-   "desc": "Imprenta y librería. Portada animada, galerías con fotos y vídeos, y catálogo tipo libro."
+   "id": "gimnasio",
+   "name": "Fierro",
+   "desc": "Gimnasio. Compara los planes por visita, mira las clases de hoy y separa una gratis."
   },
   {
    "id": "imprenta",
    "name": "Trama",
    "desc": "Imprenta y publicidad. Los trabajos ordenados por tipo y un formulario de cotización."
+  },
+  {
+   "id": "premium",
+   "name": "Nuestra web",
+   "desc": "Imprenta y librería. Portada animada, galerías con fotos y vídeos, y catálogo tipo libro."
   }
  ],
  "packs": [

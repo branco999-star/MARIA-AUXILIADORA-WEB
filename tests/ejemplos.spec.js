@@ -8,6 +8,12 @@ const DEMOS = [
   { slug: "imprenta", title: /Trama/ },
   { slug: "grabados", title: /Buril/ },
   { slug: "pizzeria", title: /Volpizza/ },
+  { slug: "polleria", title: /Rescoldo/ },
+  { slug: "hamburgueseria", title: /Mordisco/ },
+  { slug: "pasteleria", title: /Migaluna/ },
+  { slug: "veterinaria", title: /Chusco/ },
+  { slug: "zapatillas", title: /Trote/ },
+  { slug: "gimnasio", title: /Fierro/ },
 ];
 
 for (const { slug, title } of DEMOS) {

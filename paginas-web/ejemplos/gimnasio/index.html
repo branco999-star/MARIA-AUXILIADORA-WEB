@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fierro — Gimnasio con planes desde S/ 90 (ejemplo plan Negocio)</title>
+<meta name="description" content="Ejemplo del plan Negocio para un gimnasio: dinos cuántos días vienes y mira cuánto te sale cada visita, con horario de clases y primera clase gratis.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Fierro — ¿Cuántos días por semana vienes?">
+<meta property="og:description" content="Mira cuánto te sale cada visita y separa tu primera clase gratis.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:image" content="https://www.imprentamariaauxiliadora.com/paginas-web/ejemplos/gimnasio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/paginas-web/ejemplos/gimnasio/img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/paginas-web/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/paginas-web/ejemplos/gimnasio/img/barra.webp" as="image">
+<link rel="stylesheet" href="/paginas-web/ejemplos/gimnasio/gimnasio.css">
+</head>
+<body data-wa="51999759353" data-intro="Hola, estoy probando la web de ejemplo de gimnasio.">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.67-.15-.21-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.38.82-.38h.59c.19.01.44-.07.69.53.25.61.86 2.12.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.31.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.45 1.5.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44"/></symbol>
+</svg>
+
+<div class="demo-bar">
+  <div class="wrap"><span>Ejemplo del <b>plan Negocio</b> <small>Gimnasio, precios y horarios de ejemplo.</small></span><a href="/paginas-web/">Ver los otros planes →</a><a class="demo-wa" href="https://wa.me/51999759353?text=Hola%2C%20vi%20el%20ejemplo%20de%20gimnasio%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así</a></div>
+</div>
+
+<header class="cab"><div class="wrap">
+  <a class="marca" href="#inicio"><b>FIER</b>RO</a>
+  <button class="abre-menu" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Principal"><a href="#planes">Planes</a><a href="#clases">Clases</a><a href="#gimnasio">El gimnasio</a><a href="#sede">Dónde estamos</a><a class="cta" href="#prueba">Clase gratis</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+  <img src="/paginas-web/ejemplos/gimnasio/img/barra.webp" alt="Mujer con los brazos cruzados sobre una barra de pesas" width="1200" height="800" fetchpriority="high">
+  <div class="wrap">
+    <p class="estado" data-estado>Lunes a sábado, desde las 6 a. m.</p>
+    <h1><span>Entrena</span> <span class="n">sin excusas</span> <span>desde S/ 60</span> <span class="n">al mes.</span></h1>
+    <p class="lead">Con el plan de 12 meses. Tu primera clase es gratis.</p>
+    <p class="acciones"><a class="btn" href="#prueba">Clase gratis</a><a class="btn linea" href="#planes">Ver planes</a></p>
+  </div>
+</section>
+
+<section class="planes" id="planes"><div class="wrap">
+  <h2>¿Cuántos días por <b>semana vienes?</b></h2>
+  <form id="f-dias"><fieldset><legend class="sr">Días por semana</legend><div class="dias"><label><input type="radio" name="dias" value="1"><span>1</span></label><label><input type="radio" name="dias" value="2"><span>2</span></label><label><input type="radio" name="dias" value="3" checked><span>3</span></label><label><input type="radio" name="dias" value="4"><span>4</span></label><label><input type="radio" name="dias" value="5"><span>5</span></label><label><input type="radio" name="dias" value="6"><span>6</span></label></div></fieldset><p id="frase" role="status"></p></form>
+  <ul class="tarjetas">
+    <li data-meses="1" data-precio="90"><h3>1 mes</h3><p class="pr">S/ 90</p><p class="visita"><b></b><span>por visita</span></p><p class="ahorro"></p><a class="btn" href="https://wa.me/51999759353?text=Hola%2C%20estoy%20probando%20la%20web%20de%20ejemplo%20de%20gimnasio.%20Quiero%20el%20plan%20de%201%20mes%20%28S%2F%2090%29." target="_blank" rel="noopener">Lo quiero</a></li>
+    <li data-meses="3" data-precio="240"><h3>3 meses</h3><p class="pr">S/ 240</p><p class="visita"><b></b><span>por visita</span></p><p class="ahorro"></p><a class="btn" href="https://wa.me/51999759353?text=Hola%2C%20estoy%20probando%20la%20web%20de%20ejemplo%20de%20gimnasio.%20Quiero%20el%20plan%20de%203%20meses%20%28S%2F%20240%29." target="_blank" rel="noopener">Lo quiero</a></li>
+    <li data-meses="6" data-precio="420"><h3>6 meses</h3><p class="pr">S/ 420</p><p class="visita"><b></b><span>por visita</span></p><p class="ahorro"></p><a class="btn" href="https://wa.me/51999759353?text=Hola%2C%20estoy%20probando%20la%20web%20de%20ejemplo%20de%20gimnasio.%20Quiero%20el%20plan%20de%206%20meses%20%28S%2F%20420%29." target="_blank" rel="noopener">Lo quiero</a></li>
+    <li data-meses="12" data-precio="720" class="mejor"><em>El que más conviene</em><h3>12 meses</h3><p class="pr">S/ 720</p><p class="visita"><b></b><span>por visita</span></p><p class="ahorro"></p><a class="btn" href="https://wa.me/51999759353?text=Hola%2C%20estoy%20probando%20la%20web%20de%20ejemplo%20de%20gimnasio.%20Quiero%20el%20plan%20de%2012%20meses%20%28S%2F%20720%29." target="_blank" rel="noopener">Lo quiero</a></li>
+  </ul>
+  <p class="nota">Sin matrícula. Pagas con Yape, Plin, tarjeta o efectivo.</p>
+</div></section>
+
+<section class="gym" id="gimnasio">
+  <div class="wrap"><h2>Todo en un <b>solo lugar</b></h2></div>
+  <ul class="fotos" tabindex="0" role="list" aria-label="El gimnasio en fotos">
+    <li><img src="/paginas-web/ejemplos/gimnasio/img/mancuernas.webp" alt="Fila de mancuernas negras" width="700" height="1000" loading="lazy" decoding="async"><div><b>Pesas y mancuernas</b><span>De 1 a 40 kilos</span></div></li>
+    <li><img src="/paginas-web/ejemplos/gimnasio/img/sogas.webp" alt="Entrenador guiando un ejercicio con sogas" width="700" height="1000" loading="lazy" decoding="async"><div><b>Clases en grupo</b><span>De lunes a sábado</span></div></li>
+    <li><img src="/paginas-web/ejemplos/gimnasio/img/plan.webp" alt="Entrenador anotando la rutina de una alumna" width="700" height="1000" loading="lazy" decoding="async"><div><b>Rutina hecha para ti</b><span>La armamos el primer día</span></div></li>
+    <li><img src="/paginas-web/ejemplos/gimnasio/img/sala.webp" alt="Sala de cardio con luz verde" width="700" height="1000" loading="lazy" decoding="async"><div><b>Sala de cardio</b><span>Fajas y elípticas</span></div></li>
+  </ul>
+</section>
+
+<section class="clases" id="clases"><div class="wrap">
+  <div class="tc"><h2>Clases de <b id="dia-t">la semana</b></h2><div class="tabs" id="tabs"></div></div>
+  <ol id="horario"></ol>
+  <noscript><p>Pide el horario por WhatsApp.</p></noscript>
+</div></section>
+
+<section class="prueba" id="prueba"><div class="wrap">
+  <div><h2>Tu primera clase <b>es gratis</b></h2><p>Ven con ropa cómoda, toalla y agua. Te esperamos en la entrada.</p></div>
+  <form id="f-prueba">
+    <fieldset><legend>¿Qué buscas?</legend><div class="op"><label><input type="radio" name="meta" value="Bajar de peso"><span>Bajar de peso</span></label><label><input type="radio" name="meta" value="Ganar fuerza"><span>Ganar fuerza</span></label><label><input type="radio" name="meta" value="Moverme más" checked><span>Moverme más</span></label></div></fieldset>
+    <fieldset><legend>¿A qué hora puedes?</legend><div class="op"><label><input type="radio" name="hora" value="Mañana"><span>Mañana</span></label><label><input type="radio" name="hora" value="Tarde"><span>Tarde</span></label><label><input type="radio" name="hora" value="Noche" checked><span>Noche</span></label></div></fieldset>
+    <p><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="given-name" maxlength="40"></p>
+    <a class="btn negro" id="enviar" href="https://wa.me/51999759353?text=Hola%2C%20estoy%20probando%20la%20web%20de%20ejemplo%20de%20gimnasio.%20Quiero%20mi%20primera%20clase%20gratis." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Separar por WhatsApp</a>
+  </form>
+</div></section>
+
+<section class="sede" id="sede"><div class="wrap"><div class="caja">
+  <div class="d"><h2>Dónde <b>estamos</b></h2><p>Av. Ejemplo 753, Lima<br><small>Dirección de ejemplo</small></p><dl><div><dt>Lunes a viernes</dt><dd>6 a. m. a 11 p. m.</dd></div><div><dt>Sábado</dt><dd>7 a. m. a 8 p. m.</dd></div><div><dt>Domingo</dt><dd>8 a. m. a 1 p. m.</dd></div></dl><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lima%2C%20Per%C3%BA" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <img src="/paginas-web/ejemplos/gimnasio/img/local.webp" alt="Sala de máquinas del gimnasio" width="1200" height="900" loading="lazy" decoding="async">
+</div></div></section>
+</main>
+<footer class="pie"><div class="wrap"><p class="marca"><b>FIER</b>RO</p><p>Gimnasio de ejemplo. Nombre, precios, horarios y dirección inventados. Fotos de Pexels y dominio público (CC0).</p></div></footer>
+<a class="fab" href="https://wa.me/51999759353?text=Hola%2C%20estoy%20probando%20la%20web%20de%20ejemplo%20de%20gimnasio.%20Quiero%20informaci%C3%B3n%20del%20gimnasio." target="_blank" rel="noopener"><span>Escríbenos</span><i><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></i></a>
+<script src="/paginas-web/ejemplos/gimnasio/gimnasio.js" type="module"></script>
+<script src="/paginas-web/js/volver.js" defer></script>
+</body>
+</html>

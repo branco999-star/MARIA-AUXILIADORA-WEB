@@ -282,14 +282,14 @@
   if (cat){
     var CATS = {
       web: {
-        n: 16, dir: 'assets/catalogo-web/', hash: '#catalogo-web', name: 'catálogo de páginas web', title: ['de ', 'páginas web'],
+        n: 18, dir: 'assets/catalogo-web/', hash: '#catalogo-web', name: 'catálogo de páginas web', title: ['de ', 'páginas web'],
         // [name in the index, first page, short name for the jump buttons]
         sections: [
           ['Portada', 1], ['¿Por qué una web?', 2], ['Los planes, de un vistazo', 3, 'Planes'], ['Mini web', 4, 'Mini web'], ['Emprendedor', 6, 'Emprendedor'],
-          ['Negocio', 8, 'Negocio'], ['Premium', 10, 'Premium'], ['Más ejemplos', 12], ['Promoción web + impresos', 14, 'Promoción'], ['Cómo trabajamos', 15], ['Contacto', 16]
+          ['Negocio', 8, 'Negocio'], ['Premium', 10, 'Premium'], ['Más ejemplos', 12], ['Promoción web + impresos', 16, 'Promoción'], ['Cómo trabajamos', 17], ['Contacto', 18]
         ],
         // Example site shown on each page, and what the green button asks for
-        demos: { 5: ['Kuyay', 'restaurante'], 7: ['Buril', 'grabados'], 9: ['Confeti', 'regalos'], 11: ['nuestra web', ''], 12: ['Nébula', 'peluqueria'], 13: ['Bodas', 'bodas'] },
+        demos: { 5: ['Kuyay', 'restaurante'], 7: ['Buril', 'grabados'], 9: ['Confeti', 'regalos'], 11: ['nuestra web', ''], 12: ['Nébula', 'peluqueria'], 13: ['Bodas', 'bodas'], 14: ['estos ejemplos', '#ejemplo-hamburgueseria'], 15: ['estos ejemplos', '#ejemplo-hamburgueseria'] },
         ask: { 'Mini web': 'la Mini web', 'Emprendedor': 'el plan Emprendedor', 'Negocio': 'el plan Negocio', 'Premium': 'el plan Premium', 'Promoción web + impresos': 'la promoción web + impresos' }
       }
     };
@@ -373,8 +373,10 @@
       var demos = document.getElementById('catDemos');
       demos.textContent = '';
       p.forEach(function(n){
-        var d = n && CAT.demos[n];
-        if (d) demos.appendChild(el('a', { 'class': 'btn', href: d[1] ? '/paginas-web/ejemplos/' + d[1] + '/' : '/' }, 'Abrir ' + d[0]));
+        var d = n && CAT.demos[n], last = demos.lastChild;
+        // «#…» is a card of the plans page; both pages of a spread may share it
+        var to = d && (d[1][0] === '#' ? '/paginas-web/' + d[1] : d[1] ? '/paginas-web/ejemplos/' + d[1] + '/' : '/');
+        if (d && !(last && last.getAttribute('href') === to)) demos.appendChild(el('a', { 'class': 'btn', href: to }, 'Abrir ' + d[0]));
       });
       var on = null;
       Array.prototype.forEach.call(catJumps.children, function(b){
