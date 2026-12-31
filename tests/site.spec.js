@@ -1418,7 +1418,7 @@ test.describe("prices on request", () => {
 });
 
 test.describe("web plans page and catalog, new design", () => {
-  const PLANS = [["mini", "restaurante"], ["emprendedor", "grabados"], ["negocio", "regalos"], ["premium", null]];
+  const PLANS = [["mini", "restaurante"], ["emprendedor", "grabados"], ["negocio", "peluqueria"], ["premium", null]];
   const site = d => d ? "/paginas-web/ejemplos/" + d + "/" : "/";
 
   test("the street shows five shops that open their example, plus one that asks for yours", async ({ page }) => {

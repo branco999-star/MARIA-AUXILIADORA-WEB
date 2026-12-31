@@ -289,7 +289,7 @@
           ['Negocio', 8, 'Negocio'], ['Premium', 10, 'Premium'], ['Más ejemplos', 12], ['Promoción web + impresos', 16, 'Promoción'], ['Cómo trabajamos', 17], ['Contacto', 18]
         ],
         // Example site shown on each page, and what the green button asks for
-        demos: { 5: ['Kuyay', 'restaurante'], 7: ['Buril', 'grabados'], 9: ['Confeti', 'regalos'], 11: ['nuestra web', ''], 12: ['Nébula', 'peluqueria'], 13: ['Bodas', 'bodas'], 14: ['estos ejemplos', '#ejemplo-hamburgueseria'], 15: ['estos ejemplos', '#ejemplo-hamburgueseria'] },
+        demos: { 5: ['Kuyay', 'restaurante'], 7: ['Buril', 'grabados'], 9: ['Nébula', 'peluqueria'], 11: ['nuestra web', ''], 12: ['Confeti', 'regalos'], 13: ['Bodas', 'bodas'], 14: ['estos ejemplos', '#ejemplo-hamburgueseria'], 15: ['estos ejemplos', '#ejemplo-hamburgueseria'] },
         ask: { 'Mini web': 'la Mini web', 'Emprendedor': 'el plan Emprendedor', 'Negocio': 'el plan Negocio', 'Premium': 'el plan Premium', 'Promoción web + impresos': 'la promoción web + impresos' }
       }
     };

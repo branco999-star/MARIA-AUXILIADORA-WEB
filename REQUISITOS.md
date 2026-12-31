@@ -147,7 +147,7 @@ Cada modelo de web nuevo (restaurante, peluquería…) va en su propia carpeta `
 - [x] `/paginas-web/` usa las letras y colores de la portada, también en tema oscuro, y conserva «Tu negocio, en internet»
 - [x] La calle enseña cinco tiendas que abren su web de ejemplo y una sexta, «¿Y el tuyo?», que abre WhatsApp
 - [x] Las trece webs de ejemplo salen antes que los planes
-- [x] Los cuatro planes se comparan en una tabla en ordenador y con pestañas en celular, cada uno con un ejemplo distinto: Mini web con Kuyay, Emprendedor con Buril, Negocio con Confeti y Premium con nuestra propia web
+- [x] Los cuatro planes se comparan en una tabla en ordenador y con pestañas en celular, cada uno con un ejemplo distinto: Mini web con Kuyay, Emprendedor con Buril, Negocio con Nébula (desde el 2026-12-31) y Premium con nuestra propia web
 - [x] Las promociones parecen boletas, con los mismos precios (337, 1,037 y 1,647)
 - [x] El catálogo tiene 18 hojas nuevas de proporción 2:3, hechas por `tools/catalogo-web/build.mjs` con los textos de la página
 - [x] El visor tiene botones para saltar a cada plan, abrir la web de la hoja y pedir ese plan por WhatsApp, y cabe entero desde 320 px
